@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chargenwerk Industrie-Simulator</title>
-<meta name="claude:search" content="Chargenwerk ist ein rundenbasierter Industrie- und Wirtschaftssimulator im Browser. Man gründet eine Manufaktur für Süßigkeiten, Kaffee, Proteinpulver oder Energy Drinks, kauft Rohstoffe an einer schwankenden Börse, plant Chargen mit Mindesthaltbarkeitsdatum, verkauft über Onlineshop und Großkundenverträge und verhandelt mit Investoren über Anteile. Eine illustrierte Fabrik mit Silos, Förderband, Hochregal und Lkw zeigt den Zustand des Betriebs. Ein Tycoon- und Aufbauspiel im Endlos-Modus.">
+<meta name="claude:search" content="Chargenwerk ist ein rundenbasierter Industrie- und Wirtschaftssimulator im Browser. Man produziert Süßigkeiten, Kaffee, Proteinpulver oder Energy Drinks, kauft Rohstoffe an einer Börse, plant Chargen mit Haltbarkeit und verkauft über Onlineshop, Rabattaktionen und Großkundenverträge. Konkurrenten, Investoren, ein Produktmanager für neue Sorten sowie Politik und Skandale in einer Branchenzeitung fordern Entscheidungen. Eine illustrierte Fabrik zeigt den Betrieb, ähnlich einem Tycoon-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -88,6 +88,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
 .chip:hover{border-color:var(--ink)}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px;margin:10px 0}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg button{text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);min-height:44px}
 .seg button b{display:block}
 .seg button span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
@@ -106,6 +107,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .tbl th.n{text-align:right}
 .tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl .tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+@media (max-width:600px){.tbl.stack thead{display:none}.tbl.stack tr{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px 10px;padding:9px 0;border-bottom:1px solid var(--line)}.tbl.stack td{border:0;padding:0;text-align:left;white-space:normal}.tbl.stack td:first-child{grid-column:1/-1;padding-bottom:3px}.tbl.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;border:1px solid #0003;vertical-align:-1px}
 .mini{display:flex;gap:6px;min-width:12em}
 .mini input{width:7em}
@@ -152,6 +154,43 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .miles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px}
 .miles li{padding:8px 10px;border-radius:8px;border:1px dashed var(--line);color:var(--mut);font-size:15px}
 .miles li.got{border:1px solid var(--p);color:var(--ink);background:color-mix(in srgb,var(--p) 8%,var(--bg))}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.ticker{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--panel);padding-top:10px;padding-bottom:10px;font-size:15px}
+.ticker b{flex:none;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:18px;color:var(--p)}
+.ticker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.share span{display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.hire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.fc div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fc span{display:block;font-size:13px;color:var(--mut)}
+.fc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rumor{background:color-mix(in srgb,var(--yel) 18%,var(--bg));border:1px dashed #c99a00;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:15px}
+.idea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.idea h5{margin:0 0 4px;font-size:18px}
+.dec{border:2px solid var(--yel);border-radius:12px;padding:14px;margin-top:16px;background:color-mix(in srgb,var(--yel) 7%,var(--bg))}
+.dec h3{margin:2px 0 6px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt b{display:block}
+.opt span{display:block;font-size:14px;color:var(--mut)}
+.kind{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.k-pol{color:light-dark(#3346a8,#8fa0ff)}
+.k-skandal{color:var(--neg)}
+.k-comp{color:light-dark(#a3560a,#ffb15c)}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}
+.mast{display:flex;justify-content:space-between;align-items:end;gap:8px 20px;flex-wrap:wrap;border-bottom:4px double var(--ink);padding-bottom:8px;margin-bottom:18px;font-size:14px;color:var(--mut)}
+.mast h2{font-size:clamp(44px,7vw,76px);color:var(--ink);letter-spacing:-.01em}
+.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.lead h3{font-size:clamp(30px,4vw,46px);margin:4px 0 8px}
+.lead p{font-size:18px}
+.cols{columns:3 17em;column-gap:26px;column-rule:1px solid var(--line);margin-top:16px}
+.story{break-inside:avoid;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.story h4{font-size:22px;margin:4px 0}
+.story p{font-size:15px;margin:0}
+@media (max-width:700px){.lead{grid-template-columns:1fr}.fc{grid-template-columns:1fr}}
 /* bottom bar */
 .act{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:3px solid var(--yel);box-shadow:0 -6px 20px #0002}
 .actin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px)}
@@ -278,7 +317,42 @@ const MILES=[
  {id:'priv100',n:'100.000 € Privatvermögen',t:()=>S.priv>=100000},
  {id:'solo',n:'Firmenwert 1 Mio. € mit 100 % Anteil',t:()=>!S.inv.length&&valuation()>=1e6}
 ];
-const TABS=[['einkauf','Einkauf'],['produktion','Produktion'],['vertrieb','Vertrieb'],['gesellschafter','Gesellschafter'],['ausbau','Ausbau'],['bericht','Bericht']];
+const COMPS={
+ candy:[{n:'Gummiwerk Rhein',st:'billig',p:.82,q:1.4},{n:'Zuckerfee Manufaktur',st:'premium',p:1.3,q:2.8},{n:'Big Candy Corp',st:'aggressiv',p:.98,q:2}],
+ coffee:[{n:'Röstwerk Hanse',st:'premium',p:1.25,q:2.7},{n:'Bohnenbaron',st:'aggressiv',p:.95,q:2},{n:'Kaffeekontor Süd',st:'billig',p:.8,q:1.5}],
+ protein:[{n:'MuskelMax',st:'aggressiv',p:.92,q:1.9},{n:'PureWhey Labs',st:'premium',p:1.25,q:2.8},{n:'Athletenwerk',st:'billig',p:.78,q:1.4}],
+ energy:[{n:'VoltDrink',st:'aggressiv',p:.95,q:2},{n:'Blitzbrause',st:'billig',p:.75,q:1.4},{n:'Nachtfalke Energy',st:'premium',p:1.3,q:2.6}]
+};
+const NEWCOMP={candy:'Naschwerk Start-up',coffee:'Third Wave Collective',protein:'GreenGains',energy:'Kolibri Drinks'};
+const STYLE={billig:'Discount',premium:'Premium',aggressiv:'Aggressiv',start:'Start-up'};
+const COMPCOL=['#4b535e','#7d8793','#a9b2bc','#2f353d'];
+const VARS={
+ candy:[{id:'sauer',n:'Saure Schlangen',d:'Sauer gezuckerte Fruchtgummischlangen für Jugendliche.',dev:8000,mo:1,boost:.12,prem:0,b2b:.3},
+  {id:'vegan',n:'Vegane Fruchtgummi',d:'Ohne Gelatine, nur mit Pektin. Starker Trend bei jungen Kunden.',dev:14000,mo:2,boost:.1,prem:.1,b2b:.2},
+  {id:'light',n:'Zuckerreduzierte Linie',d:'Ballaststoffe statt Zucker. Halbiert eine mögliche Zuckerabgabe.',dev:18000,mo:2,boost:.08,prem:.08,sugar:true},
+  {id:'advent',n:'Adventskalender-Edition',d:'Saisonartikel, der im November und Dezember stark verkauft.',dev:10000,mo:1,boost:.03,prem:.05,seas:[10,11],sb:.4},
+  {id:'party',n:'Kilo-Partybeutel',d:'Großpackung für Feiern, Kantinen und Kinos.',dev:6000,mo:1,boost:.05,prem:-.03,b2b:.6}],
+ coffee:[{id:'espresso',n:'Espresso-Röstung',d:'Dunkle Röstung für Siebträger und Vollautomaten.',dev:9000,mo:1,boost:.12,prem:.03,b2b:.3},
+  {id:'cold',n:'Cold-Brew-Konzentrat',d:'Kalt extrahiert, rettet den Sommerumsatz.',dev:16000,mo:2,boost:.04,prem:.08,seas:[5,6,7],sb:.4},
+  {id:'decaf',n:'Entkoffeiniert',d:'Schonend entkoffeiniert für den Abendkaffee.',dev:8000,mo:1,boost:.06,prem:.05},
+  {id:'bio',n:'Bio-Single-Origin',d:'Sortenrein von einer Kooperative, mit Bio-Siegel.',dev:12000,mo:2,boost:.06,prem:.15},
+  {id:'kapsel',n:'Kompostierbare Kapseln',d:'Passend für gängige Kapselmaschinen. Teuer in der Entwicklung.',dev:30000,mo:3,boost:.2,prem:.05,b2b:.3}],
+ protein:[{id:'vegan',n:'Vegan-Protein aus Erbse',d:'Pflanzlich, laktosefrei, wachsende Zielgruppe.',dev:14000,mo:2,boost:.12,prem:.05},
+  {id:'schoko',n:'Schoko-Brownie-Geschmack',d:'Neue Sorte mit echtem Kakao.',dev:6000,mo:1,boost:.1,prem:0},
+  {id:'riegel',n:'Proteinriegel',d:'Snack für unterwegs, ideal für Fitnessstudios.',dev:28000,mo:3,boost:.18,prem:0,b2b:.5},
+  {id:'clear',n:'Clear Whey',d:'Erfrischend wie Limonade statt Milchshake.',dev:15000,mo:2,boost:.06,prem:.12},
+  {id:'kollagen',n:'Kollagen-Plus',d:'Mit Kollagen für Gelenke und Haut.',dev:12000,mo:2,boost:.05,prem:.12}],
+ energy:[{id:'zero',n:'Zero Sugar',d:'Ohne Zucker, halbiert eine mögliche Zuckerabgabe.',dev:12000,mo:1,boost:.12,prem:0,sugar:true},
+  {id:'mate',n:'Mate-Energy',d:'Natürliches Koffein aus Mate, für die Großstadt.',dev:10000,mo:1,boost:.08,prem:.1},
+  {id:'gaming',n:'Gaming-Edition',d:'Limitierte Dosen mit Streamern auf dem Etikett.',dev:9000,mo:1,boost:.1,prem:0,b2b:.5},
+  {id:'shot',n:'Energy Shot',d:'60 ml Konzentrat für die Kasse an der Tankstelle.',dev:14000,mo:2,boost:.05,prem:.15},
+  {id:'hanf',n:'Hanf-Limited',d:'Mit Hanfaroma. Viel Aufmerksamkeit, aber umstritten.',dev:8000,mo:1,boost:.2,prem:.05}]
+};
+const MGR=[null,{n:'Junior-Produktmanagerin',who:'Mia Krause',sal:2500,fee:2000,every:3,noise:.35,d:'Alle drei Monate eine Produktidee mit grober Prognose. Analysiert Konkurrenz und Großkunden.'},
+ {n:'Senior-Produktmanager',who:'Jonas Albrecht',sal:5000,fee:4000,every:2,noise:.08,d:'Alle zwei Monate eine Idee mit treffsicherer Prognose, Preisempfehlung und frühen Hinweisen aus der Politik.'}];
+const PROMO={none:{n:'Keine',d:'Normaler Verkauf'},rabatt:{n:'Rabattaktion',d:'Preisnachlass, dafür mehr Sichtbarkeit'},bundle:{n:'Mengenrabatt',d:'Ab drei Stück 12 % günstiger, größere Warenkörbe'},proben:{n:'Gratisproben',d:'4 % der Nachfrage als Proben, mehr Bekanntheit'}};
+const KIND={pol:'Politik',skandal:'Skandal',markt:'Markt',comp:'Konkurrenz'};
+const TABS=[['einkauf','Einkauf'],['produktion','Produktion'],['vertrieb','Vertrieb'],['markt','Markt'],['gesellschafter','Gesellschafter'],['ausbau','Ausbau'],['nachrichten','Nachrichten'],['bericht','Bericht']];
 
 let S=null,tab='einkauf',chartRO=null;
 const ui={buyN:null,tier:1,prodN:null,pick:'candy',coName:'Manufaktur Morgenrot'};
@@ -290,35 +364,62 @@ const acqUnit=()=>P_().base*P_().ref*.04;
 const modMult=(t,id)=>S.mods.filter(m=>m.t===t&&(id===undefined||m.id===id)).reduce((a,m)=>a*m.m,1);
 const addMod=(t,m,left,id)=>S.mods.push({t,m,left,id});
 const perk=id=>S.inv.some(i=>i.id===id&&i.sat>=40);
-const capTotal=()=>Math.round(P_().cap*LINE_CAP[S.lvl.line-1]*modMult('cap'));
+const capTotal=()=>Math.round(P_().cap*LINE_CAP[S.lvl.line-1]*modMult('cap')*(S.pol.cap||1));
 const storeCap=()=>Math.round(P_().cap*STORE_MULT[S.lvl.store-1]);
 const stock=()=>S.batches.reduce((a,b)=>a+b.qty,0);
-const rawPrice=r=>r.p*S.pm[r.id]*modMult('raw',r.id);
-const unitProd=()=>P_().prod*PRES[S.pres].c*(perk('angel')?.9:1);
+const rawPrice=r=>S.fix[r.id]&&S.fix[r.id].left>0?S.fix[r.id].p:r.p*S.pm[r.id]*modMult('raw',r.id);
+const unitProd=()=>P_().prod*PRES[S.pres].c*(perk('angel')?.9:1)*S.pol.prodMult+S.pol.tax*(S.vars.some(v=>VAR(v.vid).sugar)?.5:1)+S.pol.pack;
 const shelfFor=k=>Math.max(1,Math.round(P_().shelf*PRES[k].sh));
 const minRest=()=>Math.max(1,Math.ceil(P_().shelf*.3));
 const creditLimit=()=>20000+(perk('family')?25000:0)+(S.lvl.line-1)*10000;
 const canSpend=x=>S.cash-x>=-creditLimit();
 const pStake=()=>Math.max(0,1-S.inv.reduce((a,i)=>a+i.stake,0));
-const fixedCosts=()=>Math.round(P_().fixed*LINE_FIX[S.lvl.line-1]+STORE_FIX[S.lvl.store-1]+(S.lvl.sales?2500:0)+(S.lvl.lab?600:0));
+const fixedCosts=()=>Math.round((P_().fixed*LINE_FIX[S.lvl.line-1]+(S.lvl.sales?2500:0))*S.pol.wage+STORE_FIX[S.lvl.store-1]+(S.lvl.lab?600:0)+(S.mgr?MGR[S.mgr.lvl].sal:0)+S.vars.length*300);
 const qLabel=q=>q<1.5?'Einfach':q<2.3?'Standard':'Premium';
 const stockQ=()=>{const n=stock();return n?S.batches.reduce((a,b)=>a+b.q*b.qty,0)/n:2};
 const reserved=()=>S.contracts.reduce((a,k)=>a+k.qty,0);
 const eligible=k=>S.batches.filter(b=>b.q>=k.minQ&&b.exp-S.month>=minRest()).reduce((a,b)=>a+b.qty,0);
 const estUC=()=>P_().raws.reduce((a,r)=>a+r.per*rawPrice(r),0)+unitProd();
-const blankCur=()=>({revOn:0,revB2B:0,rest:0,cogs:0,waste:0,wasteU:0,fee:0,mkt:0,fix:0,int:0,prodU:0,prodQs:0,missed:0,delivered:0,div:0});
+const blankCur=()=>({oth:0,revOn:0,revB2B:0,rest:0,cogs:0,waste:0,wasteU:0,fee:0,mkt:0,fix:0,int:0,prodU:0,prodQs:0,missed:0,delivered:0,div:0});
 const starsH=s=>`<span class="stars" role="img" aria-label="${dec(s)} von 5 Sternen">★★★★★<span class="f" style="width:${(s/5*100).toFixed(0)}%">★★★★★</span></span>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2800)}
 function log(t,k='info',m){S.log.unshift({m:m??S.month,t,k});if(S.log.length>160)S.log.length=160}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-function demand(r){
- const P=P_(),q=stockQ(),effRef=P.ref*(.8+.12*q);
- const priceF=clamp(Math.pow(effRef/S.price,2.1),.03,3);
- const mktF=.55+.75*(1-Math.exp(-S.mkt/M0()));
+const VAR=id=>VARS[S.pid].find(v=>v.id===id);
+const alive=()=>S.comps.filter(c=>c.alive);
+const compAttr=c=>c.power*Math.pow(P_().ref*(.8+.12*c.q)/c.price,1.8)*(1+c.promo);
+const compSum=()=>alive().reduce((a,c)=>a+compAttr(c),0);
+const compF=()=>clamp(S.compBase/Math.max(.05,compSum()),.45,1.8);
+const mktPrice=()=>{const l=alive(),w=l.reduce((a,c)=>a+c.power,0);return w?l.reduce((a,c)=>a+c.power*c.price,0)/w:P_().ref};
+const premium=()=>S.vars.reduce((a,v)=>a+(VAR(v.vid).prem||0)*v.m,0);
+const varBoost=mo=>S.vars.reduce((a,v)=>{const x=VAR(v.vid);let b=x.boost*v.m;if(x.seas&&x.seas.includes(mo%12))b+=x.sb*v.m;if(mo-v.at<3)b*=1.4;return a+b},0);
+const priceEff=()=>S.promo.t==='rabatt'?S.price*(1-S.promo.r):S.promo.t==='bundle'?S.price*.88:S.price;
+const promoFat=()=>S.promoLog.slice(-3).filter(Boolean).length>=2?.5:1;
+const promoBoost=()=>{const f=promoFat(),t=S.promo.t;return t==='rabatt'?1+S.promo.r*.8*f:t==='bundle'?1+.3*f:t==='proben'?1.05:1};
+const compSales=(c,mo)=>P_().base*P_().season[mo%12]*.9*compAttr(c);
+const offerRate=()=>(.55+Math.min(2.5,S.acq/acqUnit()*.8)+(S.lvl.sales?1:0)+(perk('strat')?1:0)+S.vars.reduce((a,v)=>a+(VAR(v.vid).b2b||0)*v.m,0))*modMult('b2b');
+const avgUC=()=>S.batches.length?S.batches.reduce((a,b)=>a+b.uc*b.qty,0)/stock():estUC();
+function shareNow(){const h=S.hist[S.hist.length-1],me=h?h.soldOn:demand(false),mo=h?h.m:S.month,oth=alive().reduce((a,c)=>a+compSales(c,mo),0);return me+oth>0?me/(me+oth):0}
+function demand(r,mo=0){
+ const P=P_(),m=S.month+mo,q=stockQ(),effRef=(P.ref*.5+mktPrice()*.5)*(.8+.12*q)*(1+premium());
+ const priceF=clamp(Math.pow(effRef/priceEff(),2.1),.03,3);
+ const mktF=.55+.75*(1-Math.exp(-S.mkt*S.pol.adEff/M0()));
  const starF=.55+.15*(S.stars-1);
- const f=P.base*S.aware*P.season[S.month%12]*priceF*mktF*starF*(1+.2*S.lvl.shop)*(S.lvl.export?1.5:1)*(perk('infl')?1.25:1)*modMult('on');
+ const amp=S.pol.ampel?(q>=2.4?1.1:q<1.8?.85:1):1;
+ const f=P.base*S.aware*P.season[m%12]*priceF*mktF*starF*(1+.2*S.lvl.shop)*(S.lvl.export?1.5:1)*(perk('infl')?1.25:1)*(mo?1:modMult('on'))*compF()*(1+varBoost(m))*promoBoost()*amp;
  return Math.round(f*(r?(.88+.24*rnd()):1));
+}
+function bestPrice(){const P=P_(),old=S.price,uc=avgUC();let best=old,bv=-1e12;for(let f=.6;f<=1.7;f+=.02){S.price=Math.round(P.ref*f/P.pstep)*P.pstep;const v=demand(false)*(priceEff()*.91-uc);if(v>bv){bv=v;best=S.price}}S.price=old;return {p:best,v:bv-S.mkt}}
+function clientPref(name){const h=[...name].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),P=P_();return Math.max(P.step,Math.round(P.base*(.15+.45*(h%1000)/1000)/P.step)*P.step)}
+function pitchChance(p){const P=P_(),ratio=p.qty/clientPref(p.cl),exp=clamp(.7-.06*Math.log2(ratio),.45,.85);
+ return clamp(.5+(exp-p.pct)*4-Math.max(0,Math.abs(Math.log2(ratio))-1)*.25+(S.stars-3)*.12+.04*p.term+(S.lvl.sales?.08:0)-(p.mo>=12?.05:0),.02,.95)}
+function migrate(){
+ const P=PR[S.pid];
+ if(!S.comps)S.comps=COMPS[S.pid].map(c=>({n:c.n,st:c.st,bp:c.p,price:+(P.ref*c.p).toFixed(2),q:c.q,power:1,promo:0,alive:true}));
+ S.mgr??=null;S.ideas??=[];S.devs??=[];S.vars??=[];S.promo??={t:'none',r:.15};S.promoLog??=[];S.pitched??={};
+ S.pol??={tax:0,pack:0,adEff:1,wage:1,prodMult:1,qAdj:0,ampel:false,cap:1};S.flags??={};S.news??=[];S.dq??=[];S.polNext??=null;S.fix??={};S.used??={};
+ S.cur.oth??=0;if(S.compBase==null)S.compBase=compSum();
 }
 function growth(){const h=S.hist;if(h.length<4)return 0;const n=Math.min(3,Math.floor(h.length/2));const a=h.slice(-n).reduce((s,x)=>s+x.rev,0),b=h.slice(-2*n,-n).reduce((s,x)=>s+x.rev,0);return b>0?clamp(a/b-1,-.9,2):(a>0?.5:0)}
 function valuation(){
@@ -344,7 +445,7 @@ function newGame(name,pid){
   lvl:{line:1,store:1,shop:0,export:0,sales:0,lab:0},spent:0,price:P.ref,mkt:0,acq:0,pres:'std',
   aware:.4,stars:3,offers:[],contracts:[],recv:[],inv:[],invOffer:null,seek:false,hist:[],log:[],mods:[],broke:0,over:null,
   cur:blankCur(),lastDiv:-99,miles:{}};
- S.mkt=nice(M0());
+ migrate();S.mkt=nice(M0());
  genOffers(1);
  log(`${name} gegründet. Produkt: ${P.name}. Startkapital ${eur(50000)}.`,'ok');
  tab='einkauf';ui.buyN=null;ui.prodN=null;ui.tier=1;
@@ -378,7 +479,7 @@ function prodLimits(){
 function prodPreview(n){
  const P=P_();let rawV=0,qs=0;
  P.raws.forEach(r=>{const st=S.raw[r.id];if(st.q>0){rawV+=st.v*Math.min(1,n*r.per/st.q);qs+=st.qs/st.q}});
- const q=clamp(qs/P.raws.length+PRES[S.pres].q+(S.lvl.lab?.2:0),.5,3.5),pc=n*unitProd();
+ const q=clamp(qs/P.raws.length+PRES[S.pres].q+(S.lvl.lab?.2:0)+S.pol.qAdj,.5,3.5),pc=n*unitProd();
  return {rawV,pc,total:rawV+pc,uc:n?(rawV+pc)/n:0,q,shelf:shelfFor(S.pres)};
 }
 function produce(n){
@@ -405,7 +506,7 @@ function mkOffer(o={}){
  return {id:++S.oid,client:o.client||pick(P.clients),qty:Math.max(st,Math.round(size/st)*st),price:+price.toFixed(2),months:o.months||pick([3,6,6,9,12]),term,minQ:[1,1.5,2,2.5][qi],exp:S.month+1,neg:false};
 }
 function genOffers(extra=0){
- const ex=.55+Math.min(2.5,S.acq/acqUnit()*.8)+(S.lvl.sales?1:0)+(perk('strat')?1:0);
+ const ex=offerRate();
  const n=Math.max(extra,Math.floor(ex+rnd()))+(extra?Math.floor(ex+rnd()):0);
  for(let i=0;i<n&&S.offers.length<6;i++)S.offers.push(mkOffer());
 }
@@ -446,20 +547,136 @@ function hitze(){
  if(S.pid==='energy'){addMod('on',1.5,1);return 'Hitzewelle: Gekühlte Dosen gehen weg wie nichts. Onlinenachfrage +50 % in diesem Monat.'}
  addMod('on',.85,1);return 'Hitzewelle: Heißer Kaffee ist gerade weniger gefragt. Onlinenachfrage −15 %.';
 }
+function marktcheck(){const q=stockQ();if(q>=2.5){S.stars=clamp(S.stars+.3,1,5);S.aware=Math.min(2.6,S.aware+.1);return 'Testsieger! Note „sehr gut“ für eure Ware. Bewertung +0,3, Bekanntheit +10.'}if(q>=1.8){S.stars=clamp(S.stars+.05,1,5);return 'Solides „befriedigend“ im Test. Keine großen Folgen.'}S.stars=clamp(S.stars-.4,1,5);return 'Urteil „mangelhaft“: Die Tester bemängeln billige Zutaten. Bewertung −0,4.'}
+const TREND={candy:'Ein Video mit sauren Fruchtgummis geht viral: +30 % Nachfrage für zwei Monate.',coffee:'„Slow Coffee am Morgen“ trendet auf allen Plattformen: +30 % Nachfrage für zwei Monate.',protein:'Eine 30-Tage-Fitness-Challenge geht viral: +30 % Nachfrage für zwei Monate.',energy:'Ein Streamer-Marathon macht Energy Drinks zum Gesprächsthema: +30 % Nachfrage für zwei Monate.'};
 const EVENTS=[
- {w:1,run(){const r=pick(P_().raws);addMod('raw',1.5,3,r.id);return `Rohstoffkrise: ${r.n} wird knapp. Der Preis steigt drei Monate lang um 50 %.`}},
- {w:1,run(){const r=pick(P_().raws);addMod('raw',.75,2,r.id);return `Überangebot: ${r.n} ist zwei Monate lang 25 % günstiger.`}},
- {w:1,run(){addMod('on',1.7,1);return 'Ein großer Food-Blog feiert eure Produkte: Onlinenachfrage +70 % in diesem Monat.'}},
- {w:.8,run(){addMod('on',.8,2);return 'Ein Discounter bringt eine Kopie eures Produkts: Onlinenachfrage zwei Monate lang −20 %.'}},
- {w:.8,run(){genOffers(2);return 'Branchenmesse: zusätzliche Großkunden-Anfragen liegen vor.'}},
- {w:.7,run(){addMod('cap',.5,1);return 'Maschinendefekt an der Abfüllanlage: Die Kapazität ist in diesem Monat halbiert.'}},
- {w:.7,run:kontrolle},
- {w:1.4,ok:()=>[5,6,7].includes(S.month%12)&&S.pid!=='protein',run:hitze},
- {w:1,ok:()=>S.pid==='coffee',run(){addMod('raw',1.8,4,'rohkaffee');return 'Ernteausfall in Brasilien: Rohkaffee kostet vier Monate lang 80 % mehr.'}},
- {w:1,ok:()=>S.pid==='protein'&&S.month%12<2,run(){addMod('on',1.4,1);return 'Neujahrsvorsätze: Die Fitnessstudios sind voll, Onlinenachfrage +40 %.'}},
- {w:.7,ok:()=>S.pid==='energy'&&S.offers.length<6,run(){S.offers.push(mkOffer({client:'Festival Sonnenwende',months:1,big:3}));return 'Ein Festival fragt eine einmalige Großlieferung an.'}}
+ {h:'Rohstoffkrise',w:1,run(){const r=pick(P_().raws);addMod('raw',1.5,3,r.id);return `${r.n} wird knapp. Der Preis steigt drei Monate lang um 50 %.`}},
+ {h:'Überangebot am Rohstoffmarkt',w:1,run(){const r=pick(P_().raws);addMod('raw',.75,2,r.id);return `${r.n} ist zwei Monate lang 25 % günstiger.`}},
+ {h:'Food-Blog feiert Newcomer',w:1,run(){addMod('on',1.7,1);return 'Ein großer Food-Blog lobt eure Produkte: Onlinenachfrage +70 % in diesem Monat.'}},
+ {h:'Discounter kopiert Bestseller',w:.8,run(){addMod('on',.8,2);return 'Ein Discounter bringt eine Kopie eures Produkts: Onlinenachfrage zwei Monate lang −20 %.'}},
+ {h:'Branchenmesse lockt Einkäufer',w:.8,run(){genOffers(2);return 'Auf der Messe sind neue Großkunden-Anfragen eingegangen.'}},
+ {h:'Maschinendefekt',w:.7,run(){addMod('cap',.5,1);return 'Die Abfüllanlage streikt: Die Kapazität ist in diesem Monat halbiert.'}},
+ {h:'Lebensmittelkontrolle',w:.7,run:kontrolle},
+ {h:'Hitzewelle',w:1.4,ok:()=>[5,6,7].includes(S.month%12)&&S.pid!=='protein',run:hitze},
+ {h:'Ernteausfall in Brasilien',w:1,ok:()=>S.pid==='coffee',run(){addMod('raw',1.8,4,'rohkaffee');return 'Rohkaffee kostet vier Monate lang 80 % mehr.'}},
+ {h:'Fitnessstudios überfüllt',w:1,ok:()=>S.pid==='protein'&&S.month%12<2,run(){addMod('on',1.4,1);return 'Neujahrsvorsätze: Onlinenachfrage +40 %.'}},
+ {h:'Festival sucht Getränkepartner',w:.7,ok:()=>S.pid==='energy'&&S.offers.length<6,run(){S.offers.push(mkOffer({client:'Festival Sonnenwende',months:1,big:3}));return 'Ein Festival fragt eine einmalige Großlieferung an.'}},
+ {h:'Konjunktur schwächelt',w:.6,run(){addMod('on',.9,3);addMod('b2b',.6,3);return 'Die Verbraucher halten ihr Geld zusammen: drei Monate lang −10 % Onlinenachfrage und weniger Großkundenanfragen.'}},
+ {h:'Konsumlaune auf Rekordhoch',w:.6,run(){addMod('on',1.1,3);return 'Die Menschen geben wieder mehr aus: +10 % Onlinenachfrage für drei Monate.'}},
+ {h:()=>`Markt-Check testet ${P_().name}`,w:.6,ok:()=>stock()>0,run:marktcheck},
+ {h:'Neuer Social-Media-Trend',w:.7,run(){addMod('on',1.3,2);return TREND[S.pid]}},
+ {h:'Neue Studie sorgt für Schlagzeilen',w:.6,run(){if(S.pid==='protein'){addMod('on',1.15,2);return 'Ernährungsforscher loben eiweißreiche Ernährung: +15 % Nachfrage für zwei Monate.'}addMod('on',.85,2);return `Eine Studie warnt vor zu viel ${S.pid==='coffee'?'Koffein':'Zucker'}: −15 % Nachfrage für zwei Monate.`}}
 ];
-function pickEvent(){const l=EVENTS.filter(e=>!e.ok||e.ok());let t=l.reduce((a,e)=>a+e.w,0)*rnd();for(const e of l){t-=e.w;if(t<=0)return e}return l[0]}
+const ok1=x=>!x.ok||x.ok();
+const DECS={
+ zucker:{k:'pol',h:'Bundestag beschließt Zuckerabgabe',rumor:'In Berlin wird über eine Abgabe auf gezuckerte Lebensmittel verhandelt.',ok:()=>['candy','energy'].includes(S.pid),init:()=>({tax:S.pid==='candy'?.12:.05}),
+  t:d=>`Ab sofort fallen ${eur2(d.tax)} Abgabe je ${P_().unit} an. Die Branche ist empört, Verbraucherschützer jubeln.`,
+  o:[{l:'Rezeptur umstellen',c:12000,d:'Abgabe halbiert, Qualität dauerhaft −0,1',run:d=>{S.pol.tax=d.tax/2;S.pol.qAdj-=.1;return 'Neue Rezeptur mit weniger Zucker: Die Abgabe ist halbiert.'}},
+     {l:'Abgabe zahlen',d:'Stückkosten steigen um die volle Abgabe',run:d=>{S.pol.tax=d.tax;return `Die Abgabe von ${eur2(d.tax)} je ${P_().unit} steckt ab jetzt in den Stückkosten.`}},
+     {l:'Mit dem Verband klagen',c:4000,d:'Abgabe gilt, aber 40 % Chance, dass sie in drei Monaten kippt',run:d=>{S.pol.tax=d.tax;S.flags.klage=S.month+3;return 'Der Branchenverband zieht vor Gericht. Urteil in drei Monaten.'}}]},
+ lohn:{k:'pol',h:'Mindestlohn steigt deutlich',rumor:'Die Mindestlohnkommission tagt, Gewerkschaften fordern ein kräftiges Plus.',
+  t:()=>'Die Kommission erhöht den Mindestlohn um 12 %. Eure Personalkosten steigen um 8 %.',
+  o:[{l:'Mehrkosten tragen',d:'Fixkosten dauerhaft +8 %',run:()=>{S.pol.wage*=1.08;return 'Die Löhne steigen, die Belegschaft ist zufrieden.'}},
+     {l:'Linie automatisieren',c:25000,d:'Keine Mehrkosten, Kapazität +10 %',run:()=>{S.pol.cap=(S.pol.cap||1)*1.1;return 'Neue Roboter an der Linie: Mehrkosten aufgefangen, Kapazität +10 %.'}}]},
+ plastik:{k:'pol',h:'Plastikabgabe auf Verpackungen kommt',rumor:'Die EU-Kommission plant eine Abgabe auf Kunststoffverpackungen.',init:()=>({x:+(P_().ref*.03).toFixed(2)}),
+  t:d=>`Für jede Kunststoffverpackung werden ${eur2(d.x)} fällig.`,
+  o:[{l:'Auf Öko-Verpackung umstellen',c:15000,d:'Keine Abgabe, Bekanntheit +8, Bewertung +0,1',run:()=>{S.aware=Math.min(2.6,S.aware+.08);S.stars=clamp(S.stars+.1,1,5);return 'Die neue Verpackung ist plastikfrei und kommt gut an.'}},
+     {l:'Abgabe zahlen',d:'Stückkosten steigen',run:d=>{S.pol.pack=d.x;return `Ab jetzt ${eur2(d.x)} Abgabe je ${P_().unit}.`}}]},
+ co2:{k:'pol',h:'CO₂-Preis steigt sprunghaft',rumor:'Der Emissionshandel soll verschärft werden, Energie könnte deutlich teurer werden.',
+  t:()=>'Energie wird teurer: Produktionskosten je Stück dauerhaft +6 %.',
+  o:[{l:'Solaranlage aufs Hallendach',c:30000,d:'Produktionskosten dauerhaft −8 % statt +6 %',run:()=>{S.pol.prodMult*=.92;return 'Die Solaranlage läuft: Eure Produktion ist günstiger als vorher.'}},
+     {l:'Höhere Kosten tragen',d:'Produktionskosten +6 %',run:()=>{S.pol.prodMult*=1.06;return 'Die Energiekosten steigen.'}}]},
+ werbung:{k:'pol',h:'Werbeverbot für Süßes und Energy vor 21 Uhr',rumor:'Das Ernährungsministerium will Werbung für Zucker- und Koffeinprodukte einschränken.',ok:()=>['candy','energy'].includes(S.pid),
+  t:()=>'Werbung, die Kinder und Jugendliche anspricht, ist verboten. Marketing wirkt ab sofort 25 % schwächer.',
+  o:[{l:'Kampagne für Erwachsene',c:8000,d:'Marketing wirkt zu 90 % statt 75 %',run:()=>{S.pol.adEff=.9;return 'Die neue Kampagne richtet sich an Erwachsene.'}},
+     {l:'Hinnehmen',d:'Marketing wirkt zu 75 %',run:()=>{S.pol.adEff=.75;return 'Das Marketingbudget bringt weniger als früher.'}},
+     {l:'Grauzone nutzen',d:'Marketing voll wirksam, aber Skandalrisiko',run:()=>{S.flags.adRisk=1;return 'Ihr werbt weiter wie bisher. Verbraucherschützer schauen genau hin.'}}]},
+ foerder:{k:'pol',h:'Förderprogramm für den Mittelstand',rumor:'Das Wirtschaftsministerium bereitet ein Förderprogramm für Lebensmittelhersteller vor.',
+  t:()=>'Das Wirtschaftsministerium vergibt Zuschüsse von 30.000 € für Investitionen in Produktion und Digitalisierung.',
+  o:[{l:'Antrag mit Berater stellen',c:2000,d:'65 % Chance auf 30.000 € im nächsten Monat',run:()=>{S.flags.grant=S.month+1;return 'Der Antrag ist eingereicht.'}},{l:'Kein Antrag',d:'Zu viel Bürokratie',run:()=>'Ihr verzichtet auf die Förderung.'}]},
+ zoll:{k:'pol',h:'Neue Einfuhrzölle beschlossen',rumor:'Im Handelsstreit mit Übersee drohen Zölle auf Agrarrohstoffe.',ok:()=>['coffee','protein'].includes(S.pid),init:()=>({id:P_().raws[0].id}),
+  t:()=>`Auf ${P_().raws[0].n} werden dauerhaft 20 % Zoll erhoben.`,
+  o:[{l:'Zoll hinnehmen',d:'Rohstoffpreis dauerhaft +20 %',run:d=>{addMod('raw',1.2,9999,d.id);return 'Der Rohstoff ist ab sofort teurer.'}},
+     {l:'Europäischen Lieferanten suchen',c:10000,d:'Nur +5 %, Qualität +0,05',run:d=>{addMod('raw',1.05,9999,d.id);S.pol.qAdj+=.05;return 'Ein Lieferant aus Europa springt ein.'}}]},
+ ampel:{k:'pol',h:'Nährwert-Ampel wird Pflicht',rumor:'Eine verpflichtende Nährwert-Kennzeichnung steht kurz vor dem Beschluss.',
+  t:()=>'Jede Packung braucht eine farbige Nährwert-Ampel. Hohe Qualität (ab 2,4) verkauft sich 10 % besser, einfache Ware (unter 1,8) 15 % schlechter.',
+  o:[{l:'Rezeptur verbessern',c:10000,d:'Qualität dauerhaft +0,15',run:()=>{S.pol.ampel=true;S.pol.qAdj+=.15;return 'Die verbesserte Rezeptur bekommt bessere Ampelwerte.'}},{l:'Nur Etiketten anpassen',d:'Pflicht erfüllen, sonst nichts',run:()=>{S.pol.ampel=true;return 'Die Ampel klebt auf jeder Packung.'}}]},
+ lieferkette:{k:'pol',h:'Lieferkettengesetz verschärft',rumor:'Auch kleinere Firmen sollen künftig ihre Lieferketten prüfen müssen.',
+  t:()=>'Unternehmen müssen Menschenrechte und Umweltstandards bei ihren Lieferanten prüfen.',
+  o:[{l:'Audit durchführen',c:8000,d:'Bewertung +0,1, Dr. Wiegand zufrieden',run:()=>{S.stars=clamp(S.stars+.1,1,5);S.inv.forEach(i=>{if(i.id==='angel')i.sat=clamp(i.sat+10,0,100)});return 'Das Audit ist sauber. Ihr werbt mit fairen Lieferketten.'}},{l:'Abwarten',d:'Kein Aufwand, aber Skandalrisiko',run:()=>{S.flags.supplyRisk=1;return 'Ihr hofft, dass niemand genau hinsieht.'}}]},
+ fremd:{k:'skandal',h:'Video: Kunde findet Fremdkörper in Packung',w:()=>stockQ()<1.8?2.5:1,ok:()=>S.batches.length>0,
+  t:()=>'Ein Video von einem Kunststoffsplitter in eurem Produkt geht viral. Die Presse fragt nach.',
+  o:[{l:'Freiwilliger Rückruf',d:'Jüngste Charge wird vernichtet, Bewertung −0,1',run:()=>{const b=S.batches.slice().sort((a,b)=>b.made-a.made)[0];if(b){S.cur.waste+=b.qty*b.uc;S.cur.wasteU+=b.qty;S.batches=S.batches.filter(x=>x!==b)}S.stars=clamp(S.stars-.1,1,5);return `Rückruf von ${b?b.id:'der Charge'}. Die Presse lobt das schnelle Handeln.`}},
+     {l:'Offensive PR',c:6000,d:'Bewertung −0,15',run:()=>{S.stars=clamp(S.stars-.15,1,5);return 'Eine Agentur erklärt eure Qualitätskontrollen. Der Sturm legt sich.'}},
+     {l:'Schweigen',d:'60 % Risiko: Bewertung −0,6, Investoren verärgert',run:()=>{if(rnd()<.6){S.stars=clamp(S.stars-.6,1,5);S.inv.forEach(i=>i.sat=clamp(i.sat-8,0,100));return 'Das Schweigen geht nach hinten los: Die Bewertungen brechen ein.'}return 'Die Geschichte verschwindet nach ein paar Tagen von selbst.'}}]},
+ shitstorm:{k:'skandal',h:'Shitstorm wegen Werbespot',
+  t:()=>'Ein ironischer Werbespot wird im Netz als geschmacklos kritisiert. Tausende Kommentare in wenigen Stunden.',
+  o:[{l:'Entschuldigen und Spot löschen',d:'Bewertung −0,05',run:()=>{S.stars=clamp(S.stars-.05,1,5);return 'Die Entschuldigung kommt an.'}},{l:'Gegenhalten',d:'Bekanntheit +10, Bewertung −0,25',run:()=>{S.aware=Math.min(2.6,S.aware+.1);S.stars=clamp(S.stars-.25,1,5);return 'Jetzt kennt euch jeder, aber nicht alle mögen euch.'}},{l:'Ignorieren',d:'Ungewisser Ausgang',run:()=>{if(rnd()<.5){S.stars=clamp(S.stars-.3,1,5);return 'Der Shitstorm wächst sich aus. Bewertung −0,3.'}S.aware=Math.min(2.6,S.aware+.05);return 'Nach zwei Tagen redet keiner mehr darüber, ein bisschen Bekanntheit bleibt.'}}]},
+ lio:{k:'skandal',h:'Influencer Lio Sternberg in der Kritik',ok:()=>S.inv.some(i=>i.id==='infl'),
+  t:()=>'Lio Sternberg soll Schleichwerbung für dubiose Diätpillen gemacht haben. Er ist euer Gesellschafter.',
+  o:[{l:'Öffentlich distanzieren',d:'Lio Zufriedenheit −40',run:()=>{S.inv.forEach(i=>{if(i.id==='infl')i.sat=clamp(i.sat-40,0,100)});return 'Ihr distanziert euch. Lio ist beleidigt.'}},{l:'Zu ihm halten',d:'Bewertung −0,3, Bekanntheit +10, Lio +20',run:()=>{S.stars=clamp(S.stars-.3,1,5);S.aware=Math.min(2.6,S.aware+.1);S.inv.forEach(i=>{if(i.id==='infl')i.sat=clamp(i.sat+20,0,100)});return 'Die Community ist gespalten, aber Lio vergisst euch das nicht.'}}]},
+ tv:{k:'markt',h:'Einladung in eine TV-Gründershow',
+  t:()=>'Eine bekannte Gründershow im Fernsehen will eure Firma vorstellen, live vor zwei Millionen Zuschauern.',
+  o:[{l:'Teilnehmen',c:3000,d:'Großer Auftritt oder Blamage',run:()=>{if(rnd()<.55){S.aware=Math.min(2.6,S.aware+.35);S.seek=true;return 'Großer Auftritt! Bekanntheit +35, und ein Investor meldet sich bald.'}S.aware=Math.min(2.6,S.aware+.1);S.stars=clamp(S.stars-.1,1,5);return 'Die Verkostung misslingt vor laufender Kamera. Immerhin: Bekanntheit +10.'}},{l:'Absagen',d:'Kein Risiko',run:()=>'Ihr bleibt lieber in der Halle.'}]},
+ streik:{k:'markt',h:'Belegschaft fordert mehr Lohn',
+  t:()=>'Der Betriebsrat fordert 8 % mehr Lohn und droht mit Warnstreik.',
+  o:[{l:'8 % zustimmen',d:'Fixkosten +4 %',run:()=>{S.pol.wage*=1.04;return 'Einigung erzielt. Die Stimmung in der Halle ist gut.'}},{l:'Kompromiss 4 %',d:'Fixkosten +2 %, 25 % Streikrisiko',run:()=>{S.pol.wage*=1.02;if(rnd()<.25){addMod('cap',.5,1);return 'Kompromiss abgelehnt: Warnstreik, Kapazität diesen Monat halbiert.'}return 'Der Kompromiss wird angenommen.'}},{l:'Ablehnen',d:'55 % Risiko: Streik, Kapazität −60 %',run:()=>{if(rnd()<.55){addMod('cap',.4,1);return 'Streik! Die Linie läuft diesen Monat nur mit 40 %.'}return 'Der Betriebsrat lenkt ein.'}}]},
+ lieferant:{k:'markt',h:'Lieferant bietet Festpreisvertrag',init:()=>{const r=pick(P_().raws);return {id:r.id,p:+(rawPrice(r)*.92).toFixed(4)}},
+  t:d=>{const r=P_().raws.find(x=>x.id===d.id);return `Euer Lieferant für ${r.n} bietet sechs Monate Festpreis: ${eur2(d.p)} je ${r.u} in der Stufe Standard, 8 % unter dem aktuellen Preis.`},
+  o:[{l:'Festpreis sichern',c:1500,d:'Sechs Monate fester Preis, egal was die Börse macht',run:d=>{S.fix[d.id]={p:d.p,left:6};return 'Der Festpreis gilt für sechs Monate.'}},{l:'Lieber Börse',d:'Ihr spekuliert weiter',run:()=>'Ihr bleibt flexibel.'}]},
+ hacker:{k:'skandal',h:'Cyberangriff auf den Onlineshop',
+  t:()=>'Erpresser haben euren Shop verschlüsselt und fordern Lösegeld.',
+  o:[{l:'Lösegeld zahlen',c:8000,d:'Shop läuft, 30 % Risiko eines Datenlecks',run:()=>{if(rnd()<.3){S.stars=clamp(S.stars-.3,1,5);return 'Gezahlt, aber Kundendaten tauchen trotzdem im Netz auf. Bewertung −0,3.'}return 'Der Shop ist wieder online.'}},{l:'IT-Notfallteam',c:12000,d:'Onlinenachfrage diesen Monat −30 %',run:()=>{addMod('on',.7,1);return 'Das Notfallteam stellt den Shop in zehn Tagen wieder her.'}},{l:'Shop neu aufsetzen',d:'Onlinenachfrage diesen Monat −55 %',run:()=>{addMod('on',.45,1);return 'Zwei Wochen offline, dann läuft ein neuer Shop.'}}]},
+ abwerben:{k:'comp',h:'Konkurrent will Großkunden abwerben',ok:()=>S.contracts.length>0&&alive().length>0,init:()=>{const k=pick(S.contracts),c=pick(alive());return {kid:k.id,client:k.client,cn:c.n}},
+  t:d=>`${d.cn} bietet ${d.client} die gleiche Ware 10 % günstiger an. Der Einkauf fragt, ob ihr mitgeht.`,
+  o:[{l:'Preis um 10 % senken',d:'Vertrag bleibt',run:d=>{const k=S.contracts.find(x=>x.id===d.kid);if(k)k.price=+(k.price*.9).toFixed(2);return `${d.client} bleibt zum neuen Preis.`}},{l:'Mit Qualität überzeugen',d:'Chance hängt an eurer Bewertung',run:d=>{if(rnd()<.35+.15*(S.stars-3))return `${d.client} bleibt: Qualität zählt.`;S.contracts=S.contracts.filter(x=>x.id!==d.kid);return `${d.client} wechselt zu ${d.cn}.`}},{l:'Kunden ziehen lassen',d:'Vertrag endet ohne Strafe',run:d=>{S.contracts=S.contracts.filter(x=>x.id!==d.kid);return `${d.client} wechselt zu ${d.cn}.`}}]},
+ uebernahme:{k:'comp',h:'Insolventer Konkurrent steht zum Verkauf',ok:()=>false,
+  t:d=>`Der Insolvenzverwalter von ${d.n} bietet Marke und Kundenliste für ${eur(d.price)} an.`,
+  o:[{l:'Übernehmen',cd:d=>d.price,d:'Bekanntheit +25 und neue Großkunden-Anfragen',run:d=>{S.aware=Math.min(2.6,S.aware+.25);genOffers(2);return `${d.n} gehört jetzt euch: Marke und Kunden wandern zu euch.`}},{l:'Ablehnen',d:'Kein Geld ausgeben',run:d=>`Die Reste von ${d.n} gehen an einen Finanzinvestor.`}]}
+};
+const optCost=(o,d)=>o.cd?o.cd(d):(o.c||0);
+let newsBuf=null;
+function news(k,h,t,buf=true){const n={m:S.month,k,h,t};S.news.unshift(n);if(S.news.length>80)S.news.length=80;log(`${h}: ${t}`,k==='skandal'?'bad':'ev');if(buf&&newsBuf)newsBuf.push(n)}
+function queueDec(id,d){const D=DECS[id];S.used[id]=S.month;const q={id,d:d||(D.init?D.init():{})};S.dq.push(q);news(D.k,D.h,D.t(q.d),false)}
+function polStep(){
+ if(!S.polNext){const ids=Object.keys(DECS).filter(id=>DECS[id].k==='pol'&&S.used[id]==null&&ok1(DECS[id]));if(ids.length)S.polNext={id:pick(ids),m:S.month+2+Math.floor(rnd()*4)};return}
+ if(S.month>=S.polNext.m){const id=S.polNext.id;S.polNext=null;if(ok1(DECS[id]))queueDec(id)}
+}
+function randomDec(){
+ const l=Object.keys(DECS).filter(id=>DECS[id].k!=='pol'&&(S.used[id]==null||S.month-S.used[id]>=12)&&ok1(DECS[id]));if(!l.length)return;
+ const w=id=>DECS[id].w?DECS[id].w():1;let t=l.reduce((a,id)=>a+w(id),0)*rnd();for(const id of l){t-=w(id);if(t<=0){queueDec(id);return}}
+}
+function flagStep(){
+ const f=S.flags;
+ if(f.klage&&S.month>=f.klage){delete f.klage;if(rnd()<.4){S.pol.tax=0;news('pol','Gericht kippt Zuckerabgabe','Das Gericht erklärt die Abgabe für nichtig. Eure Stückkosten sinken wieder.')}else news('pol','Klage gegen Zuckerabgabe gescheitert','Das Gericht bestätigt die Abgabe. Die Anwaltskosten sind verloren.')}
+ if(f.grant&&S.month>=f.grant){delete f.grant;if(rnd()<.65){S.cash+=30000;S.cur.oth-=30000;news('pol','Förderbescheid eingetroffen','30.000 € Zuschuss sind auf dem Konto eingegangen.')}else news('pol','Förderantrag abgelehnt','Der Fördertopf ist leer, euer Antrag kam zu spät.')}
+ if(f.adRisk&&rnd()<.12){delete f.adRisk;S.stars=clamp(S.stars-.3,1,5);S.aware=Math.min(2.6,S.aware+.05);S.pol.adEff=.75;news('skandal','Verbraucherschützer prangern eure Werbung an','Eure Kampagne zielt erkennbar auf Jugendliche. Bewertung −0,3, ab jetzt gilt das Werbeverbot auch für euch.')}
+ if(f.supplyRisk&&rnd()<.08){delete f.supplyRisk;S.stars=clamp(S.stars-.4,1,5);S.inv.forEach(i=>{if(i.id==='angel')i.sat=clamp(i.sat-15,0,100)});news('skandal','Recherche deckt Missstände bei Zulieferer auf','Ein Fernsehmagazin zeigt Kinderarbeit bei einem Vorlieferanten. Bewertung −0,4.')}
+ if(S.vars.some(v=>v.vid==='hanf')&&rnd()<.05){S.stars=clamp(S.stars-.2,1,5);S.aware=Math.min(2.6,S.aware+.08);news('skandal','Hanf-Drink sorgt für Empörung','Elternverbände fordern ein Verkaufsverbot. Bekanntheit +8, Bewertung −0,2.')}
+}
+function compStep(){
+ const P=P_(),sh=shareNow();
+ S.comps.forEach(c=>{if(!c.alive)return;c.promo=0;
+  c.power=clamp(c.power+(rnd()-.5)*.06+(c.st==='aggressiv'?.006:0)+(c.young?.04:0),.1,2.2);if(c.young&&c.power>.95)c.young=false;
+  c.price+=(P.ref*c.bp-c.price)*.12;
+  const r=rnd();
+  if(c.st==='aggressiv'&&sh>.15&&priceEff()<c.price*.97&&r<.3){c.price*=.9;news('comp',`${c.n} eröffnet Preiskampf`,`${c.n} senkt die Preise um 10 % auf ${eur2(c.price)} je ${P.unit}.`)}
+  else if(r<.1){c.promo=.35;news('comp',`${c.n} startet Rabattschlacht`,`Mit Sonderangeboten lockt ${c.n} diesen Monat Kundschaft weg.`)}
+  else if(r<.14){c.power+=.15;c.q=Math.min(3.2,+(c.q+.1).toFixed(2));news('comp',`${c.n} bringt neue Sorte`,'Die Konkurrenz erweitert ihr Sortiment und gewinnt Regalplatz.')}
+  else if(r<.17){c.power*=.6;S.aware=Math.min(2.6,S.aware+.03);news('skandal',`Skandal bei ${c.n}`,pick([`Ein Fernsehbericht zeigt Schimmel in der Produktion von ${c.n}.`,`${c.n} hat Kunden mit gekauften Bewertungen getäuscht.`,`Bei ${c.n} wurden Etiketten mit falschen Nährwerten entdeckt.`])+' Kunden wechseln zu anderen Marken.')}
+  if(c.power<.35){c.alive=false;news('comp',`${c.n} ist insolvent`,'Der Konkurrent gibt auf. Seine Kunden suchen neue Lieferanten.');if(!S.dq.some(q=>q.id==='uebernahme'))S.dq.push({id:'uebernahme',d:{n:c.n,price:Math.round(P.base*P.ref*(.4+.1*c.q)/1000)*1000}})}
+ });
+ if(alive().length<4&&rnd()<.03&&!S.comps.some(c=>c.n===NEWCOMP[S.pid])){S.comps.push({n:NEWCOMP[S.pid],st:'start',bp:1.1,price:+(P.ref*1.1).toFixed(2),q:2.6,power:.5,promo:0,alive:true,young:true});news('comp',`Neuer Wettbewerber: ${NEWCOMP[S.pid]}`,'Ein Start-up mit frischem Risikokapital drängt in den Markt.')}
+}
+function mgrStep(rep){
+ S.devs=S.devs.filter(d=>{if(d.ready<=S.month){const v=VAR(d.vid);S.vars.push({vid:d.vid,m:d.m,at:S.month});S.aware=Math.min(2.6,S.aware+.03);news('markt',`Neu im Regal: ${v.n}`,`${S.name} bringt ${v.n} auf den Markt. Erste Händler listen die Sorte bereits.`);return false}return true});
+ if(!S.mgr||S.month<S.mgr.next||S.ideas.length>=2)return;
+ const M=MGR[S.mgr.lvl],taken=new Set([...S.ideas,...S.devs,...S.vars].map(x=>x.vid)),free=VARS[S.pid].filter(v=>!taken.has(v.id));
+ S.mgr.next=S.month+M.every;if(!free.length)return;
+ const v=pick(free),m=+(.4+1.2*rnd()).toFixed(2),est=clamp(m*(1+(rnd()*2-1)*M.noise),.2,2);
+ S.ideas.push({vid:v.id,m,est:+est.toFixed(2)});rep.idea=`${M.who} schlägt ein neues Produkt vor: ${v.n}.`;
+}
+function pickEvent(){const l=EVENTS.filter(ok1);let t=l.reduce((a,e)=>a+e.w,0)*rnd();for(const e of l){t-=e.w;if(t<=0)return e}return l[0]}
 
 /* ---------- Monatsabschluss ---------- */
 function evalInv(h,msgs){
@@ -481,6 +698,7 @@ function evalInv(h,msgs){
 }
 function endMonth(){
  if(S.over)return;
+ if(S.dq.length){showDecision();return}
  const P=P_(),c=S.cur,msgs=[],mr=minRest();
  let soldQs=0,soldN=0;
  S.contracts.forEach(k=>{
@@ -491,8 +709,10 @@ function endMonth(){
   k.left--;
  });
  S.contracts=S.contracts.filter(k=>{if(k.left<=0){msgs.push(['ok',`Vertrag mit ${k.client} ausgelaufen${k.missed?'':', ohne einen einzigen Lieferausfall'}.`]);if(!k.missed)S.stars=Math.min(5,S.stars+.05);return false}return true});
- const d=demand(true),g=take(d,()=>true),rev=g.n*S.price,fee=rev*.09;
+ const d=demand(true),g=take(d,()=>true),rev=g.n*priceEff(),fee=rev*.09;
  c.revOn+=rev;c.cogs+=g.cost;soldQs+=g.qs;soldN+=g.n;
+ if(S.promo.t==='proben'){const gp=take(Math.round(d*.04),()=>true);c.mkt+=gp.cost;if(gp.n)S.aware=Math.min(2.6,S.aware+.05)}
+ S.promoLog.push(S.promo.t!=='none'?1:0);if(S.promoLog.length>12)S.promoLog.shift();
  S.cash+=rev-fee-S.mkt-S.acq;c.fee+=fee;c.mkt+=S.mkt+S.acq;
  if(d>0&&(d-g.n)/d>.15)msgs.push(['warn',`Onlineshop ausverkauft: ${num(d-g.n)} ${P.units} Nachfrage blieben offen.`]);
  const fx=fixedCosts(),st=Math.round(stock()*P.ref*.008);S.cash-=fx+st;c.fix+=fx+st;
@@ -505,8 +725,8 @@ function endMonth(){
  if(soldN>0){const q=soldQs/soldN;let t=1.4+q*1.15;if(S.price>P.ref*(.8+.12*q)*1.3)t-=.3;if(d>0&&(d-g.n)/d>.3)t-=.3;S.stars+=(t-S.stars)*.2}
  S.stars=clamp(S.stars-.15*c.missed,1,5);
  S.aware=clamp(S.aware*.97+.045*Math.pow(Math.min(4,S.mkt/M0()),.7)*(1-S.aware/2.6)+(soldN>0?.004:0),.1,2.6);
- const revT=c.revOn+c.revB2B+c.rest,profit=revT-c.cogs-c.waste-c.fee-c.mkt-c.fix-c.int;
- const h={m:S.month,rev:revT,revOn:c.revOn,revB2B:c.revB2B,rest:c.rest,profit,cash:S.cash,cogs:c.cogs,waste:c.waste,fee:c.fee,mkt:c.mkt,fix:c.fix,int:c.int,prodU:c.prodU,prodQ:c.prodU?c.prodQs/c.prodU:0,missed:c.missed,delivered:c.delivered,div:c.div,demand:d,soldOn:g.n,wasteRatio:c.wasteU/Math.max(1,soldN+c.wasteU)};
+ const revT=c.revOn+c.revB2B+c.rest,profit=revT-c.cogs-c.waste-c.fee-c.mkt-c.fix-c.int-c.oth;
+ const h={m:S.month,rev:revT,revOn:c.revOn,revB2B:c.revB2B,rest:c.rest,profit,cash:S.cash,cogs:c.cogs,waste:c.waste,fee:c.fee,mkt:c.mkt,fix:c.fix,int:c.int,oth:c.oth,prodU:c.prodU,prodQ:c.prodU?c.prodQs/c.prodU:0,missed:c.missed,delivered:c.delivered,div:c.div,demand:d,soldOn:g.n,wasteRatio:c.wasteU/Math.max(1,soldN+c.wasteU)};
  S.hist.push(h);h.val=valuation();
  evalInv(h,msgs);
  if(S.cash<-creditLimit()){S.broke++;if(S.broke>=2&&!S.over)S.over={t:'insolvenz',m:S.month,text:'Die Bank hat die Kreditlinie gekündigt. Zwei Monate in Folge über dem Limit: Die Firma ist insolvent.'};else msgs.push(['bad',`Kreditlinie um ${eur(-S.cash-creditLimit())} überzogen. Bis Ende nächsten Monats muss die Kasse über ${eur(-creditLimit())} liegen, sonst droht die Insolvenz.`])}else S.broke=0;
@@ -518,11 +738,18 @@ function endMonth(){
  P.raws.forEach(r=>{let m=S.pm[r.id];m+=(1-m)*.12+r.vol*(rnd()*2-1)*1.4;S.pm[r.id]=clamp(m,.55,2.2)});
  S.offers=S.offers.filter(o=>o.exp>=S.month);
  genOffers(0);
- if(!S.over&&rnd()<.5){rep.event=pickEvent().run()}
- if(!S.over)genInvOffer(rep);
+ newsBuf=[];
+ Object.values(S.fix).forEach(x=>x.left--);
+ if(!S.over){
+  compStep();flagStep();mgrStep(rep);
+  if(rnd()<.5){const e=pickEvent(),t=e.run();news('markt',typeof e.h==='function'?e.h():e.h,t)}
+  polStep();
+  if(!S.dq.length&&rnd()<.22)randomDec();
+  genInvOffer(rep);
+ }
+ rep.news=newsBuf;newsBuf=null;
  msgs.forEach(m=>log(m[1],m[0],rep.m));
  log(`${mname(rep.m)}: Umsatz ${eur(h.rev)}, Ergebnis ${eur(h.profit)}.`,h.profit<0?'bad':'info',rep.m);
- if(rep.event)log(rep.event,'ev');
  if(rep.inv)log(rep.inv,'ok');
  ui.prodN=null;save();render();showReport(rep);
 }
@@ -630,7 +857,9 @@ function renderStart(){
  <details class="howto"><summary>So läuft ein Monat</summary><ol>
  <li><b>Einkauf:</b> Rohstoffe in Billig, Standard oder Premium kaufen. Die Stufe bestimmt die Qualität der späteren Charge. Die Preise schwanken jeden Monat.</li>
  <li><b>Produktion:</b> Chargengröße und Haltbarkeit wählen. Jede Charge hat ein Mindesthaltbarkeitsdatum; was nicht rechtzeitig verkauft ist, wird entsorgt.</li>
- <li><b>Vertrieb:</b> Shop-Preis und Marketing einstellen, Großkundenverträge annehmen. Großkunden werden zuerst beliefert, zahlen aber oft erst Monate später.</li>
+ <li><b>Vertrieb:</b> Shop-Preis, Marketing und Aktionen wie Rabatte oder Gratisproben einstellen, Großkundenverträge annehmen oder eigene Angebote mit Mengenrabatt schreiben. Großkunden werden zuerst beliefert, zahlen aber oft erst Monate später.</li>
+ <li><b>Markt:</b> Konkurrenten reagieren auf deine Preise. Ein Produktmanager analysiert den Markt und entwickelt neue Sorten.</li>
+ <li><b>Nachrichten:</b> Politik, Skandale und Konkurrenz verlangen Entscheidungen mit Folgen.</li>
  <li><b>Gesellschafter:</b> Investoren bringen Geld gegen Anteile und stellen Forderungen. Halten verärgerte Gesellschafter mehr als 50 %, wirst du abberufen.</li>
  <li><b>Monat abschließen:</b> Verkauf, Kosten, Verderb und Ereignisse werden abgerechnet. Das Spiel läuft endlos; zwei Monate über der Kreditlinie bedeuten Insolvenz.</li></ol></details>
  </div></section>`;
@@ -647,16 +876,16 @@ function legend(){
  <div class="lg"><i style="background:var(--steel2)"></i><span><b>${S.contracts.length}</b> Lieferverträge, ${S.offers.length} Anfragen</span></div>`;
 }
 function seasonText(){const P=P_(),s=P.season[S.month%12];return `Saison ${s>=1.15?'stark':s<=.88?'schwach':'normal'} für ${P.name} (×${dec(s,2)})`}
-function badge(id){if(id==='vertrieb'&&S.offers.length)return `<em>${S.offers.length}</em>`;if(id==='gesellschafter'&&S.invOffer)return '<em>1</em>';return ''}
+function badge(id){if(id==='vertrieb'&&S.offers.length)return `<em>${S.offers.length}</em>`;if(id==='markt'&&S.ideas.length)return `<em>${S.ideas.length}</em>`;if(id==='nachrichten'&&S.dq.length)return '<em>!</em>';if(id==='gesellschafter'&&S.invOffer)return '<em>1</em>';return ''}
 function render(){
  if(!S){renderStart();return}
  document.body.className='game';
  const P=P_(),val=valuation(),ps=pStake(),lv=S.hist.length?S.hist[S.hist.length-1].val:50000,dv=lv?val/lv-1:0;
  document.documentElement.style.setProperty('--p',P.col);
  $('#root').innerHTML=`<header class="top band"><div class="brandrow"><span class="logo">Chargenwerk</span><span>${esc(P.name)} · ${esc(P.line)}</span></div><h1>${esc(S.name)}</h1>
- <div class="kpis">${kpi('Kasse',eur(S.cash),`Kreditlinie ${eur(creditLimit())}`,S.cash<0?'neg':'')}${kpi('Firmenwert',eur(val),`${dv>=0?'+':'−'}${pct(Math.abs(dv),0)} zum Vormonat`)}${kpi('Dein Anteil',pct(ps),eur(ps*val))}${kpi('Bewertung',starsH(S.stars),dec(S.stars)+' von 5 Sternen')}${kpi('Bekanntheit',num(S.aware*100),'Index, Start bei 40')}</div></header>
+ <div class="kpis">${kpi('Kasse',eur(S.cash),`Kreditlinie ${eur(creditLimit())}`,S.cash<0?'neg':'')}${kpi('Firmenwert',eur(val),`${dv>=0?'+':'−'}${pct(Math.abs(dv),0)} zum Vormonat`)}${kpi('Dein Anteil',pct(ps),eur(ps*val))}${kpi('Bewertung',starsH(S.stars),dec(S.stars)+' von 5 Sternen')}${kpi('Bekanntheit',num(S.aware*100),'Index, Start bei 40')}${kpi('Marktanteil',pct(shareNow(),0),`${alive().length} Konkurrenten`)}</div></header>
  ${S.over?`<div class="band" style="background:var(--neg);color:#fff;padding-top:12px;padding-bottom:12px;font-weight:600">${esc(S.over.text)} Du kannst dir alles noch ansehen oder im Bericht ein neues Spiel starten.</div>`:''}
- <section><div class="scene" id="scene"></div><div class="legend band">${legend()}</div></section>
+ <section><div class="scene" id="scene"></div><div class="legend band">${legend()}</div>${S.news[0]?`<button class="ticker band" data-act="tab" data-id="nachrichten"><b>Branchenkurier</b><span>${esc(S.news[0].h)}</span></button>`:''}</section>
  <nav class="tabs band" aria-label="Bereiche">${TABS.map(t=>`<button class="tab${t[0]===tab?' on':''}" data-act="tab" data-id="${t[0]}" aria-current="${t[0]===tab}">${t[1]}${badge(t[0])}</button>`).join('')}</nav>
  <main class="band panel" id="panel">${PANELS[tab]()}</main>
  <div class="act"><div class="actin"><div><div class="mon disp">${mname(S.month)}</div><div class="small">${seasonText()}</div></div><button class="next" data-act="next" ${S.over?'disabled':''}>Monat abschließen</button></div></div>`;
@@ -707,10 +936,34 @@ function pProd(){
  ${rows?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Charge</th><th class="n">Menge</th><th class="n">Qualität</th><th>Verkaufbar bis</th><th class="n">Rest</th><th class="n">Stückkosten</th><th>Restposten</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">Noch keine Ware auf Lager. Kaufe Rohstoffe und produziere deine erste Charge.</p>'}</section></div>`;
 }
 function salesSum(){
- const P=P_(),d=demand(false),res=reserved(),avail=Math.max(0,stock()-res),sell=Math.min(d,avail),uc=S.batches.length?S.batches.reduce((a,b)=>a+b.uc*b.qty,0)/stock():estUC();
- return `<div><span>Erwartete Nachfrage</span><b>${num(d)} ${P.units}</b></div><div><span>Frei nach Großkunden</span><b class="${avail<d?'neg':''}">${num(avail)} ${P.units}</b></div><div><span>Erwarteter Umsatz</span><b>${eur(sell*S.price)}</b></div><div><span>Erwarteter Deckungsbeitrag</span><b>${eur(sell*(S.price*.91-uc)-S.mkt)}</b></div>`;
+ const P=P_(),d=demand(false),res=reserved(),avail=Math.max(0,stock()-res),sell=Math.min(d,avail),uc=avgUC(),pe=priceEff(),pr=S.promo.t==='proben'?Math.round(d*.04)*uc:0;
+ return `<div><span>Erwartete Nachfrage</span><b>${num(d)} ${P.units}</b></div><div><span>Frei nach Großkunden</span><b class="${avail<d?'neg':''}">${num(avail)} ${P.units}</b></div><div><span>Preis nach Aktion</span><b>${eur2(pe)}</b></div><div><span>Erwarteter Umsatz</span><b>${eur(sell*pe)}</b></div><div><span>Erwarteter Deckungsbeitrag</span><b>${eur(sell*(pe*.91-uc)-S.mkt-pr)}</b></div><div><span>Marktpreis Konkurrenz</span><b>${eur2(mktPrice())}</b></div>`;
 }
-function acqSum(){const ex=.55+Math.min(2.5,S.acq/acqUnit()*.8)+(S.lvl.sales?1:0)+(perk('strat')?1:0);return `Erwartet im nächsten Monat: etwa ${dec(ex)} neue Anfragen. Bessere Bewertungen bringen größere Mengen und Preise.`}
+function promoHTML(){
+ const fat=promoFat()<1&&S.promo.t!=='none';
+ return `<h4>Verkaufsaktion</h4><div class="seg s2" role="radiogroup" aria-label="Verkaufsaktion">${Object.entries(PROMO).map(([k,x])=>`<button role="radio" aria-checked="${k===S.promo.t}" class="${k===S.promo.t?'on':''}" data-act="promo" data-id="${k}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div>
+ ${S.promo.t==='rabatt'?`<label for="promoR">Rabatt auf den Shop-Preis</label><div class="big disp"><output id="promoOut">${pct(S.promo.r,0)}</output></div><input type="range" id="promoR" min=".05" max=".4" step=".05" value="${S.promo.r}">`:''}
+ <p class="small">Aktionen gelten jeden Monat, bis du sie abstellst. ${fat?'<span class="neg"><b>Rabattmüdigkeit:</b> zu viele Aktionen hintereinander, die Kunden warten nur noch auf Angebote. Die Wirkung ist halbiert.</span>':'Laufen in drei Monaten zwei oder mehr Aktionen, halbiert sich die Wirkung.'}</p>`;
+}
+function pitchAvail(){return P_().clients.filter(c=>!S.contracts.some(k=>k.client===c)&&!(S.pitched[c]>S.month))}
+function pitchSum(){
+ const P=P_(),p=ui.pitch;if(!p||!p.cl)return '<p class="empty">Gerade ist kein Kunde ansprechbar.</p>';
+ const price=P.ref*p.pct,ch=pitchChance(p),mg=price-estUC(),load=(reserved()+p.qty)/capTotal(),word=ch>=.7?'gut':ch>=.4?'mittel':'gering';
+ return `<div><span>Preis je ${P.unit}</span><b>${eur2(price)}</b></div><div><span>Vertragswert</span><b>${eur(price*p.qty*p.mo)}</b></div><div><span>Marge je Stück</span><b class="${mg<0?'neg':''}">ca. ${eur2(mg)}</b></div><div><span>Auslastung mit Verträgen</span><b class="${load>1?'neg':''}">${pct(load,0)}</b></div>
+ <div><span>Erfolgschance</span><b>${S.mgr?pct(ch,0):word}</b></div>${S.mgr?`<div><span>Wunschmenge des Kunden</span><b>ca. ${num(clientPref(p.cl))}</b></div><div><span>Preisvorstellung</span><b>ca. ${eur2(P.ref*clamp(.7-.06*Math.log2(p.qty/clientPref(p.cl)),.45,.85))}</b></div>`:'<div><span>Kundenwünsche</span><b>unbekannt</b></div>'}`;
+}
+function pitchHTML(){
+ const P=P_(),av=pitchAvail();
+ if(!ui.pitch||!av.includes(ui.pitch.cl))ui.pitch={cl:av[0]||'',qty:Math.max(P.step,Math.round(P.base*.3/P.step)*P.step),pct:.68,mo:6,term:1,...(ui.pitch&&av.length?{qty:ui.pitch.qty,pct:ui.pitch.pct,mo:ui.pitch.mo,term:ui.pitch.term,cl:av[0]}:{})};
+ const p=ui.pitch;
+ return `<h4>Eigenes Angebot schreiben</h4><p class="small">Wenn du viel produzierst, kannst du Großkunden selbst Mengen mit Rabatt anbieten. Je größer die Menge, desto mehr Rabatt erwartet der Kunde. Lehnt er ab, ist er zwei Monate nicht ansprechbar.${S.mgr?'':' Mit Produktmanager siehst du Wunschmenge, Preisvorstellung und die genaue Erfolgschance.'}</p>
+ ${av.length?`<label for="pcl">Kunde</label><select id="pcl">${av.map(c=>`<option ${c===p.cl?'selected':''}>${esc(c)}</option>`).join('')}</select>
+ <label for="pqty">Menge pro Monat</label><div class="big disp"><output id="pqtyOut">${num(p.qty)} ${P.units}</output></div><input type="range" id="pqty" min="${P.step}" max="${Math.round(P.base*1.5/P.step)*P.step}" step="${P.step}" value="${p.qty}">
+ <label for="ppct">Angebotspreis</label><div class="big disp"><output id="ppctOut">${pct(p.pct,0)} vom Marktpreis</output></div><input type="range" id="ppct" min=".4" max=".95" step=".01" value="${p.pct}">
+ <div class="row"><div style="flex:1"><label for="pmo">Laufzeit</label><select id="pmo">${[3,6,12].map(m=>`<option value="${m}" ${m===p.mo?'selected':''}>${m} Monate</option>`).join('')}</select></div><div style="flex:1"><label for="pterm">Zahlungsziel</label><select id="pterm">${[0,1,2].map(t=>`<option value="${t}" ${t===p.term?'selected':''}>${t?t+' Monat'+(t>1?'e':''):'sofort'}</option>`).join('')}</select></div></div>
+ <div class="sum" id="pitchSum">${pitchSum()}</div><button class="btn pri wide" data-act="pitch">Angebot senden</button>`:'<p class="empty">Alle Kunden sind beliefert oder gerade nicht ansprechbar.</p>'}`;
+}
+function acqSum(){const ex=offerRate();return `Erwartet im nächsten Monat: etwa ${dec(ex)} neue Anfragen. Bessere Bewertungen bringen größere Mengen und Preise.`}
 function seasonBars(){const P=P_(),m=S.month%12;return `<div class="seas" aria-label="Saisonfaktoren">${P.season.map((x,i)=>`<i class="${i===m?'on':''}" style="height:${(x/1.5*100).toFixed(0)}%" title="${MN[i]} ×${dec(x,2)}"></i>`).join('')}</div><div class="seasl">${MN.map(x=>`<span>${x[0]}</span>`).join('')}</div>`}
 function offerCard(o){
  const P=P_(),mg=o.price-estUC();
@@ -724,7 +977,7 @@ function contractCard(k){
  <dl class="facts"><div><dt>Liefermenge</dt><dd>${num(k.qty)} ${P.units}/Mon.</dd></div><div><dt>Preis</dt><dd>${eur2(k.price)}</dd></div><div><dt>Zahlungsziel</dt><dd>${k.term?k.term+' Mon.':'sofort'}</dd></div><div><dt>Mindestqualität</dt><dd>${dec(k.minQ)}</dd></div></dl>
  <div class="bar"><i style="width:${((k.months-k.left)/k.months*100).toFixed(0)}%"></i></div>
  <p class="small" style="margin:8px 0 0">${el>=k.qty?`<span class="ok">Lieferfähig:</span> ${num(el)} passende ${P.units} auf Lager.`:`<span class="neg"><b>Fehlmenge:</b> nur ${num(el)} passende ${P.units} (Qualität ab ${dec(k.minQ)}, mind. ${minRest()} Mon. haltbar).</span>`}${k.missed?` Bisher ${k.missed}× unvollständig geliefert.`:''}</p>
- <div class="row2"><button class="btn ghost" data-act="cancel" data-id="${k.id}">Kündigen · Strafe ${eur(k.qty*k.price*.5)}</button></div></article>`;
+ <div class="row2">${k.up?'':`<button class="btn" data-act="ups" data-id="${k.id}">Mehrmenge anbieten: +50 % zu −8 %</button>`}<button class="btn ghost" data-act="cancel" data-id="${k.id}">Kündigen · Strafe ${eur(k.qty*k.price*.5)}</button></div></article>`;
 }
 function pSales(){
  const P=P_(),M=M0(),au=acqUnit(),rmin=Math.round(P.ref*.5/P.pstep)*P.pstep,rmax=Math.round(P.ref*1.8/P.pstep)*P.pstep,recv=S.recv.reduce((a,r)=>a+r.amt,0);
@@ -735,12 +988,13 @@ function pSales(){
  <label for="mkt">Marketing pro Monat</label><div class="big disp"><output id="mktOut">${eur(S.mkt)}</output></div>
  <input type="range" id="mkt" min="0" max="${Math.round(M*5)}" step="${nice(M/20)}" value="${S.mkt}">
  <div class="sum" id="salesSum">${salesSum()}</div>
- <h4>Saisonverlauf ${P.name}</h4>${seasonBars()}</section>
+ ${promoHTML()}<h4>Saisonverlauf ${P.name}</h4>${seasonBars()}</section>
  <section class="card"><h3>Großkunden</h3><p class="small">Verträge werden jeden Monat zuerst beliefert. Fehlmengen kosten 25 % Vertragsstrafe und Bewertung.</p>
  <label for="acq">Akquisebudget pro Monat</label><div class="big disp"><output id="acqOut">${eur(S.acq)}</output></div>
  <input type="range" id="acq" min="0" max="${Math.round(au*4)}" step="${nice(au/4)}" value="${S.acq}"><p class="small" id="acqSum">${acqSum()}</p>
  <h4>Anfragen (${S.offers.length})</h4>${S.offers.length?S.offers.map(offerCard).join(''):'<p class="empty">Gerade keine Anfragen. Mit Akquisebudget kommen mehr.</p>'}
  <h4>Laufende Verträge (${S.contracts.length})</h4>${S.contracts.length?S.contracts.map(contractCard).join(''):'<p class="empty">Noch keine Lieferverträge.</p>'}
+ ${pitchHTML()}
  ${recv?`<p class="small">Offene Forderungen: <b>${eur(recv)}</b> (${S.recv.map(r=>`${eur(r.amt)} ${mshort(r.due)}`).join(', ')})</p>`:''}</section></div>`;
 }
 function avatar(c,id){const hair={family:'#c9ccd1',vc:'#2b1d14',infl:'#f2c94c',angel:'#6b3b1f',strat:'#4a4f57'}[id];return `<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="${c}"/><path d="M8 56c2-13 10-19 20-19s18 6 20 19z" fill="#fff" opacity=".88"/><circle cx="28" cy="25" r="11" fill="#f1d3b8"/><path d="M17 23c0-8 5-12 11-12s11 4 11 12c-3-4-8-5-11-5s-8 1-11 5z" fill="${hair}"/>${id==='strat'?'<path d="M24 38l4 9 4-9z" fill="'+c+'"/>':''}</svg>`}
@@ -779,7 +1033,7 @@ function pUpg(){
 }
 function pReport(){
  const h=S.hist,last=h[h.length-1],cols=h.slice(-6);
- const rowsDef=[['Umsatz Onlineshop','revOn',1],['Umsatz Großkunden','revB2B',1],['Restposten','rest',1],['Wareneinsatz','cogs',-1],['Verderb','waste',-1],['Marketing & Akquise','mkt',-1],['Shop-Gebühren','fee',-1],['Fixkosten & Lager','fix',-1],['Zinsen & Strafen','int',-1]];
+ const rowsDef=[['Umsatz Onlineshop','revOn',1],['Umsatz Großkunden','revB2B',1],['Restposten','rest',1],['Wareneinsatz','cogs',-1],['Verderb','waste',-1],['Marketing & Akquise','mkt',-1],['Shop-Gebühren','fee',-1],['Fixkosten & Lager','fix',-1],['Zinsen & Strafen','int',-1],['Sonstiges (Ereignisse)','oth',-1]];
  const head=last?`Umsatz ${mname(last.m)}: ${eur(last.rev)}, Ergebnis ${eur(last.profit)}`:'Noch kein Monat abgeschlossen';
  return `<div class="grid2"><section class="card"><h3>${head}</h3><p class="small">Umsatz je Monat, Onlineshop und Großkunden gestapelt, der Punkt zeigt das Ergebnis.</p><div class="fig" id="chRev"></div></section>
  <section class="card"><h3>Firmenwert ${eur(valuation())}</h3><p class="small">Netto-Vermögen plus Jahresumsatz mal Multiplikator aus Wachstum, Marge und Bewertung.</p><div class="fig" id="chVal"></div></section>
@@ -788,7 +1042,57 @@ function pReport(){
  <section class="card"><h3>Logbuch</h3><ul class="log">${S.log.slice(0,60).map(l=>`<li class="${l.k==='bad'?'bad':''}"><span>${mshort(l.m)}</span>${esc(l.t)}</li>`).join('')}</ul></section>
  <section class="card"><h3>Spiel</h3><p class="small">Der Spielstand wird in diesem Browser gespeichert. Ein neues Spiel löscht ihn.</p><button class="btn" data-act="newgame">Neues Spiel starten</button></section></div>`;
 }
-const PANELS={einkauf:pEinkauf,produktion:pProd,vertrieb:pSales,gesellschafter:pInv,ausbau:pUpg,bericht:pReport};
+function pMarkt(){
+ const P=P_(),M=S.mgr&&MGR[S.mgr.lvl],h=S.hist[S.hist.length-1],mo=h?h.m:S.month,me=h?h.soldOn:demand(false);
+ const cs=alive().map((c,i)=>({c,s:compSales(c,mo),col:COMPCOL[i%4]})),tot=me+cs.reduce((a,x)=>a+x.s,0)||1;
+ const rel=c=>{const r=c.price/priceEff();return r<.93?'günstiger als du':r>1.07?'teurer als du':'ähnlich wie du'};
+ const rows=S.comps.map(c=>{const x=cs.find(y=>y.c===c);return `<tr><td class="nw"><span class="dot" style="background:${x?x.col:'transparent'}"></span>${esc(c.n)}</td><td data-l="Strategie">${STYLE[c.st]}</td><td class="n nw" data-l="Preis">${c.alive?(M?eur2(c.price):rel(c)):'–'}</td><td class="n" data-l="Qualität">${c.alive?(M?dec(c.q):'?'):'–'}</td><td class="n" data-l="Anteil">${x?(M?pct(x.s/tot,0):'?'):'–'}</td><td data-l="Lage">${!c.alive?'<span class="neg">insolvent</span>':c.promo?'<b>Rabattaktion</b>':c.young?'wächst schnell':c.power>1.15?'stark':c.power<.6?'<span class="neg">angeschlagen</span>':'stabil'}</td></tr>`}).join('');
+ const bar=`<div class="share" aria-label="Marktanteile"><span style="width:${(me/tot*100).toFixed(1)}%;background:${P.col}">${me/tot>.08?'Du '+pct(me/tot,0):''}</span>${cs.map(x=>`<span style="width:${(x.s/tot*100).toFixed(1)}%;background:${x.col}">${x.s/tot>.12&&M?esc(x.c.n.split(' ')[0]):''}</span>`).join('')}</div>`;
+ let mg;
+ if(!M)mg=`<p class="small">Ein Produktmanager analysiert den Markt, entwickelt Ideen für neue Produkte und schätzt Großkunden ein.</p><div class="hire">${[1,2].map(l=>`<article class="idea"><h5>${MGR[l].who}</h5><div class="small">${MGR[l].n}</div><p class="small" style="margin:8px 0">${MGR[l].d}</p><dl class="facts"><div><dt>Gehalt</dt><dd>${eur(MGR[l].sal)}/Mon.</dd></div><div><dt>Anwerbung</dt><dd>${eur(MGR[l].fee)}</dd></div></dl><button class="btn pri wide" data-act="hire" data-id="${l}" ${canSpend(MGR[l].fee)?'':'disabled'}>Einstellen</button></article>`).join('')}</div>`;
+ else{
+  const fc=[1,2,3].map(o=>`<div><span>${MN[(S.month+o)%12]}</span><b>ca. ${num(demand(false,o))}</b></div>`).join('');
+  const bp=S.mgr.lvl===2?bestPrice():null,ru=S.polNext&&(S.mgr.lvl===2||S.polNext.m-S.month<=1)?DECS[S.polNext.id]:null;
+  mg=`<div class="inv" style="margin:0 0 10px">${avatar(S.mgr.lvl===2?'#3949ab':'#2e7d6b',S.mgr.lvl===2?'strat':'angel')}<div><h5>${M.who}</h5><div class="r">${M.n} seit ${mshort(S.mgr.since)} · ${eur(M.sal)}/Mon.</div><p class="small" style="margin:6px 0 0">Nächste Produktidee ${S.ideas.length>=2?'sobald eine Idee entschieden ist':S.mgr.next<=S.month+1?'nächsten Monat':'in '+(S.mgr.next-S.month)+' Monaten'}.</p></div></div>
+  <h4>Nachfrageprognose Onlineshop</h4><div class="fc">${fc}</div><p class="small">Bei aktuellem Preis, Marketing und Bekanntheit, ohne Sonderereignisse.</p>
+  ${bp?`<h4>Preisempfehlung</h4><p>Der beste Deckungsbeitrag ergibt sich bei <b>${eur2(bp.p)}</b> je ${P.unit} (ca. ${eur(bp.v)} im Monat, genug Ware vorausgesetzt).</p><button class="btn" data-act="setPrice" data-id="${bp.p}">Preis übernehmen</button>`:''}
+  ${ru?`<div class="rumor"><b>Gerücht aus Berlin:</b> ${ru.rumor}</div>`:''}
+  <div class="row2"><button class="btn ghost" data-act="fire">${M.who} entlassen</button></div>`;
+ }
+ const ideas=S.ideas.map((x,i)=>{const v=VAR(x.vid);return `<article class="idea"><h5>${v.n}</h5><p class="small" style="margin:0 0 8px">${v.d}</p><dl class="facts"><div><dt>Prognose Nachfrage</dt><dd>+${pct(v.boost*x.est,0)}${v.seas?' + Saison':''}</dd></div><div><dt>Preisaufschlag</dt><dd>${v.prem?(v.prem>0?'+':'')+pct(v.prem*x.est,0):'–'}</dd></div><div><dt>Entwicklung</dt><dd>${eur(v.dev)}, ${v.mo} Mon.</dd></div><div><dt>Einschätzung</dt><dd>${x.est>=1.2?'Volltreffer':x.est>=.8?'solide':'riskant'}</dd></div></dl>
+  <div class="row2"><button class="btn pri" data-act="dev" data-id="${i}" ${canSpend(v.dev)?'':'disabled'}>Entwickeln · ${eur(v.dev)}</button><button class="btn ghost" data-act="drop" data-id="${i}">Verwerfen</button></div></article>`}).join('');
+ const devs=S.devs.map(d=>`<li>${VAR(d.vid).n}: fertig im ${mname(d.ready)}</li>`).join('');
+ const vars=S.vars.map(v=>{const x=VAR(v.vid);return `<tr><td>${x.n}</td><td class="n nw">+${pct(x.boost*v.m,0)}${S.month-v.at<3?' · Hype':''}</td><td class="n nw">${x.prem?pct(x.prem*v.m,0):'–'}</td><td class="nw">${mshort(v.at)}</td></tr>`}).join('');
+ return `<div class="grid2"><section class="card"><h3>Wettbewerb</h3><p class="small">Konkurrenten senken Preise, starten Aktionen, bringen neue Sorten oder gehen pleite. Ihr Durchschnittspreis bestimmt, was Kunden für normal halten.${M?'':' Ohne Produktmanager siehst du nur grobe Angaben.'}</p>${bar}
+ <div class="scroll"><table class="tbl stack"><thead><tr><th>Anbieter</th><th>Strategie</th><th class="n">Preis</th><th class="n">Qualität</th><th class="n">Anteil</th><th>Lage</th></tr></thead><tbody>
+ <tr><td class="nw"><span class="dot" style="background:${P.col}"></span><b>${esc(S.name)}</b></td><td data-l="Strategie">Du</td><td class="n nw" data-l="Preis">${eur2(priceEff())}</td><td class="n" data-l="Qualität">${dec(stockQ())}</td><td class="n" data-l="Anteil">${pct(me/tot,0)}</td><td data-l="Lage">${S.promo.t!=='none'?PROMO[S.promo.t].n:'–'}</td></tr>${rows}</tbody></table></div></section>
+ <section class="card"><h3>Produktmanagement</h3>${mg}</section>
+ <section class="card"><h3>Neue Produkte</h3><p class="small">Jede eingeführte Sorte bringt zusätzliche Onlinenachfrage, mehr Großkunden-Anfragen oder einen Preisaufschlag. In den ersten drei Monaten gibt es einen Hype-Bonus. Listung im Handel: 300 € pro Sorte und Monat.</p>
+ ${ideas||`<p class="empty">${S.mgr?'Die nächste Idee kommt bald.':'Ideen für neue Produkte liefert ein Produktmanager.'}</p>`}
+ ${devs?`<h4>In Entwicklung</h4><ul>${devs}</ul>`:''}
+ <h4>Sortiment</h4>${vars?`<div class="scroll"><table class="tbl"><thead><tr><th>Sorte</th><th class="n">Nachfrage</th><th class="n">Aufschlag</th><th>Seit</th></tr></thead><tbody>${vars}</tbody></table></div>`:`<p class="empty">Nur das Grundprodukt: ${P.line}.</p>`}</section></div>`;
+}
+function polList(){
+ const p=S.pol,P=P_(),l=[];
+ if(p.tax)l.push(`Zuckerabgabe: ${eur2(p.tax*(S.vars.some(v=>VAR(v.vid).sugar)?.5:1))} je ${P.unit}`);
+ if(p.pack)l.push(`Plastikabgabe: ${eur2(p.pack)} je ${P.unit}`);
+ if(p.adEff<1)l.push(`Werbeeinschränkung: Marketing wirkt zu ${pct(p.adEff,0)}`);
+ if(p.wage>1.001)l.push(`Lohnniveau: Personalkosten +${pct(p.wage-1,0)}`);
+ if(Math.abs(p.prodMult-1)>.001)l.push(`Energiekosten: Produktion ${p.prodMult>1?'+':'−'}${pct(Math.abs(p.prodMult-1),0)}`);
+ if(p.ampel)l.push('Nährwert-Ampel ist Pflicht');
+ if(Math.abs(p.qAdj)>.001)l.push(`Rezepturänderungen: Qualität ${p.qAdj>0?'+':'−'}${dec(Math.abs(p.qAdj),2)}`);
+ S.mods.filter(m=>m.t==='raw'&&m.left>999).forEach(m=>l.push(`Zoll auf ${P.raws.find(r=>r.id===m.id).n}: +${pct(m.m-1,0)}`));
+ Object.entries(S.fix).filter(([,f])=>f.left>0).forEach(([id,f])=>l.push(`Festpreis ${P.raws.find(r=>r.id===id).n}: ${eur2(f.p)} noch ${f.left} Mon.`));
+ return l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">Keine besonderen Auflagen. Noch.</p>';
+}
+function pNews(){
+ const n=S.news,lead=n[0],P=P_();
+ return `<article class="paper"><header class="mast"><span>${mname(S.month)}</span><h2>Branchenkurier</h2><span>Nachrichten für ${P.name}-Hersteller</span></header>
+ ${S.dq.length?`<p class="alert">Eine Entscheidung wartet auf dich: <button class="btn" data-act="showDec">${esc(DECS[S.dq[0].id].h)}</button></p>`:''}
+ ${lead?`<div class="lead"><div><span class="kind k-${lead.k}">${KIND[lead.k]} · ${mshort(lead.m)}</span><h3>${esc(lead.h)}</h3><p>${esc(lead.t)}</p></div><div class="small"><h4 style="margin-top:0">Politik und Regeln</h4>${polList()}</div></div>`:'<p class="empty">Noch keine Nachrichten. Schließe den ersten Monat ab.</p>'}
+ <div class="cols">${n.slice(1,30).map(x=>`<div class="story"><span class="kind k-${x.k}">${KIND[x.k]} · ${mshort(x.m)}</span><h4>${esc(x.h)}</h4><p>${esc(x.t)}</p></div>`).join('')}</div></article>`;
+}
+const PANELS={einkauf:pEinkauf,produktion:pProd,vertrieb:pSales,markt:pMarkt,gesellschafter:pInv,ausbau:pUpg,nachrichten:pNews,bericht:pReport};
 
 /* ---------- Diagramme ---------- */
 function yTicks(max){const st=nice(max/4)||1;const t=[];for(let v=0;v<=max+st*.01;v+=st)t.push(v);return t}
@@ -827,15 +1131,31 @@ function modal(html,closable=true){const m=$('#modal'),b=$('#mbox');b.innerHTML=
 function closeModal(){$('#modal').hidden=true}
 function showReport(r){
  const h=r.h,P=P_();
- const lines=[['Umsatz Onlineshop',h.revOn],['Umsatz Großkunden',h.revB2B],['Restposten',h.rest],['Wareneinsatz',-h.cogs],['Verderb',-h.waste],['Marketing & Akquise',-h.mkt],['Shop-Gebühren',-h.fee],['Fixkosten & Lager',-h.fix],['Zinsen & Strafen',-h.int]].filter(x=>Math.round(x[1])!==0);
+ const lines=[['Umsatz Onlineshop',h.revOn],['Umsatz Großkunden',h.revB2B],['Restposten',h.rest],['Wareneinsatz',-h.cogs],['Verderb',-h.waste],['Marketing & Akquise',-h.mkt],['Shop-Gebühren',-h.fee],['Fixkosten & Lager',-h.fix],['Zinsen & Strafen',-h.int],['Sonstiges (Ereignisse)',-(h.oth||0)]].filter(x=>Math.round(x[1])!==0);
  let html=`<h2>Monatsbericht ${mname(r.m)}</h2>
  <div class="mfig"><div><span>Ergebnis</span><b class="${h.profit<0?'neg':'pos'}">${eur(h.profit)}</b></div><div><span>Umsatz</span><b>${eur(h.rev)}</b></div><div><span>Kasse</span><b class="${h.cash<0?'neg':''}">${eur(h.cash)}</b></div><div><span>Firmenwert</span><b>${eur(h.val)}</b></div></div>
  <p class="small">Onlineshop: ${num(h.soldOn)} von ${num(h.demand)} nachgefragten ${P.units} verkauft${h.delivered?`, Großkunden: ${num(h.delivered)} ${P.units} geliefert`:''}.</p>
  <table class="tbl"><tbody>${lines.map(x=>`<tr><td>${x[0]}</td><td class="n nw ${x[1]<0?'neg':''}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Ergebnis</td><td class="n nw ${h.profit<0?'neg':'pos'}">${eur(h.profit)}</td></tr></tbody></table>
  ${r.msgs.length?`<ul class="msgs">${r.msgs.map(m=>`<li class="${m[0]}">${esc(m[1])}</li>`).join('')}</ul>`:''}`;
  if(S.over){html+=`<h3>Spielende</h3><p class="alert">${esc(S.over.text)}</p><p>Du hast ${S.month} Monate durchgehalten. Dein Privatvermögen: <b>${eur(S.priv)}</b>. Dein Anteil am letzten Firmenwert: <b>${eur(pStake()*h.val)}</b>.</p><div class="row2"><button class="btn pri" data-act="reallyNew">Neues Spiel</button><button class="btn" data-act="close">Firma ansehen</button></div>`}
- else{if(r.event||r.inv)html+=`<h3>Neu im ${mname(r.m+1)}</h3><ul class="msgs">${r.event?`<li class="ev">${esc(r.event)}</li>`:''}${r.inv?`<li class="ok">${esc(r.inv)} Siehe Gesellschafter.</li>`:''}</ul>`;html+=`<button class="btn pri wide" data-act="close">Weiter in den ${MN[(r.m+1)%12]}</button>`}
- modal(html,!S.over);
+ else{
+  const nw=r.news||[];
+  if(nw.length||r.inv||r.idea)html+=`<h3>Schlagzeilen im ${mname(r.m+1)}</h3><ul class="msgs">${nw.map(x=>`<li class="${x.k==='skandal'?'bad':x.k==='markt'?'ev':''}"><b>${esc(x.h)}.</b> ${esc(x.t)}</li>`).join('')}${r.inv?`<li class="ok">${esc(r.inv)} Siehe Gesellschafter.</li>`:''}${r.idea?`<li class="ok">${esc(r.idea)} Siehe Markt.</li>`:''}</ul>`;
+  if(r.dec)html+=r.dec.map(x=>`<p class="msgs" style="margin:6px 0"><b>${esc(x[0])}:</b> ${esc(x[1])}. ${esc(x[2])}</p>`).join('');
+  html+=S.dq.length?decHTML():`<button class="btn pri wide" data-act="close">Weiter in den ${MN[(r.m+1)%12]}</button>`;
+ }
+ curRep=r;modal(html,!S.over&&!S.dq.length);
+}
+let curRep=null;
+function decHTML(){const q=S.dq[0],D=DECS[q.id];return `<div class="dec"><span class="kind k-${D.k}">Entscheidung nötig · ${KIND[D.k]}${S.dq.length>1?` · noch ${S.dq.length-1} weitere`:''}</span><h3>${esc(D.h)}</h3><p>${esc(D.t(q.d))}</p><div class="opts">${D.o.map((o,i)=>{const c=optCost(o,q.d);return `<button class="opt" data-act="decide" data-id="${i}" ${c&&!canSpend(c)?'disabled':''}><b>${o.l}${c?' · '+eur(c):''}</b><span>${o.d}${c&&!canSpend(c)?' (zu teuer)':''}</span></button>`}).join('')}</div></div>`}
+function showDecision(){curRep=null;modal(`<h2>Entscheidung</h2>${decHTML()}`,false)}
+function decide(i){
+ const q=S.dq.shift();if(!q)return;const D=DECS[q.id],o=D.o[+i],c=optCost(o,q.d);
+ if(c){S.cash-=c;S.cur.oth+=c}
+ const res=o.run(q.d);log(`${D.h}: ${o.l}. ${res}`,'ev');save();render();
+ if(curRep){curRep.dec=(curRep.dec||[]).concat([[D.h,o.l,res]]);showReport(curRep)}
+ else if(S.dq.length)showDecision();
+ else modal(`<h2>${esc(D.h)}</h2><p><b>${esc(o.l)}.</b> ${esc(res)}</p><button class="btn pri wide" data-act="close">Weiter</button>`);
 }
 
 /* ---------- Ereignisbehandlung ---------- */
@@ -862,6 +1182,19 @@ const A={
  next:()=>endMonth(),
  close:()=>closeModal(),
  newgame:()=>modal(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand von ${esc(S.name)} wird gelöscht.</p><div class="row2"><button class="btn pri" data-act="reallyNew">Ja, neu starten</button><button class="btn" data-act="close">Abbrechen</button></div>`),
+ promo:id=>{S.promo.t=id;save();render()},
+ setPrice:id=>{S.price=+id;save();render();toast(`Shop-Preis auf ${eur2(S.price)} gesetzt.`)},
+ pitch:()=>{const p=ui.pitch,P=P_();if(!p||!p.cl)return;const ch=pitchChance(p),price=+(P.ref*p.pct).toFixed(2);
+  if(rnd()<ch){S.contracts.push({id:++S.oid,client:p.cl,qty:p.qty,price,months:p.mo,term:p.term,minQ:1.5,exp:S.month,neg:true,left:p.mo,missed:0});log(`Eigenes Angebot angenommen: ${p.cl}, ${num(p.qty)} ${P.units} pro Monat zu ${eur2(price)}.`,'ok');toast(`${p.cl} unterschreibt!`)}
+  else{S.pitched[p.cl]=S.month+2;log(`${p.cl} lehnt das Angebot ab.`);toast(`${p.cl} lehnt ab. Zwei Monate Funkstille.`)}
+  ui.pitch=null;save();render()},
+ ups:id=>{const k=S.contracts.find(x=>x.id==id);if(!k)return;k.up=true;const P=P_();if(rnd()<.45+.1*(S.stars-3)+(S.lvl.sales?.1:0)){k.qty=Math.round(k.qty*1.5/P.step)*P.step;k.price=+(k.price*.92).toFixed(2);toast(`${k.client} nimmt jetzt ${num(k.qty)} ${P.units} zu ${eur2(k.price)}.`);log(`Mehrmenge mit ${k.client} vereinbart.`,'ok')}else toast(`${k.client} braucht keine größere Menge.`);save();render()},
+ hire:id=>{const M=MGR[+id];if(!canSpend(M.fee))return;S.cash-=M.fee;S.cur.oth+=M.fee;S.mgr={lvl:+id,since:S.month,next:S.month+1};log(`${M.who} als ${M.n} eingestellt.`,'ok');toast(`${M.who} fängt an.`);save();render()},
+ fire:()=>{if(!S.mgr)return;log(`${MGR[S.mgr.lvl].who} entlassen.`);S.mgr=null;save();render()},
+ dev:id=>{const x=S.ideas[+id];if(!x)return;const v=VAR(x.vid);if(!canSpend(v.dev))return;S.cash-=v.dev;S.cur.oth+=v.dev;S.spent+=v.dev*.5;S.devs.push({vid:x.vid,m:x.m,ready:S.month+v.mo});S.ideas.splice(+id,1);log(`Entwicklung von ${v.n} gestartet.`,'ok');save();render()},
+ drop:id=>{S.ideas.splice(+id,1);save();render()},
+ decide:id=>decide(id),
+ showDec:()=>showDecision(),
  reallyNew:()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}closeModal();window.scrollTo(0,0);render()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.id,b)});
@@ -874,15 +1207,18 @@ document.addEventListener('input',e=>{
  else if(t.id==='mkt'){S.mkt=+t.value;$('#mktOut').textContent=eur(S.mkt);$('#salesSum').innerHTML=salesSum()}
  else if(t.id==='acq'){S.acq=+t.value;$('#acqOut').textContent=eur(S.acq);$('#acqSum').textContent=acqSum()}
  else if(t.id==='divAmt'){$('#divSum').textContent=divSum()}
+ else if(t.id==='promoR'){S.promo.r=+t.value;$('#promoOut').textContent=pct(S.promo.r,0);$('#salesSum').innerHTML=salesSum()}
+ else if(['pcl','pqty','ppct','pmo','pterm'].includes(t.id)&&ui.pitch){const p=ui.pitch;if(t.id==='pcl')p.cl=t.value;if(t.id==='pqty'){p.qty=+t.value;$('#pqtyOut').textContent=num(p.qty)+' '+P_().units}if(t.id==='ppct'){p.pct=+t.value;$('#ppctOut').textContent=pct(p.pct,0)+' vom Marktpreis'}if(t.id==='pmo')p.mo=+t.value;if(t.id==='pterm')p.term=+t.value;$('#pitchSum').innerHTML=pitchSum()}
 });
-document.addEventListener('change',e=>{if(S&&['price','mkt','acq'].includes(e.target.id))save()});
+document.addEventListener('change',e=>{if(S&&['price','mkt','acq','promoR'].includes(e.target.id))save()});
 
 /* ---------- Start ---------- */
 function start(data){
  let s=data&&data.S;
  if(!s){try{const t=localStorage.getItem(KEY);if(t)s=JSON.parse(t)}catch(e){}}
- if(s&&s.v===1&&PR[s.pid])S=s;
+ if(s&&s.v===1&&PR[s.pid]){S=s;migrate()}
  render();
+ if(S&&S.dq.length)showDecision();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
