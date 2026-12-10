@@ -10,9 +10,13 @@ Ein rundenbasiertes Wirtschaftsspiel im Browser: [`chargenwerk/index.html`](char
 1. **Produkt wählen** (einmalig): Süßigkeiten, Kaffee, Proteinpulver oder Energy Drinks – mit eigener Haltbarkeit, Marge, Saison und Preisschwankung.
 2. **Einkauf:** Rohstoffe an einer schwankenden Börse in den Stufen Billig, Standard oder Premium kaufen. Die Stufe bestimmt die Qualität der Charge.
 3. **Produktion:** Chargengröße (Kapitaleinsatz) und Haltbarkeit (frisch, Standard, lang haltbar) festlegen. Jede Charge hat ein Mindesthaltbarkeitsdatum; abgelaufene Ware wird entsorgt.
-4. **Vertrieb:** Onlineshop mit Preis und Marketing sowie Großkundenakquise mit Lieferverträgen, Zahlungszielen, Mindestqualität und Vertragsstrafen.
-5. **Gesellschafter:** KI-Investoren mit eigener Persönlichkeit bieten Kapital gegen Anteile, stellen Forderungen und gewähren Boni. Halten verärgerte Gesellschafter mehr als 50 %, wirst du abberufen.
-6. **Ausbau:** Produktionslinie, Hochregallager, Shop-Relaunch, Export, Vertriebsteam und Qualitätslabor.
+4. **Lager:** zwei Lager. Das Rohstofflager rechnet in Stellplätzen, das Fertigwarenlager ist ein Hochregal mit Chargen nach Haltbarkeit. Ausbaustufen, Klimaraum, Klimazone und Lagerautomatik lassen sich direkt dort kaufen.
+5. **Onlineshop:** Shop-Ansicht mit Live-Bestellungen und animiertem Versandweg (bestellt, gepackt, unterwegs, zugestellt). Dazu Versandart (Economy, Standard, Express), Versandkosten für Kunden (Pauschale, gratis ab Mindestwert, immer gratis), Packkapazität mit Überstunden und Stornos, Lieferzeiten, Retouren und eine Shop-Statistik.
+6. **Großkunden:** Akquise, Lieferverträge mit Zahlungszielen, Mindestqualität und Vertragsstrafen sowie eigene Angebote mit Mengenrabatt.
+7. **Gesellschafter:** KI-Investoren mit eigener Persönlichkeit bieten Kapital gegen Anteile, stellen Forderungen und gewähren Boni. Halten verärgerte Gesellschafter mehr als 50 %, wirst du abberufen.
+8. **Ausbau:** alle Erweiterungen gesammelt: Produktionslinie, Labor, beide Lager, Versand, Shop-Relaunch, Export und Vertriebsteam.
+
+Das Menü ist in die Bereiche Betrieb, Verkauf und Firma gegliedert und zeigt zu jedem Punkt den aktuellen Stand.
 
 Endlos-Modus mit Meilensteinen. Zufallsereignisse wie Rohstoffkrisen, Hitzewellen, Lebensmittelkontrollen oder Messen halten den Markt in Bewegung. Das Spiel endet nur durch Insolvenz oder Abberufung.
 

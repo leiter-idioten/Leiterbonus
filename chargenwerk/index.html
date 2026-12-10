@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chargenwerk Industrie-Simulator</title>
-<meta name="claude:search" content="Chargenwerk ist ein rundenbasierter Industrie- und Wirtschaftssimulator im Browser. Man produziert Süßigkeiten, Kaffee, Proteinpulver oder Energy Drinks, kauft Rohstoffe an einer Börse, plant Chargen mit Haltbarkeit und verkauft über Onlineshop, Rabattaktionen und Großkundenverträge. Konkurrenten, Investoren, ein Produktmanager für neue Sorten sowie Politik und Skandale in einer Branchenzeitung fordern Entscheidungen. Eine illustrierte Fabrik zeigt den Betrieb, ähnlich einem Tycoon-Spiel.">
+<meta name="claude:search" content="Chargenwerk ist ein rundenbasierter Industrie- und Wirtschaftssimulator im Browser. Man produziert Süßigkeiten, Kaffee, Proteinpulver oder Energy Drinks, kauft Rohstoffe an einer Börse, plant Chargen mit Haltbarkeit und lagert sie in Rohstoff- und Hochregallager und verkauft über einen Onlineshop mit Live-Bestellungen, Versand und Lieferzeiten oder an Großkunden. Konkurrenten, Investoren, ein Produktmanager für neue Sorten sowie Politik und Skandale in einer Branchenzeitung fordern Entscheidungen. Eine illustrierte Fabrik zeigt den Betrieb, ähnlich einem Tycoon-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -73,11 +73,22 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 .lg{display:flex;gap:8px;align-items:baseline}
 .lg i{flex:none;width:10px;height:10px;border-radius:2px;background:var(--p);transform:translateY(1px)}
 .lg b{font-variant-numeric:tabular-nums}
-/* tabs */
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:14px;padding-bottom:4px;scrollbar-width:thin}
-.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;position:relative}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--yel);color:#14171b;font-size:12px;font-weight:700}
+/* navigation */
+.nav{display:flex;flex-wrap:wrap;gap:10px 12px;padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ng{display:flex;flex-direction:column;gap:4px}
+.ngl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-left:4px}
+.ngb{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.nb{position:relative;display:grid;grid-template-columns:22px auto;column-gap:8px;align-items:center;text-align:left;min-height:50px;padding:6px 11px 6px 9px;border:0;border-radius:9px;background:transparent}
+.nb svg{grid-row:span 2;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb .nl{font-weight:700;font-size:15px;line-height:1.15;white-space:nowrap}
+.nb small{font-size:12px;line-height:1.2;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb:hover{background:var(--bg)}
+.nb.on{background:var(--ink);color:var(--bg)}
+.nb.on small{color:inherit;opacity:.72}
+.nb em{position:absolute;top:3px;right:3px;font-style:normal;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--yel);color:#14171b;font-size:11px;font-weight:700}
+.nb em.r{background:var(--neg);color:#fff}
+@media (max-width:1399px){.nav{display:grid;grid-template-columns:3fr 3fr 4fr;gap:10px}.ngb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.nb{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:2px;padding:8px 4px}.nb svg{grid-row:auto}.nb small{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:760px){.nav{display:grid;grid-template-columns:1fr;gap:8px}.ngb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.nb{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:3px;padding:8px 2px;min-height:58px}.nb svg{grid-row:auto}.nb .nl{font-size:13px}.nb small{display:none}}
 .panel{padding-top:16px;padding-bottom:120px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -191,6 +202,67 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px sol
 .story h4{font-size:22px;margin:4px 0}
 .story p{font-size:15px;margin:0}
 @media (max-width:700px){.lead{grid-template-columns:1fr}.fc{grid-template-columns:1fr}}
+/* lager */
+.whhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.gauge{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
+.gbar{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex}
+.gbar i{display:block;height:100%;box-shadow:inset -1px 0 #0003}
+.gauge b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px}
+.slots i{display:block;aspect-ratio:1.5;border-radius:3px;border:1px dashed color-mix(in srgb,var(--mut) 45%,transparent)}
+.slots i.f{border:0;background:linear-gradient(to top,var(--c) var(--f),color-mix(in srgb,var(--c) 16%,var(--bg)) var(--f));box-shadow:inset 0 0 0 1px #0003}
+.rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:8px 8px 0;border-radius:10px 10px 0 0;background:var(--in);border-bottom:4px solid #e0762b}
+.rack i{display:block;aspect-ratio:1.25;border-radius:2px;background:#ffffff10;margin-bottom:3px;box-shadow:0 3px #3e8ed0}
+.rack i.f{background:linear-gradient(to top,var(--c) var(--f),#ffffff10 var(--f))}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:8px 0 10px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #0003}
+.um{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.um h5{margin:0;font-size:17px}
+.um p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.um p b{color:var(--ink);font-weight:600}
+.um .pips{margin:5px 0 2px}
+/* shop */
+.sd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:8px}
+.browser{border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;box-shadow:0 8px 22px #0000000d}
+.bbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bbar i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bbar span{margin-left:8px;flex:1;background:var(--bg);border-radius:6px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp{display:grid;grid-template-columns:minmax(96px,160px) minmax(0,1fr);gap:16px;padding:16px}
+.pimg{position:relative;aspect-ratio:1;border-radius:10px;background:color-mix(in srgb,var(--p) 13%,var(--panel));display:grid;place-items:center}
+.pimg svg{width:56%;height:72%}
+.bdg{position:absolute;top:8px;left:8px;background:var(--neg);color:#fff;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.pp h4{margin:2px 0 4px;font-size:22px}
+.pprice{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:36px;line-height:1.1;margin:6px 0 2px;white-space:nowrap}
+.pprice s{font-size:21px;color:var(--mut);margin-right:8px;font-weight:700}
+.instock{font-size:14px;font-weight:600;margin-top:6px}
+.instock::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:6px}
+.instock.s0{color:var(--neg)}.instock.s1{color:light-dark(#a36200,#ffb547)}.instock.s2{color:var(--pos)}
+.cartbtn{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;background:var(--p);color:#fff;font-weight:700;font-size:14px}
+.feed{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;display:flex;flex-direction:column;min-height:280px;overflow:hidden}
+.feed h4{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pos);animation:blink 1.4s infinite}
+#feed{list-style:none;margin:0;padding:0;overflow:hidden;flex:1}
+#feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+#feed li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#feed li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#feed li small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+#feed li.new{animation:slide .5s ease-out}
+#feed li.wait{color:var(--mut)}
+#feed li.wait em{color:var(--neg)}
+@keyframes slide{from{opacity:0;transform:translateY(-14px);background:color-mix(in srgb,var(--yel) 30%,transparent)}}
+@keyframes blink{50%{opacity:.25}}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 6px;text-align:center}
+.trk{position:absolute;left:12.5%;right:12.5%;top:26px;height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+.trk i{position:absolute;top:-7px;width:18px;height:16px;margin-left:-9px;border-radius:3px;background:#c8935a;box-shadow:inset 0 -4px #0002,inset 7px 0 0 -5px #fff6;animation:ride var(--dur) linear infinite}
+.flow.hot .trk i{background:#d9573f}
+@keyframes ride{from{left:0}to{left:100%}}
+.stn{position:relative;z-index:1;display:grid;justify-items:center;gap:1px;padding:0 4px}
+.stn svg{width:56px;height:56px;padding:14px;border-radius:50%;background:var(--panel);border:2px solid var(--line);fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.stn b{font-size:14px}
+.stn strong{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:26px;line-height:1.1;white-space:nowrap}
+.stn span{font-size:12.5px;color:var(--mut);line-height:1.25}
+@media (prefers-reduced-motion:reduce){.live,.trk i,#feed li.new{animation:none}}
+@media (max-width:760px){.sd{grid-template-columns:1fr}.feed{min-height:0}.pp{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px}.pprice{font-size:30px}.stn svg{width:46px;height:46px;padding:11px}.trk{top:21px}.stn strong{font-size:21px}.stn b{font-size:13px}}
 /* bottom bar */
 .act{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:3px solid var(--yel);box-shadow:0 -6px 20px #0002}
 .actin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px)}
@@ -241,7 +313,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px sol
 .howto summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .howto li{margin-bottom:6px}
 @media (max-width:760px){.herotxt{grid-template-columns:1fr}.poster{font-size:64px}}
-@media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:24px}.big{font-size:34px}.mon{font-size:24px}.actin .small{display:none}.next{padding:0 16px;font-size:16px}.panel{padding-bottom:110px}.tbl{font-size:14px}.tbl td{padding:6px 5px}.card{padding:14px}h3{font-size:25px}.seg{grid-template-columns:1fr}}
+@media (max-width:600px){.top{padding-top:12px;padding-bottom:12px}.top h1{font-size:30px;margin-bottom:10px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.kpi{padding-left:8px}.kpi b{font-size:21px}.kpi small{display:block;font-size:11.5px;line-height:1.25}.um{grid-template-columns:1fr}.um .btn{width:100%}.big{font-size:34px}.mon{font-size:24px}.actin .small{display:none}.next{padding:0 16px;font-size:16px}.panel{padding-bottom:110px}.tbl{font-size:14px}.tbl td{padding:6px 5px}.card{padding:14px}h3{font-size:25px}.seg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -273,29 +345,36 @@ const fq=(q,u)=>(q<100?dec(q,q<10?2:1):num(q))+' '+u;
 const PR={
  candy:{name:'Süßigkeiten',line:'Fruchtgummi in der 200-g-Tüte',unit:'Tüte',units:'Tüten',col:'#e3245f',ref:2.99,base:6000,cap:9000,prod:.35,shelf:4,fixed:3800,step:50,pstep:.05,
   season:[.95,.9,1.05,1.25,.95,.85,.8,.85,.95,1.1,1.2,1.5],
-  raws:[{id:'zucker',n:'Zucker',u:'kg',per:.12,p:.95,vol:.04,c:'#f4f1ea'},{id:'pektin',n:'Pektin',u:'kg',per:.02,p:12,vol:.05,c:'#e8c88a'},{id:'aroma',n:'Fruchtaromen',u:'kg',per:.005,p:38,vol:.06,c:'#ff7a3d'},{id:'tuete',n:'Tüten',u:'Stk',per:1,p:.12,vol:.03,c:'#9fb3c8'}],
+  raws:[{id:'zucker',pal:250,n:'Zucker',u:'kg',per:.12,p:.95,vol:.04,c:'#f4f1ea'},{id:'pektin',pal:100,n:'Pektin',u:'kg',per:.02,p:12,vol:.05,c:'#e8c88a'},{id:'aroma',pal:40,n:'Fruchtaromen',u:'kg',per:.005,p:38,vol:.06,c:'#ff7a3d'},{id:'tuete',pal:3000,pk:true,n:'Tüten',u:'Stk',per:1,p:.12,vol:.03,c:'#9fb3c8'}],
   clients:['Supermarktkette Nordfrisch','Kinokette Lichtspiel','Tankstellen Kraftstrom','Drogerie Klarbach','Bahnhofskioske Union','Freizeitpark Wolkenstein'],
   note:'Günstige Rohstoffe und hoher Absatz, aber nur 4 Monate haltbar und hitzeempfindlich.'},
  coffee:{name:'Kaffee',line:'Röstkaffee, 500 g ganze Bohne',unit:'Packung',units:'Packungen',col:'#8a5430',ref:11.9,base:1500,cap:2300,prod:.9,shelf:12,fixed:3800,step:10,pstep:.1,
   season:[1.15,1.1,1.05,.95,.9,.85,.8,.85,.95,1.05,1.15,1.3],
-  raws:[{id:'rohkaffee',n:'Rohkaffee',u:'kg',per:.6,p:5.5,vol:.11,c:'#7d9b45'},{id:'ventil',n:'Aromabeutel',u:'Stk',per:1,p:.3,vol:.03,c:'#3a3a3a'},{id:'gas',n:'Röstgas',u:'kWh',per:1.4,p:.12,vol:.08,c:'#5fb0e8'}],
+  raws:[{id:'rohkaffee',pal:240,n:'Rohkaffee',u:'kg',per:.6,p:5.5,vol:.11,c:'#7d9b45'},{id:'ventil',pal:1000,pk:true,n:'Aromabeutel',u:'Stk',per:1,p:.3,vol:.03,c:'#3a3a3a'},{id:'gas',pal:1600,n:'Röstgas',u:'kWh',per:1.4,p:.12,vol:.08,c:'#5fb0e8'}],
   clients:['Hotelgruppe Alpenblick','Bürodienst Kaffeeklatsch','Feinkost Lindner','Bäckereikette Kornfeld','Mensa-Verbund Süd','Café-Kette Bohnenhaus'],
   note:'Stark im Winter und 12 Monate haltbar, aber die Rohkaffeepreise schwanken heftig.'},
  protein:{name:'Proteinpulver',line:'Whey-Protein, 1-kg-Dose',unit:'Dose',units:'Dosen',col:'#2f5fd0',ref:29.9,base:600,cap:920,prod:1.4,shelf:18,fixed:3800,step:5,pstep:.5,
   season:[1.45,1.2,1.15,1.1,1.05,1,.9,.85,.95,.95,.85,.75],
-  raws:[{id:'whey',n:'Molkenprotein',u:'kg',per:.85,p:10.5,vol:.08,c:'#f1e6c8'},{id:'suess',n:'Aroma & Süße',u:'kg',per:.03,p:28,vol:.05,c:'#c86bd8'},{id:'dose',n:'Dosen',u:'Stk',per:1,p:.65,vol:.03,c:'#c0c6cf'}],
+  raws:[{id:'whey',pal:150,n:'Molkenprotein',u:'kg',per:.85,p:10.5,vol:.08,c:'#f1e6c8'},{id:'suess',pal:20,n:'Aroma & Süße',u:'kg',per:.03,p:28,vol:.05,c:'#c86bd8'},{id:'dose',pal:300,pk:true,n:'Dosen',u:'Stk',per:1,p:.65,vol:.03,c:'#c0c6cf'}],
   clients:['FitWerk Studios','Sportnahrung Direkt','Drogerie Klarbach','Crossbox Verbund','Vereinsheim Liga','Physio-Zentrum Mitte'],
   note:'Hohe Marge und 18 Monate haltbar, dafür teure Rohstoffe und viel gebundenes Kapital.'},
  energy:{name:'Energy Drinks',line:'Energy Drink, 0,25-l-Dose',unit:'Dose',units:'Dosen',col:'#0e8f9e',ref:1.49,base:12000,cap:18000,prod:.18,shelf:10,fixed:3800,step:100,pstep:.01,
   season:[.8,.8,.9,1,1.15,1.35,1.45,1.4,1.1,.95,.85,.95],
-  raws:[{id:'sirup',n:'Zuckersirup',u:'kg',per:.03,p:1.1,vol:.04,c:'#f2d16b'},{id:'koffein',n:'Koffein & Taurin',u:'kg',per:.0015,p:55,vol:.06,c:'#ffffff'},{id:'aromae',n:'Aromen',u:'kg',per:.001,p:40,vol:.05,c:'#ff4d6d'},{id:'dosen',n:'Alu-Dosen',u:'Stk',per:1,p:.14,vol:.07,c:'#aab4bf'}],
+  raws:[{id:'sirup',pal:150,n:'Zuckersirup',u:'kg',per:.03,p:1.1,vol:.04,c:'#f2d16b'},{id:'koffein',pal:25,n:'Koffein & Taurin',u:'kg',per:.0015,p:55,vol:.06,c:'#ffffff'},{id:'aromae',pal:20,n:'Aromen',u:'kg',per:.001,p:40,vol:.05,c:'#ff4d6d'},{id:'dosen',pal:4000,pk:true,n:'Alu-Dosen',u:'Stk',per:1,p:.14,vol:.07,c:'#aab4bf'}],
   clients:['Tankstellen Kraftstrom','Späti-Großhandel Ost','Festival Sonnenwende','Gaming-Arena Pixel','Supermarktkette Nordfrisch','Uni-Kioske Campus'],
   note:'Riesige Stückzahlen bei kleiner Marge, Sommergeschäft und stark vom Marketing getrieben.'}
 };
 const TIERS=[{n:'Billig',m:.7,q:1},{n:'Standard',m:1,q:2},{n:'Premium',m:1.45,q:3}];
 const PRES={frisch:{n:'Frisch',d:'Ohne Konservierung: kürzer haltbar, Qualität +0,25',sh:.6,c:1,q:.25},std:{n:'Standard',d:'Normale Rezeptur und Verpackung',sh:1,c:1,q:0},lang:{n:'Lang haltbar',d:'Schutzatmosphäre: viel länger haltbar, Produktion +20 %, Qualität −0,2',sh:1.7,c:1.2,q:-.2}};
 const LINE_CAP=[1,1.8,3.2,5.5],LINE_COST=[0,30000,75000,180000],LINE_FIX=[1,1.5,2.3,3.6];
-const STORE_MULT=[2.5,5,10],STORE_COST=[0,15000,45000],STORE_FIX=[0,700,1800];
+const STORE_MULT=[2.5,5,10,18],STORE_COST=[0,15000,45000,110000],STORE_FIX=[0,700,1800,3500];
+const RAW_CAP=[25,50,100,200],RAW_COST=[0,12000,35000,90000],RAW_FIX=[0,350,900,2000];
+const PACK_MULT=[1.2,3,7,16],PACK_COST=[0,8000,25000,60000],PACK_FIX=[0,500,1300,2800],PACK_N=['Packtisch','Packstraße','Versandhalle','Versandzentrum'];
+const BASKET={candy:4,coffee:2,protein:1.2,energy:12},SHIPFEE=4.9;
+const SPEED={eco:{n:'Economy',days:'4–6 Tage',dd:'4–6',c:3.9,f:.93,st:-.1,dur:9,t:'Nachfrage −7 %, Bewertungen leiden etwas.'},std:{n:'Standard',days:'2–3 Tage',dd:'2–3',c:4.9,f:1,st:0,dur:6,t:'Was Kunden erwarten.'},exp:{n:'Express',days:'1 Tag',dd:'1',c:8.9,f:1.1,st:.15,dur:3.2,t:'Nachfrage +10 %, bessere Bewertungen.'}};
+const FEES={flat:{n:'Versandkosten',d:'Kunde zahlt 4,90 € je Bestellung. Bei Standardversand kostenneutral.',f:1,pay:1,bk:1},ab:{n:'Gratis ab Mindestwert',d:'Größere Warenkörbe, Nachfrage +6 %. Etwa jede zweite Bestellung zahlt Versand.',f:1.06,pay:.5,bk:1.18},free:{n:'Immer gratis',d:'Nachfrage +15 %, du trägst alle Versandkosten.',f:1.15,pay:0,bk:1}};
+const CITIES=['Berlin','Hamburg','München','Köln','Leipzig','Dresden','Stuttgart','Frankfurt','Bremen','Hannover','Nürnberg','Münster','Freiburg','Kiel','Rostock','Erfurt','Mainz','Augsburg','Bochum','Potsdam','Regensburg','Göttingen','Lübeck','Ulm','Kassel','Bielefeld'];
+const EXCITIES=['Wien','Zürich','Graz','Basel','Amsterdam','Brüssel','Luxemburg','Salzburg','Utrecht','Bern'];
 const PERS=[
  {id:'family',n:'Bernd Hagedorn',r:'Family Office Hagedorn',vf:.95,col:'#9a7442',want:'Keine Verlustmonate und mindestens eine Ausschüttung pro Quartal.',perk:'Geduldiges Geld: Kreditlinie +25.000 €',q:['Solide Ware, solide Zahlen. Ich steige ein, wenn regelmäßig ausgeschüttet wird.','Mein Großvater hat mit einer Mühle angefangen. Ich mag Leute, die keine Verluste machen.']},
  {id:'vc',n:'Vera Kranich',r:'Kranich Ventures',vf:.75,col:'#d4471d',want:'Der Quartalsumsatz wächst um mindestens 8 %.',perk:'Netzwerk: Bewertungsmultiplikator +0,3',q:['Ich sehe hier eine Rakete, wenn ihr Gas gebt. Wachstum ist alles.','Langsames Wachstum ist Stillstand. Ich will jedes Quartal mehr sehen.']},
@@ -352,7 +431,18 @@ const MGR=[null,{n:'Junior-Produktmanagerin',who:'Mia Krause',sal:2500,fee:2000,
  {n:'Senior-Produktmanager',who:'Jonas Albrecht',sal:5000,fee:4000,every:2,noise:.08,d:'Alle zwei Monate eine Idee mit treffsicherer Prognose, Preisempfehlung und frühen Hinweisen aus der Politik.'}];
 const PROMO={none:{n:'Keine',d:'Normaler Verkauf'},rabatt:{n:'Rabattaktion',d:'Preisnachlass, dafür mehr Sichtbarkeit'},bundle:{n:'Mengenrabatt',d:'Ab drei Stück 12 % günstiger, größere Warenkörbe'},proben:{n:'Gratisproben',d:'4 % der Nachfrage als Proben, mehr Bekanntheit'}};
 const KIND={pol:'Politik',skandal:'Skandal',markt:'Markt',comp:'Konkurrenz'};
-const TABS=[['einkauf','Einkauf'],['produktion','Produktion'],['vertrieb','Vertrieb'],['markt','Markt'],['gesellschafter','Gesellschafter'],['ausbau','Ausbau'],['nachrichten','Nachrichten'],['bericht','Bericht']];
+const NAV=[['Betrieb',[['einkauf','Einkauf'],['lager','Lager'],['produktion','Produktion']]],['Verkauf',[['shop','Onlineshop'],['kunden','Großkunden'],['markt','Markt']]],['Firma',[['gesellschafter','Investoren'],['ausbau','Ausbau'],['nachrichten','Nachrichten'],['bericht','Bericht']]]];
+const ICON={einkauf:'<path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+ lager:'<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
+ produktion:'<path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 18h2M12 18h2"/>',
+ shop:'<path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+ kunden:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+ markt:'<path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/>',
+ gesellschafter:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.8 3 6"/>',
+ ausbau:'<path d="M6 21V4h2l12 4H8M3 21h8M18 8v4"/><rect x="16" y="12" width="4" height="3"/>',
+ nachrichten:'<rect x="3" y="5" width="14" height="15" rx="1"/><path d="M17 9h3v9a2 2 0 0 1-4 0M6 9h8M6 13h8M6 16h5"/>',
+ bericht:'<path d="M11 3v10h10A10 10 0 1 1 11 3z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/>'};
+const FLOWI=[ICON.shop,'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',ICON.kunden,'<path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/>'];
 
 let S=null,tab='einkauf',chartRO=null;
 const ui={buyN:null,tier:1,prodN:null,pick:'candy',coName:'Manufaktur Morgenrot'};
@@ -369,19 +459,36 @@ const storeCap=()=>Math.round(P_().cap*STORE_MULT[S.lvl.store-1]);
 const stock=()=>S.batches.reduce((a,b)=>a+b.qty,0);
 const rawPrice=r=>S.fix[r.id]&&S.fix[r.id].left>0?S.fix[r.id].p:r.p*S.pm[r.id]*modMult('raw',r.id);
 const unitProd=()=>P_().prod*PRES[S.pres].c*(perk('angel')?.9:1)*S.pol.prodMult+S.pol.tax*(S.vars.some(v=>VAR(v.vid).sugar)?.5:1)+S.pol.pack;
-const shelfFor=k=>Math.max(1,Math.round(P_().shelf*PRES[k].sh));
+const shelfFor=k=>Math.max(1,Math.round(P_().shelf*PRES[k].sh))+(S.lvl.klima?1:0);
 const minRest=()=>Math.max(1,Math.ceil(P_().shelf*.3));
 const creditLimit=()=>20000+(perk('family')?25000:0)+(S.lvl.line-1)*10000;
 const canSpend=x=>S.cash-x>=-creditLimit();
 const pStake=()=>Math.max(0,1-S.inv.reduce((a,i)=>a+i.stake,0));
-const fixedCosts=()=>Math.round((P_().fixed*LINE_FIX[S.lvl.line-1]+(S.lvl.sales?2500:0))*S.pol.wage+STORE_FIX[S.lvl.store-1]+(S.lvl.lab?600:0)+(S.mgr?MGR[S.mgr.lvl].sal:0)+S.vars.length*300);
+const fixedCosts=()=>Math.round((P_().fixed*LINE_FIX[S.lvl.line-1]+(S.lvl.sales?2500:0))*S.pol.wage+STORE_FIX[S.lvl.store-1]+RAW_FIX[S.lvl.raw-1]+PACK_FIX[S.lvl.pack]+(S.lvl.klima?400:0)+(S.lvl.rawklima?250:0)+(S.lvl.auto?500:0)+(S.lvl.lab?600:0)+(S.mgr?MGR[S.mgr.lvl].sal:0)+S.vars.length*300);
 const qLabel=q=>q<1.5?'Einfach':q<2.3?'Standard':'Premium';
 const stockQ=()=>{const n=stock();return n?S.batches.reduce((a,b)=>a+b.q*b.qty,0)/n:2};
 const reserved=()=>S.contracts.reduce((a,k)=>a+k.qty,0);
 const eligible=k=>S.batches.filter(b=>b.q>=k.minQ&&b.exp-S.month>=minRest()).reduce((a,b)=>a+b.qty,0);
 const estUC=()=>P_().raws.reduce((a,r)=>a+r.per*rawPrice(r),0)+unitProd();
-const blankCur=()=>({oth:0,revOn:0,revB2B:0,rest:0,cogs:0,waste:0,wasteU:0,fee:0,mkt:0,fix:0,int:0,prodU:0,prodQs:0,missed:0,delivered:0,div:0});
+const blankCur=()=>({ship:0,ret:0,oth:0,revOn:0,revB2B:0,rest:0,cogs:0,waste:0,wasteU:0,fee:0,mkt:0,fix:0,int:0,prodU:0,prodQs:0,missed:0,delivered:0,div:0});
 const starsH=s=>`<span class="stars" role="img" aria-label="${dec(s)} von 5 Sternen">★★★★★<span class="f" style="width:${(s/5*100).toFixed(0)}%">★★★★★</span></span>`;
+const rawCap=()=>RAW_CAP[S.lvl.raw-1];
+const rawUsed=()=>P_().raws.reduce((a,r)=>a+S.raw[r.id].q/r.pal,0);
+const rawFree=()=>Math.max(0,rawCap()-rawUsed());
+const ppu=()=>P_().raws.reduce((a,r)=>a+r.per/r.pal,0);
+const fitN=()=>{const st=P_().step;return Math.max(0,Math.floor(rawFree()/ppu()/st)*st)};
+const fpal=x=>dec(x,x<10?1:0);
+const basket=()=>BASKET[S.pid]*FEES[S.ship.fee].bk*(S.promo.t==='bundle'?1.25:1);
+const packCap=()=>Math.round(P_().base/BASKET[S.pid]*PACK_MULT[S.lvl.pack]*(S.lvl.auto?1.15:1));
+const shipF=()=>SPEED[S.ship.sp].f*FEES[S.ship.fee].f;
+const shipNet=()=>SPEED[S.ship.sp].c-SHIPFEE*FEES[S.ship.fee].pay;
+const abThr=()=>Math.max(15,Math.round(BASKET[S.pid]*P_().ref*1.5/5)*5);
+const retRate=q=>.01+Math.max(0,2.2-q)*.025;
+function shopPlan(d,free){
+ const bk=basket(),cap=packCap(),can=Math.min(d,free),maxU=cap*1.3*bk,u=Math.round(Math.min(can,maxU)),o=u/bk;
+ return {d,bk,cap,u,orders:Math.round(o),lost:Math.round(Math.max(0,can-maxU)),out:Math.round(Math.max(0,d-free)),delay:o>cap?Math.ceil(1+3*(o-cap)/(.3*cap)):0,load:cap?o/cap:0};
+}
+const shopNow=()=>shopPlan(demand(false),Math.max(0,stock()-reserved()));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2800)}
 function log(t,k='info',m){S.log.unshift({m:m??S.month,t,k});if(S.log.length>160)S.log.length=160}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -407,10 +514,10 @@ function demand(r,mo=0){
  const mktF=.55+.75*(1-Math.exp(-S.mkt*S.pol.adEff/M0()));
  const starF=.55+.15*(S.stars-1);
  const amp=S.pol.ampel?(q>=2.4?1.1:q<1.8?.85:1):1;
- const f=P.base*S.aware*P.season[m%12]*priceF*mktF*starF*(1+.2*S.lvl.shop)*(S.lvl.export?1.5:1)*(perk('infl')?1.25:1)*(mo?1:modMult('on'))*compF()*(1+varBoost(m))*promoBoost()*amp;
+ const f=P.base*S.aware*P.season[m%12]*priceF*mktF*starF*(1+.2*S.lvl.shop)*(S.lvl.export?1.5:1)*(perk('infl')?1.25:1)*(mo?1:modMult('on'))*compF()*(1+varBoost(m))*promoBoost()*amp*shipF();
  return Math.round(f*(r?(.88+.24*rnd()):1));
 }
-function bestPrice(){const P=P_(),old=S.price,uc=avgUC();let best=old,bv=-1e12;for(let f=.6;f<=1.7;f+=.02){S.price=Math.round(P.ref*f/P.pstep)*P.pstep;const v=demand(false)*(priceEff()*.91-uc);if(v>bv){bv=v;best=S.price}}S.price=old;return {p:best,v:bv-S.mkt}}
+function bestPrice(){const P=P_(),old=S.price,uc=avgUC();let best=old,bv=-1e12;for(let f=.6;f<=1.7;f+=.02){S.price=Math.round(P.ref*f/P.pstep)*P.pstep;const d=demand(false),v=d*(priceEff()*.91-uc)-d/basket()*shipNet();if(v>bv){bv=v;best=S.price}}S.price=old;return {p:best,v:bv-S.mkt}}
 function clientPref(name){const h=[...name].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),P=P_();return Math.max(P.step,Math.round(P.base*(.15+.45*(h%1000)/1000)/P.step)*P.step)}
 function pitchChance(p){const P=P_(),ratio=p.qty/clientPref(p.cl),exp=clamp(.7-.06*Math.log2(ratio),.45,.85);
  return clamp(.5+(exp-p.pct)*4-Math.max(0,Math.abs(Math.log2(ratio))-1)*.25+(S.stars-3)*.12+.04*p.term+(S.lvl.sales?.08:0)-(p.mo>=12?.05:0),.02,.95)}
@@ -420,6 +527,9 @@ function migrate(){
  S.mgr??=null;S.ideas??=[];S.devs??=[];S.vars??=[];S.promo??={t:'none',r:.15};S.promoLog??=[];S.pitched??={};
  S.pol??={tax:0,pack:0,adEff:1,wage:1,prodMult:1,qAdj:0,ampel:false,cap:1};S.flags??={};S.news??=[];S.dq??=[];S.polNext??=null;S.fix??={};S.used??={};
  S.cur.oth??=0;if(S.compBase==null)S.compBase=compSum();
+ const L=S.lvl;S.ship??={sp:'std',fee:'flat'};S.cur.ship??=0;S.cur.ret??=0;S.reviews??=0;L.klima??=0;L.rawklima??=0;L.auto??=0;
+ if(L.raw==null){const u=P.raws.reduce((a,r)=>a+S.raw[r.id].q/r.pal,0);L.raw=1;while(L.raw<4&&RAW_CAP[L.raw-1]<u)L.raw++}
+ if(L.pack==null){const h=S.hist[S.hist.length-1],o=h?h.demand/BASKET[S.pid]*1.15:0;L.pack=0;while(L.pack<3&&P.base/BASKET[S.pid]*PACK_MULT[L.pack]<o)L.pack++}
 }
 function growth(){const h=S.hist;if(h.length<4)return 0;const n=Math.min(3,Math.floor(h.length/2));const a=h.slice(-n).reduce((s,x)=>s+x.rev,0),b=h.slice(-2*n,-n).reduce((s,x)=>s+x.rev,0);return b>0?clamp(a/b-1,-.9,2):(a>0?.5:0)}
 function valuation(){
@@ -442,7 +552,7 @@ function newGame(name,pid){
  const P=PR[pid],raw={},pm={},lastP={};
  P.raws.forEach(r=>{raw[r.id]={q:0,qs:0,v:0};pm[r.id]=1;lastP[r.id]=r.p});
  S={v:1,name,pid,month:0,cash:50000,priv:0,raw,pm,lastP,batches:[],bn:0,oid:0,capUsed:0,
-  lvl:{line:1,store:1,shop:0,export:0,sales:0,lab:0},spent:0,price:P.ref,mkt:0,acq:0,pres:'std',
+  lvl:{line:1,store:1,raw:1,pack:0,klima:0,rawklima:0,auto:0,shop:0,export:0,sales:0,lab:0},spent:0,price:P.ref,mkt:0,acq:0,pres:'std',
   aware:.4,stars:3,offers:[],contracts:[],recv:[],inv:[],invOffer:null,seek:false,hist:[],log:[],mods:[],broke:0,over:null,
   cur:blankCur(),lastDiv:-99,miles:{}};
  migrate();S.mkt=nice(M0());
@@ -458,6 +568,8 @@ function buy(fill){
  let cost=0;const q={};
  P.raws.forEach(r=>{const need=fill?Math.max(0,n*r.per-S.raw[r.id].q):n*r.per;q[r.id]=need;cost+=need*rawPrice(r)*t.m});
  if(cost<=0){toast(fill?'Das Lager reicht schon für diese Menge.':'Bitte eine Stückzahl eingeben.');return}
+ const need=P.raws.reduce((a,r)=>a+q[r.id]/r.pal,0);
+ if(need>rawFree()+1e-6){toast(`Zu wenig Platz im Rohstofflager: ${fpal(need)} Stellplätze nötig, nur ${fpal(rawFree())} frei.`);return}
  if(!canSpend(cost)){toast(`Zu teuer: ${eur(cost)} würden die Kreditlinie sprengen.`);return}
  P.raws.forEach(r=>{const st=S.raw[r.id],x=q[r.id];st.q+=x;st.qs+=x*t.q;st.v+=x*rawPrice(r)*t.m});
  S.cash-=cost;log(`Rohstoffe (${t.n}) für ${num(n)} ${P.units} gekauft: ${eur(cost)}.`);
@@ -466,6 +578,7 @@ function buy(fill){
 function buyOne(id){
  const r=P_().raws.find(x=>x.id===id),t=TIERS[ui.tier],x=Math.max(0,+($('#b-'+id)?.value)||0);
  if(!x)return;const cost=x*rawPrice(r)*t.m;
+ if(x/r.pal>rawFree()+1e-6){toast(`Zu wenig Platz im Rohstofflager: ${fpal(x/r.pal)} Stellplätze nötig, nur ${fpal(rawFree())} frei.`);return}
  if(!canSpend(cost)){toast(`Zu teuer: ${eur(cost)} würden die Kreditlinie sprengen.`);return}
  const st=S.raw[id];st.q+=x;st.qs+=x*t.q;st.v+=cost;S.cash-=cost;
  log(`${fq(x,r.u)} ${r.n} (${t.n}) gekauft: ${eur(cost)}.`);toast(`${r.n} gekauft für ${eur(cost)}.`);save();render();
@@ -522,16 +635,27 @@ function genInvOffer(rep){
  rep.inv=`${p.n} möchte einsteigen: ${eur(amt)} für ${pct(S.invOffer.stake)} der Anteile.`;
 }
 function upgrades(){
- const P=P_(),L=S.lvl;
+ const P=P_(),L=S.lvl,bo=P.base/BASKET[S.pid];
  return [
-  {id:'line',n:'Produktionslinie',lv:L.line,max:4,cost:LINE_COST[L.line],d:'Mehr Kapazität pro Monat. Erhöht Fixkosten und Kreditlinie.',now:`${num(P.cap*LINE_CAP[L.line-1])} ${P.units} pro Monat, Fixkosten ${eur(P.fixed*LINE_FIX[L.line-1])}`,nx:L.line<4?`${num(P.cap*LINE_CAP[L.line])} ${P.units} pro Monat, Fixkosten ${eur(P.fixed*LINE_FIX[L.line])}`:''},
-  {id:'store',n:'Hochregallager',lv:L.store,max:3,cost:STORE_COST[L.store],d:'Mehr Platz für Fertigware. Lager kostet Miete.',now:`${num(P.cap*STORE_MULT[L.store-1])} Plätze`,nx:L.store<3?`${num(P.cap*STORE_MULT[L.store])} Plätze, ${eur(STORE_FIX[L.store])} Miete im Monat`:''},
-  {id:'shop',n:'Shop-Relaunch',lv:L.shop,max:2,cost:[12000,30000][L.shop],d:'Bessere Produktseiten und schnellerer Checkout.',now:L.shop?`+${L.shop*20} % Onlinenachfrage`:'Baukasten-Shop',nx:L.shop<2?`+${(L.shop+1)*20} % Onlinenachfrage`:''},
-  {id:'export',n:'Internationaler Versand',lv:L.export,max:1,cost:50000,req:S.stars>=3.6,reqT:'Erst ab 3,6 Sternen',d:'Marktplätze in Österreich, der Schweiz und Benelux.',now:'Nur Deutschland',nx:'+50 % Onlinenachfrage'},
-  {id:'sales',n:'Vertriebsteam',lv:L.sales,max:1,cost:8000,d:'Zwei Key-Account-Manager für Großkunden. 2.500 € Gehalt pro Monat.',now:'Du machst den Vertrieb selbst',nx:'+1 Anfrage pro Monat, bessere Preise'},
-  {id:'lab',n:'Qualitätslabor',lv:L.lab,max:1,cost:20000,d:'Eigene Analytik. 600 € Betriebskosten pro Monat.',now:'Externe Proben',nx:'+0,2 Qualität je Charge, Kontrollen seltener kritisch'}
+  {g:'prod',id:'line',base:1,n:'Produktionslinie',lv:L.line,max:4,cost:LINE_COST[L.line],d:'Mehr Kapazität pro Monat. Erhöht Fixkosten und Kreditlinie.',now:`${num(P.cap*LINE_CAP[L.line-1])} ${P.units} pro Monat`,nx:L.line<4?`${num(P.cap*LINE_CAP[L.line])} ${P.units}, Fixkosten ${eur(P.fixed*LINE_FIX[L.line])}`:''},
+  {g:'prod',id:'lab',n:'Qualitätslabor',lv:L.lab,max:1,cost:20000,d:'Eigene Analytik. 600 € Betriebskosten pro Monat.',now:'Externe Proben',nx:'+0,2 Qualität je Charge, Kontrollen seltener kritisch'},
+  {g:'lager',id:'raw',base:1,n:'Rohstofflager',lv:L.raw,max:4,cost:RAW_COST[L.raw],d:'Mehr Stellplätze für Zutaten und Verpackung. Lohnt sich, wenn du günstige Preise für mehrere Monate nutzen willst.',now:`${RAW_CAP[L.raw-1]} Stellplätze`,nx:L.raw<4?`${RAW_CAP[L.raw]} Stellplätze, Miete ${eur(RAW_FIX[L.raw])}/Mon.`:''},
+  {g:'lager',id:'rawklima',n:'Klimaraum Rohstoffe',lv:L.rawklima,max:1,cost:9000,d:'Temperatur und Luftfeuchte geregelt. 250 € Betriebskosten pro Monat.',now:'Zutaten verlieren 0,03 Qualität pro Monat',nx:'Kein Qualitätsverlust im Lager'},
+  {g:'lager',id:'store',base:1,n:'Fertigwarenlager',lv:L.store,max:4,cost:STORE_COST[L.store],d:'Mehr Regalplätze für fertige Ware. Das Lager kostet Miete.',now:`${num(P.cap*STORE_MULT[L.store-1])} Plätze`,nx:L.store<4?`${num(P.cap*STORE_MULT[L.store])} Plätze, Miete ${eur(STORE_FIX[L.store])}/Mon.`:''},
+  {g:'lager',id:'klima',n:'Klimazone Fertigware',lv:L.klima,max:1,cost:18000,d:'Gekühlte Regalzone. 400 € Betriebskosten pro Monat.',now:'Normale Halle',nx:'+1 Monat Haltbarkeit für neue Chargen, keine Hitzeschäden'},
+  {g:'lager',id:'auto',n:'Lagerautomatik',lv:L.auto,max:1,cost:24000,d:'Regalbediengerät und Scanner. 500 € Betriebskosten pro Monat.',now:`Lagerkosten ${eur2(P.ref*.008)} je ${P.unit}`,nx:'Lagerkosten halbiert, Packkapazität +15 %'},
+  {g:'shop',id:'pack',n:'Versand',lv:L.pack,max:3,cost:PACK_COST[L.pack+1],d:'Wie viele Pakete dein Team im Monat packt. Darüber hinaus gibt es Überstunden, Verspätungen und ab 130 % Stornos.',now:`${PACK_N[L.pack]}, ${num(packCap())} Pakete`,nx:L.pack<3?`${PACK_N[L.pack+1]}, ${num(bo*PACK_MULT[L.pack+1]*(L.auto?1.15:1))} Pakete, ${eur(PACK_FIX[L.pack+1])}/Mon.`:''},
+  {g:'shop',id:'shop',n:'Shop-Relaunch',lv:L.shop,max:2,cost:[12000,30000][L.shop],d:'Bessere Produktseiten und schnellerer Checkout.',now:L.shop?`+${L.shop*20} % Onlinenachfrage`:'Baukasten-Shop',nx:L.shop<2?`+${(L.shop+1)*20} % Onlinenachfrage`:''},
+  {g:'shop',id:'export',n:'Internationaler Versand',lv:L.export,max:1,cost:50000,req:S.stars>=3.6,reqT:'Erst ab 3,6 Sternen',d:'Marktplätze in Österreich, der Schweiz und Benelux.',now:'Nur Deutschland',nx:'+50 % Onlinenachfrage'},
+  {g:'kunden',id:'sales',n:'Vertriebsteam',lv:L.sales,max:1,cost:8000,d:'Zwei Key-Account-Manager für Großkunden. 2.500 € Gehalt pro Monat.',now:'Du machst den Vertrieb selbst',nx:'+1 Anfrage pro Monat, bessere Preise'}
  ];
 }
+const upgState=u=>{const maxed=u.lv>=u.max,blocked=u.req===false;return {maxed,blocked,dis:maxed||blocked||!canSpend(u.cost)}};
+const pipsH=u=>{const b=u.base||0;return u.max-b<=1?'':`<div class="pips" aria-label="Stufe ${u.lv-b+1} von ${u.max-b+1}">${Array.from({length:u.max-b+1},(_,i)=>`<i class="${i<=u.lv-b?'on':''}"></i>`).join('')}</div>`};
+function upgMini(u){const x=upgState(u);
+ return `<div class="um"><div><h5>${u.n}${u.max-(u.base||0)<=1&&x.maxed?' <span class="ok" style="font-size:14px">✓ vorhanden</span>':''}</h5>${pipsH(u)}<p>${u.d}</p><p><b>Jetzt:</b> ${u.now}${x.maxed?'':` · <b>Danach:</b> ${u.nx}`}</p></div>
+ <button class="btn ${x.maxed||x.blocked?'':'pri'}" data-act="upg" data-id="${u.id}" ${x.dis?'disabled':''}>${x.maxed?'Voll ausgebaut':x.blocked?u.reqT:'Ausbauen · '+eur(u.cost)}</button></div>`}
+const ups=(...ids)=>upgrades().filter(u=>ids.includes(u.id)).map(upgMini).join('');
 
 /* ---------- Ereignisse ---------- */
 function kontrolle(){
@@ -542,6 +666,7 @@ function kontrolle(){
 }
 function hitze(){
  const P=P_();
+ if(S.pid==='candy'&&S.lvl.klima){addMod('on',.8,1);return 'Hitzewelle: Die Klimazone hält das Lager kühl, aber bei 36 Grad will kaum jemand Fruchtgummi. Nachfrage −20 %.'}
  if(S.pid==='candy'){let u=0,v=0;S.batches.forEach(b=>{const m=Math.floor(b.qty*.15);b.qty-=m;u+=m;v+=m*b.uc});S.batches=S.batches.filter(b=>b.qty>0);S.cur.waste+=v;S.cur.wasteU+=u;addMod('on',.8,1);
   return `Hitzewelle: ${num(u)} ${P.units} sind im Lager geschmolzen, und bei 36 Grad will kaum jemand Fruchtgummi. Nachfrage −20 %.`}
  if(S.pid==='energy'){addMod('on',1.5,1);return 'Hitzewelle: Gekühlte Dosen gehen weg wie nichts. Onlinenachfrage +50 % in diesem Monat.'}
@@ -709,24 +834,28 @@ function endMonth(){
   k.left--;
  });
  S.contracts=S.contracts.filter(k=>{if(k.left<=0){msgs.push(['ok',`Vertrag mit ${k.client} ausgelaufen${k.missed?'':', ohne einen einzigen Lieferausfall'}.`]);if(!k.missed)S.stars=Math.min(5,S.stars+.05);return false}return true});
- const d=demand(true),g=take(d,()=>true),rev=g.n*priceEff(),fee=rev*.09;
- c.revOn+=rev;c.cogs+=g.cost;soldQs+=g.qs;soldN+=g.n;
+ const d=demand(true),sp=shopPlan(d,stock()),g=take(sp.u,()=>true),ord=g.n?Math.max(1,Math.round(g.n/sp.bk)):0,over=Math.max(0,ord-sp.cap);
+ const qOn=g.n?g.qs/g.n:2,retO=Math.round(ord*(retRate(qOn)+(sp.delay?.01:0))),gross=g.n*priceEff(),ret=ord?gross*retO/ord:0,rev=gross-ret,fee=rev*.09;
+ const ship=ord*SPEED[S.ship.sp].c+over*2-ord*SHIPFEE*FEES[S.ship.fee].pay;
+ c.revOn+=rev;c.ret+=ret;c.ship+=ship;c.cogs+=g.cost;soldQs+=g.qs;soldN+=g.n;S.reviews+=Math.round(ord*.04);
  if(S.promo.t==='proben'){const gp=take(Math.round(d*.04),()=>true);c.mkt+=gp.cost;if(gp.n)S.aware=Math.min(2.6,S.aware+.05)}
  S.promoLog.push(S.promo.t!=='none'?1:0);if(S.promoLog.length>12)S.promoLog.shift();
- S.cash+=rev-fee-S.mkt-S.acq;c.fee+=fee;c.mkt+=S.mkt+S.acq;
- if(d>0&&(d-g.n)/d>.15)msgs.push(['warn',`Onlineshop ausverkauft: ${num(d-g.n)} ${P.units} Nachfrage blieben offen.`]);
- const fx=fixedCosts(),st=Math.round(stock()*P.ref*.008);S.cash-=fx+st;c.fix+=fx+st;
+ S.cash+=rev-fee-ship-S.mkt-S.acq;c.fee+=fee;c.mkt+=S.mkt+S.acq;
+ if(d>0&&sp.out/d>.15)msgs.push(['warn',`Onlineshop ausverkauft: ${num(sp.out)} ${P.units} Nachfrage blieben offen.`]);
+ if(sp.lost>0)msgs.push(['bad',`Versand überlastet: ${num(sp.lost)} ${P.units} wurden storniert. Dein Team schafft ${num(sp.cap)} Pakete im Monat, mit Überstunden 30 % mehr.`]);
+ else if(sp.delay)msgs.push(['warn',`Versand am Limit: ${num(over)} Pakete in Überstunden, Lieferzeit ${sp.delay} Tage länger.`]);
+ const fx=fixedCosts(),st=Math.round(stock()*P.ref*.008*(S.lvl.auto?.5:1));S.cash-=fx+st;c.fix+=fx+st;
  S.recv=S.recv.filter(r=>{if(r.due<=S.month){S.cash+=r.amt;return false}return true});
  const gone=S.batches.filter(b=>b.exp<=S.month+1);
  let gu=0,gv=0;gone.forEach(b=>{gu+=b.qty;gv+=b.qty*b.uc});c.waste+=gv;c.wasteU+=gu;
  S.batches=S.batches.filter(b=>b.exp>S.month+1);
  if(gu)msgs.push(['bad',`${num(gu)} ${P.units} haben das Mindesthaltbarkeitsdatum erreicht und wurden entsorgt (${eur(gv)} Warenwert).`]);
  if(S.cash<0){const i=Math.round(-S.cash*.015);S.cash-=i;c.int+=i}
- if(soldN>0){const q=soldQs/soldN;let t=1.4+q*1.15;if(S.price>P.ref*(.8+.12*q)*1.3)t-=.3;if(d>0&&(d-g.n)/d>.3)t-=.3;S.stars+=(t-S.stars)*.2}
+ if(soldN>0){const q=soldQs/soldN;let t=1.4+q*1.15;if(S.price>P.ref*(.8+.12*q)*1.3)t-=.3;if(d>0&&sp.out/d>.3)t-=.3;t+=SPEED[S.ship.sp].st-(sp.delay?.1+.05*Math.min(4,sp.delay):0)-(sp.lost?.2:0);S.stars+=(t-S.stars)*.2}
  S.stars=clamp(S.stars-.15*c.missed,1,5);
  S.aware=clamp(S.aware*.97+.045*Math.pow(Math.min(4,S.mkt/M0()),.7)*(1-S.aware/2.6)+(soldN>0?.004:0),.1,2.6);
- const revT=c.revOn+c.revB2B+c.rest,profit=revT-c.cogs-c.waste-c.fee-c.mkt-c.fix-c.int-c.oth;
- const h={m:S.month,rev:revT,revOn:c.revOn,revB2B:c.revB2B,rest:c.rest,profit,cash:S.cash,cogs:c.cogs,waste:c.waste,fee:c.fee,mkt:c.mkt,fix:c.fix,int:c.int,oth:c.oth,prodU:c.prodU,prodQ:c.prodU?c.prodQs/c.prodU:0,missed:c.missed,delivered:c.delivered,div:c.div,demand:d,soldOn:g.n,wasteRatio:c.wasteU/Math.max(1,soldN+c.wasteU)};
+ const revT=c.revOn+c.revB2B+c.rest,profit=revT-c.cogs-c.waste-c.fee-c.mkt-c.fix-c.int-c.oth-c.ship;
+ const h={m:S.month,rev:revT,revOn:c.revOn,revB2B:c.revB2B,rest:c.rest,profit,cash:S.cash,cogs:c.cogs,waste:c.waste,fee:c.fee,mkt:c.mkt,fix:c.fix,int:c.int,oth:c.oth,prodU:c.prodU,prodQ:c.prodU?c.prodQs/c.prodU:0,missed:c.missed,delivered:c.delivered,div:c.div,demand:d,soldOn:g.n,wasteRatio:c.wasteU/Math.max(1,soldN+c.wasteU),ship:c.ship,ret:c.ret,orders:ord,retO,delay:sp.delay,lost:sp.lost,bk:sp.bk,cap:sp.cap,sp:S.ship.sp};
  S.hist.push(h);h.val=valuation();
  evalInv(h,msgs);
  if(S.cash<-creditLimit()){S.broke++;if(S.broke>=2&&!S.over)S.over={t:'insolvenz',m:S.month,text:'Die Bank hat die Kreditlinie gekündigt. Zwei Monate in Folge über dem Limit: Die Firma ist insolvent.'};else msgs.push(['bad',`Kreditlinie um ${eur(-S.cash-creditLimit())} überzogen. Bis Ende nächsten Monats muss die Kasse über ${eur(-creditLimit())} liegen, sonst droht die Insolvenz.`])}else S.broke=0;
@@ -736,6 +865,7 @@ function endMonth(){
  S.mods.forEach(m=>m.left--);S.mods=S.mods.filter(m=>m.left>0);
  S.month++;S.capUsed=0;S.cur=blankCur();
  P.raws.forEach(r=>{let m=S.pm[r.id];m+=(1-m)*.12+r.vol*(rnd()*2-1)*1.4;S.pm[r.id]=clamp(m,.55,2.2)});
+ if(!S.lvl.rawklima)P.raws.forEach(r=>{const x=S.raw[r.id];if(!r.pk&&x.q>0)x.qs=Math.max(x.q*.5,x.qs-x.q*.03)});
  S.offers=S.offers.filter(o=>o.exp>=S.month);
  genOffers(0);
  newsBuf=[];
@@ -856,8 +986,10 @@ function renderStart(){
  <div class="foundrow"><button class="btn pri" data-act="found">${esc(PR[pk].name)}-Manufaktur gründen · 50.000 € Startkapital</button></div>
  <details class="howto"><summary>So läuft ein Monat</summary><ol>
  <li><b>Einkauf:</b> Rohstoffe in Billig, Standard oder Premium kaufen. Die Stufe bestimmt die Qualität der späteren Charge. Die Preise schwanken jeden Monat.</li>
+ <li><b>Lager:</b> Ein Rohstofflager mit Stellplätzen und ein Hochregal für fertige Ware. Beide lassen sich ausbauen, dazu Klimatechnik und Lagerautomatik.</li>
  <li><b>Produktion:</b> Chargengröße und Haltbarkeit wählen. Jede Charge hat ein Mindesthaltbarkeitsdatum; was nicht rechtzeitig verkauft ist, wird entsorgt.</li>
- <li><b>Vertrieb:</b> Shop-Preis, Marketing und Aktionen wie Rabatte oder Gratisproben einstellen, Großkundenverträge annehmen oder eigene Angebote mit Mengenrabatt schreiben. Großkunden werden zuerst beliefert, zahlen aber oft erst Monate später.</li>
+ <li><b>Onlineshop:</b> Preis, Marketing, Aktionen, Versandart und Versandkosten einstellen. Bestellungen laufen live ein, dein Team packt sie. Zu viele Pakete bedeuten Verspätungen und Stornos.</li>
+ <li><b>Großkunden:</b> Verträge annehmen oder eigene Angebote mit Mengenrabatt schreiben. Großkunden werden zuerst beliefert, zahlen aber oft erst Monate später.</li>
  <li><b>Markt:</b> Konkurrenten reagieren auf deine Preise. Ein Produktmanager analysiert den Markt und entwickelt neue Sorten.</li>
  <li><b>Nachrichten:</b> Politik, Skandale und Konkurrenz verlangen Entscheidungen mit Folgen.</li>
  <li><b>Gesellschafter:</b> Investoren bringen Geld gegen Anteile und stellen Forderungen. Halten verärgerte Gesellschafter mehr als 50 %, wirst du abberufen.</li>
@@ -869,16 +1001,42 @@ function renderStart(){
 /* ---------- Spielansicht ---------- */
 const kpi=(l,v,s,cl='')=>`<div class="kpi ${cl}"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
 function legend(){
- const P=P_(),lim=prodLimits(),n=stock(),old=S.batches.filter(b=>b.exp-S.month<=1).reduce((a,b)=>a+b.qty,0);
- return `<div class="lg"><i style="background:${P.raws[0].c};outline:1px solid #0003"></i><span>Rohstoffe reichen für <b>${num(lim.rawMax)}</b> ${P.units}</span></div>
+ const P=P_(),n=stock(),old=S.batches.filter(b=>b.exp-S.month<=1).reduce((a,b)=>a+b.qty,0);
+ return `<div class="lg"><i style="background:${P.raws[0].c};outline:1px solid #0003"></i><span>Rohstofflager <b>${fpal(rawUsed())}</b> von ${rawCap()} Stellplätzen</span></div>
  <div class="lg"><i></i><span>Produziert <b>${num(S.capUsed)}</b> von ${num(capTotal())}</span></div>
- <div class="lg"><i style="background:${old?'#d23b26':P.col}"></i><span>Lager <b>${num(n)}</b> ${P.units}${old?`, <b class="neg">${num(old)}</b> laufen ab`:''}</span></div>
- <div class="lg"><i style="background:var(--steel2)"></i><span><b>${S.contracts.length}</b> Lieferverträge, ${S.offers.length} Anfragen</span></div>`;
+ <div class="lg"><i style="background:${old?'#d23b26':P.col}"></i><span>Fertigwaren <b>${num(n)}</b> von ${num(storeCap())}${old?`, <b class="neg">${num(old)}</b> laufen ab`:''}</span></div>
+ <div class="lg"><i style="background:var(--steel2)"></i><span>Shop ca. <b>${num(shopNow().orders)}</b> Pakete, ${S.contracts.length} Lieferverträge</span></div>`;
 }
 function seasonText(){const P=P_(),s=P.season[S.month%12];return `Saison ${s>=1.15?'stark':s<=.88?'schwach':'normal'} für ${P.name} (×${dec(s,2)})`}
-function badge(id){if(id==='vertrieb'&&S.offers.length)return `<em>${S.offers.length}</em>`;if(id==='markt'&&S.ideas.length)return `<em>${S.ideas.length}</em>`;if(id==='nachrichten'&&S.dq.length)return '<em>!</em>';if(id==='gesellschafter'&&S.invOffer)return '<em>1</em>';return ''}
+function badge(id){
+ if(id==='kunden'&&S.offers.length)return `<em>${S.offers.length}</em>`;
+ if(id==='markt'&&S.ideas.length)return `<em>${S.ideas.length}</em>`;
+ if(id==='nachrichten'&&S.dq.length)return '<em>!</em>';
+ if(id==='gesellschafter'&&S.invOffer)return '<em>1</em>';
+ if(id==='lager'&&S.batches.some(b=>b.exp-S.month<=1))return '<em class="r">!</em>';
+ if(id==='shop'&&shopNow().load>1)return '<em class="r">!</em>';
+ return '';
+}
+function navInfo(id){
+ const P=P_(),h=S.hist[S.hist.length-1];
+ switch(id){
+  case 'einkauf':return `für ${num(prodLimits().rawMax)} ${P.units}`;
+  case 'lager':return `${pct(rawUsed()/rawCap(),0)} · ${pct(stock()/storeCap(),0)}`;
+  case 'produktion':return `Linie ${pct(S.capUsed/capTotal(),0)}`;
+  case 'shop':return `${num(shopNow().orders)} Pakete`;
+  case 'kunden':return `${S.contracts.length} ${S.contracts.length===1?'Vertrag':'Verträge'}`;
+  case 'markt':return `${pct(shareNow(),0)} Anteil`;
+  case 'gesellschafter':return `${pct(pStake(),0)} bei dir`;
+  case 'ausbau':{const n=upgrades().filter(u=>!upgState(u).dis).length;return n?`${n} möglich`:'nichts bezahlbar'}
+  case 'nachrichten':return S.dq.length?'Entscheidung!':`${S.news.length} Meldungen`;
+  case 'bericht':return h?`${h.profit<0?'−':'+'}${eur(Math.abs(h.profit))}`:'noch leer';
+ }
+ return '';
+}
+const navHTML=()=>`<nav class="nav band" aria-label="Bereiche">${NAV.map(([g,it])=>`<div class="ng"><span class="ngl">${g}</span><div class="ngb" style="--n:${it.length}">${it.map(([id,l])=>`<button class="nb${id===tab?' on':''}" data-act="tab" data-id="${id}" aria-current="${id===tab?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg><span class="nl">${l}</span><small>${navInfo(id)}</small>${badge(id)}</button>`).join('')}</div></div>`).join('')}</nav>`;
 function render(){
  if(!S){renderStart();return}
+ if(!PANELS[tab])tab='einkauf';
  document.body.className='game';
  const P=P_(),val=valuation(),ps=pStake(),lv=S.hist.length?S.hist[S.hist.length-1].val:50000,dv=lv?val/lv-1:0;
  document.documentElement.style.setProperty('--p',P.col);
@@ -886,32 +1044,36 @@ function render(){
  <div class="kpis">${kpi('Kasse',eur(S.cash),`Kreditlinie ${eur(creditLimit())}`,S.cash<0?'neg':'')}${kpi('Firmenwert',eur(val),`${dv>=0?'+':'−'}${pct(Math.abs(dv),0)} zum Vormonat`)}${kpi('Dein Anteil',pct(ps),eur(ps*val))}${kpi('Bewertung',starsH(S.stars),dec(S.stars)+' von 5 Sternen')}${kpi('Bekanntheit',num(S.aware*100),'Index, Start bei 40')}${kpi('Marktanteil',pct(shareNow(),0),`${alive().length} Konkurrenten`)}</div></header>
  ${S.over?`<div class="band" style="background:var(--neg);color:#fff;padding-top:12px;padding-bottom:12px;font-weight:600">${esc(S.over.text)} Du kannst dir alles noch ansehen oder im Bericht ein neues Spiel starten.</div>`:''}
  <section><div class="scene" id="scene"></div><div class="legend band">${legend()}</div>${S.news[0]?`<button class="ticker band" data-act="tab" data-id="nachrichten"><b>Branchenkurier</b><span>${esc(S.news[0].h)}</span></button>`:''}</section>
- <nav class="tabs band" aria-label="Bereiche">${TABS.map(t=>`<button class="tab${t[0]===tab?' on':''}" data-act="tab" data-id="${t[0]}" aria-current="${t[0]===tab}">${t[1]}${badge(t[0])}</button>`).join('')}</nav>
+ ${navHTML()}
  <main class="band panel" id="panel">${PANELS[tab]()}</main>
  <div class="act"><div class="actin"><div><div class="mon disp">${mname(S.month)}</div><div class="small">${seasonText()}</div></div><button class="next" data-act="next" ${S.over?'disabled':''}>Monat abschließen</button></div></div>`;
  drawScene(viewOf());
  if(tab==='bericht')drawCharts();
+ feedStart();
 }
 
 function buySum(){
- const P=P_(),n=Math.max(0,ui.buyN||0),t=TIERS[ui.tier];let set=0,fill=0;
- P.raws.forEach(r=>{const pr=rawPrice(r)*t.m;set+=n*r.per*pr;fill+=Math.max(0,n*r.per-S.raw[r.id].q)*pr});
- return `<div><span>Set kaufen</span><b>${eur(set)}</b></div><div><span>Nur auffüllen</span><b>${eur(fill)}</b></div><div><span>Je ${P.unit}</span><b>${eur2(n?set/n:P.raws.reduce((a,r)=>a+r.per*rawPrice(r)*t.m,0))}</b></div><div><span>Kasse danach (Set)</span><b class="${S.cash-set<0?'neg':''}">${eur(S.cash-set)}</b></div>`;
+ const P=P_(),n=Math.max(0,ui.buyN||0),t=TIERS[ui.tier];let set=0,fill=0,ps=0;
+ P.raws.forEach(r=>{const pr=rawPrice(r)*t.m;set+=n*r.per*pr;fill+=Math.max(0,n*r.per-S.raw[r.id].q)*pr;ps+=n*r.per/r.pal});
+ const after=rawUsed()+ps;
+ return `<div><span>Set kaufen</span><b>${eur(set)}</b></div><div><span>Nur auffüllen</span><b>${eur(fill)}</b></div><div><span>Je ${P.unit}</span><b>${eur2(n?set/n:P.raws.reduce((a,r)=>a+r.per*rawPrice(r)*t.m,0))}</b></div><div><span>Kasse danach (Set)</span><b class="${S.cash-set<0?'neg':''}">${eur(S.cash-set)}</b></div><div><span>Lagerplatz danach (Set)</span><b class="${after>rawCap()+1e-6?'neg':''}">${fpal(after)} / ${rawCap()}</b></div>`;
 }
+function rawGauge(){const P=P_(),c=rawCap();return `<div class="gauge"><div class="gbar" role="img" aria-label="Rohstofflager ${fpal(rawUsed())} von ${c} Stellplätzen belegt">${P.raws.map(r=>`<i style="width:${Math.min(100,S.raw[r.id].q/r.pal/c*100).toFixed(1)}%;background:${r.c}"></i>`).join('')}</div><b>${fpal(rawUsed())} / ${c} Stellplätze</b></div>`}
 function pEinkauf(){
- const P=P_(),cap=capTotal();if(ui.buyN==null)ui.buyN=cap;const t=TIERS[ui.tier];
+ const P=P_(),cap=capTotal();if(ui.buyN==null)ui.buyN=Math.min(cap,fitN());const t=TIERS[ui.tier];
  const mods=S.mods.filter(m=>m.t==='raw').map(m=>`${P.raws.find(r=>r.id===m.id)?.n} ${m.m>1?'+':'−'}${pct(Math.abs(m.m-1),0)} (noch ${m.left} Mon.)`);
  const rows=P.raws.map(r=>{const st=S.raw[r.id],pr=rawPrice(r),ch=pr/S.lastP[r.id]-1,reach=Math.floor(st.q/r.per+1e-6),dflt=+(r.per*cap*.5).toPrecision(2);
-  return `<tr><td class="nw"><span class="dot" style="background:${r.c}"></span>${r.n}</td><td class="n nw">${fq(st.q,r.u)}</td><td class="n">${num(reach)}</td><td class="n">${st.q>0?dec(st.qs/st.q):'–'}</td><td class="n nw">${eur2(pr*t.m)}/${r.u}</td><td class="n nw ${ch>.005?'up':ch<-.005?'dn':''}">${ch>.005?'▲':ch<-.005?'▼':'■'} ${pct(Math.abs(ch),0)}</td>
+  return `<tr><td class="nw"><span class="dot" style="background:${r.c}"></span>${r.n}</td><td class="n nw">${fq(st.q,r.u)}</td><td class="n">${fpal(st.q/r.pal)}</td><td class="n">${num(reach)}</td><td class="n">${st.q>0?dec(st.qs/st.q):'–'}</td><td class="n nw">${eur2(pr*t.m)}/${r.u}</td><td class="n nw ${ch>.005?'up':ch<-.005?'dn':''}">${ch>.005?'▲':ch<-.005?'▼':'■'} ${pct(Math.abs(ch),0)}</td>
   <td><div class="mini"><input type="number" id="b-${r.id}" min="0" step="any" value="${dflt}" aria-label="Menge ${r.n} in ${r.u}"><button class="btn" data-act="buyOne" data-id="${r.id}">Kaufen</button></div></td></tr>`}).join('');
  return `<div class="grid2"><section class="card"><h3>Rohstoff-Set einkaufen</h3><p class="small">Kauft alle Rohstoffe passend zu einer Stückzahl. Die Qualität einer Charge ist der Durchschnitt der Rohstoffqualitäten im Lager.</p>
+ <div class="whhead" style="margin-top:6px"><b>Rohstofflager</b><button class="btn ghost" data-act="tab" data-id="lager" style="min-height:32px;padding:0 4px">Lager ansehen</button></div>${rawGauge()}
  <label for="buyN">Rohstoffe für so viele ${P.units}</label><div class="row"><input type="number" id="buyN" min="0" step="${P.step}" value="${ui.buyN}" inputmode="numeric"><span class="unit">${P.units}</span></div>
- <div class="chips"><button class="chip" data-act="setBuy" data-id=".5">Halbe Kapazität</button><button class="chip" data-act="setBuy" data-id="1">Volle Kapazität</button><button class="chip" data-act="setBuy" data-id="2">Zwei Monate</button></div>
+ <div class="chips"><button class="chip" data-act="setBuy" data-id=".5">Halbe Kapazität</button><button class="chip" data-act="setBuy" data-id="1">Volle Kapazität</button><button class="chip" data-act="setBuy" data-id="2">Zwei Monate</button><button class="chip" data-act="setBuy" data-id="fit">Was ins Lager passt</button></div>
  <div class="seg" role="radiogroup" aria-label="Qualitätsstufe">${TIERS.map((x,i)=>`<button role="radio" aria-checked="${i===ui.tier}" class="${i===ui.tier?'on':''}" data-act="tier" data-id="${i}"><b>${x.n}</b><span>Qualität ${x.q}, Preis ×${dec(x.m,2)}</span></button>`).join('')}</div>
  <div class="sum" id="buySum">${buySum()}</div>
  <div class="row2"><button class="btn pri" data-act="buySet">Set kaufen</button><button class="btn" data-act="buyFill">Nur auffüllen</button></div></section>
  <section class="card"><h3>Rohstoffbörse ${mname(S.month)}</h3><p class="small">Preise in der Stufe ${t.n}. Pfeile zeigen die Änderung zum Vormonat.${mods.length?' Sondereffekte: '+mods.join(', ')+'.':''}</p>
- <div class="scroll"><table class="tbl"><thead><tr><th>Rohstoff</th><th class="n">Lager</th><th class="n">reicht für</th><th class="n">Qualität</th><th class="n">Preis</th><th class="n">Trend</th><th>Einzeln kaufen</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="scroll"><table class="tbl"><thead><tr><th>Rohstoff</th><th class="n">Lager</th><th class="n">Stellpl.</th><th class="n">reicht für</th><th class="n">Qualität</th><th class="n">Preis</th><th class="n">Trend</th><th>Einzeln kaufen</th></tr></thead><tbody>${rows}</tbody></table></div>
  <p class="small" style="margin-top:10px">Bedarf je ${P.unit}: ${P.raws.map(r=>`${fq(r.per,r.u)} ${r.n}`).join(' · ')}</p></section></div>`;
 }
 function prodSum(n){
@@ -922,8 +1084,6 @@ const limRow=(l,v,of,min)=>`<div class="lim${min?' min':''}"><span>${l}</span><b
 function pProd(){
  const P=P_(),lim=prodLimits();if(ui.prodN==null||ui.prodN>lim.max)ui.prodN=lim.max;const n=ui.prodN,m=Math.min(lim.capFree,lim.rawMax,lim.storeFree,lim.cashMax);
  const why=lim.rawMax<P.step?'Keine Rohstoffe für eine Charge. Kaufe zuerst im Einkauf ein.':lim.capFree<P.step?'Die Linie ist in diesem Monat ausgelastet.':lim.storeFree<P.step?'Das Fertigwarenlager ist voll.':'Die Kasse reicht nicht für die Produktionskosten.';
- const rows=S.batches.slice().sort((a,b)=>a.exp-b.exp).map(b=>{const rest=b.exp-S.month,f=rest<=1?.3:.45;
-  return `<tr class="${rest<=1?'old':''}"><td data-l="Charge"><b>${b.id}</b></td><td class="n" data-l="Menge">${num(b.qty)}</td><td class="n" data-l="Qualität">${dec(b.q)}</td><td class="nw" data-l="Verkaufbar bis">${mshort(b.exp-1)}</td><td class="n nw ${rest<=1?'neg':''}" data-l="Rest">${rest} Mon.${rest>=minRest()?'':' · nur Shop'}</td><td class="n nw" data-l="Stückkosten">${eur2(b.uc)}</td><td data-l="Restposten"><button class="btn" data-act="rest" data-id="${b.id}">${eur(b.qty*P.ref*f)}</button></td></tr>`}).join('');
  return `<div class="grid2"><section class="card"><h3>Charge planen</h3>
  <div class="lims">${limRow('Freie Kapazität',lim.capFree,capTotal(),m===lim.capFree)}${limRow('Rohstoffe reichen für',lim.rawMax,0,m===lim.rawMax)}${limRow('Freier Lagerplatz',lim.storeFree,storeCap(),m===lim.storeFree)}${limRow('Kasse reicht für',lim.cashMax,0,m===lim.cashMax)}</div>
  <label for="prodN">Chargengröße</label><div class="big disp"><output id="prodOut">${num(n)}</output> ${P.units}</div>
@@ -932,12 +1092,53 @@ function pProd(){
  <h4>Haltbarkeit</h4><div class="seg">${Object.entries(PRES).map(([k,x])=>`<button class="${k===S.pres?'on':''}" data-act="pres" data-id="${k}" aria-pressed="${k===S.pres}"><b>${x.n}: ${shelfFor(k)} Mon.</b><span>${x.d}</span></button>`).join('')}</div>
  <div class="sum" id="prodSum">${prodSum(n)}</div>
  <button class="btn pri wide" data-act="produce" ${lim.max?'':'disabled'}>Charge produzieren</button></section>
- <section class="card"><h3>Fertigwarenlager</h3><p class="small">${num(stock())} von ${num(storeCap())} Plätzen belegt. Verkauft wird nach FIFO: was zuerst abläuft, geht zuerst raus. Großkunden nehmen nur Ware mit mindestens ${minRest()} Monaten Restlaufzeit. Restposten bringen 45 % des Marktpreises, kurz vor Ablauf nur 30 %.</p>
- ${rows?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Charge</th><th class="n">Menge</th><th class="n">Qualität</th><th>Verkaufbar bis</th><th class="n">Rest</th><th class="n">Stückkosten</th><th>Restposten</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">Noch keine Ware auf Lager. Kaufe Rohstoffe und produziere deine erste Charge.</p>'}</section></div>`;
+ <section class="card"><h3>Produktionslinie</h3>
+ <div class="gauge"><div class="gbar"><i style="width:${Math.min(100,S.capUsed/capTotal()*100).toFixed(1)}%;background:var(--p)"></i></div><b>${num(S.capUsed)} / ${num(capTotal())} ${P.units}</b></div>
+ <p class="small">In diesem Monat produziert. Die Kapazität gilt jeweils für einen Monat.</p>
+ <div class="sum"><div><span>Fertigwarenlager</span><b>${num(stock())} / ${num(storeCap())}</b></div><div><span>Für Großkunden pro Monat</span><b class="${reserved()>capTotal()?'neg':''}">${num(reserved())} ${P.units}</b></div><div><span>Onlineshop pro Monat</span><b>ca. ${num(demand(false))} ${P.units}</b></div><div><span>Chargen auf Lager</span><b>${S.batches.length}</b></div></div>
+ <div class="row2"><button class="btn" data-act="tab" data-id="lager">Chargen im Lager ansehen</button></div>
+ <h4>Erweiterungen</h4>${ups('line','lab')}</section></div>`;
+}
+function batchTable(){
+ const P=P_();
+ const rows=S.batches.slice().sort((a,b)=>a.exp-b.exp).map(b=>{const rest=b.exp-S.month,f=rest<=1?.3:.45;
+  return `<tr class="${rest<=1?'old':''}"><td data-l="Charge"><b>${b.id}</b></td><td class="n" data-l="Menge">${num(b.qty)}</td><td class="n" data-l="Qualität">${dec(b.q)}</td><td class="nw" data-l="Verkaufbar bis">${mshort(b.exp-1)}</td><td class="n nw ${rest<=1?'neg':''}" data-l="Rest">${rest} Mon.${rest>=minRest()?'':' · nur Shop'}</td><td class="n nw" data-l="Stückkosten">${eur2(b.uc)}</td><td data-l="Restposten"><button class="btn" data-act="rest" data-id="${b.id}">${eur(b.qty*P.ref*f)}</button></td></tr>`}).join('');
+ return rows?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Charge</th><th class="n">Menge</th><th class="n">Qualität</th><th>Verkaufbar bis</th><th class="n">Rest</th><th class="n">Stückkosten</th><th>Restposten</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small" style="margin-top:8px">Restposten bringen 45 % des Marktpreises, kurz vor Ablauf nur 30 %.</p>`:'<p class="empty">Noch keine Ware auf Lager. Kaufe Rohstoffe und produziere deine erste Charge.</p>';
+}
+function cells(list,n,cap){
+ const per=cap/n,out=[];
+ for(const [c,q,t] of list){let x=q/per;while(x>.03&&out.length<n){const f=Math.min(1,x);out.push(`<i class="f" style="--c:${c};--f:${(f*100).toFixed(0)}%"${t?` title="${esc(t)}"`:''}></i>`);x-=f}}
+ while(out.length<n)out.push('<i></i>');
+ return out;
+}
+function pLager(){
+ const P=P_(),c=rawCap(),mr=minRest(),sc=storeCap(),n=stock(),res=reserved();
+ const slots=cells(P.raws.map(r=>[r.c,S.raw[r.id].q/r.pal,r.n]),Math.min(c,50),c).join('');
+ const rrows=P.raws.map(r=>{const st=S.raw[r.id];return `<tr><td class="nw"><span class="dot" style="background:${r.c}"></span><b>${r.n}</b></td><td class="n nw" data-l="Bestand">${fq(st.q,r.u)}</td><td class="n" data-l="Stellplätze">${fpal(st.q/r.pal)}</td><td class="n" data-l="Reicht für">${num(Math.floor(st.q/r.per+1e-6))}</td><td class="n" data-l="Qualität">${st.q>0?dec(st.qs/st.q,2):'–'}</td><td class="n nw" data-l="Wert">${eur(st.v)}</td></tr>`}).join('');
+ const bs=S.batches.slice().sort((a,b)=>a.exp-b.exp),stc=b=>{const r=b.exp-S.month;return r<=1?'#d23b26':r<mr?'#e0a100':P.col};
+ const old=bs.filter(b=>b.exp-S.month<=1).reduce((a,b)=>a+b.qty,0),shopOnly=bs.filter(b=>{const r=b.exp-S.month;return r>1&&r<mr}).reduce((a,b)=>a+b.qty,0),fresh=n-old-shopOnly;
+ const rc=cells(bs.map(b=>[stc(b),b.qty,`${b.id}: ${num(b.qty)} ${P.units}`]),40,sc),rack=[];for(let i=3;i>=0;i--)rack.push(...rc.slice(i*10,i*10+10));
+ const val=S.batches.reduce((a,b)=>a+b.qty*b.uc,0),stc2=Math.round(n*P.ref*.008*(S.lvl.auto?.5:1));
+ const seg=(x,col)=>`<i style="width:${Math.min(100,x/sc*100).toFixed(1)}%;background:${col}"></i>`;
+ return `<div class="grid2"><section class="card"><div class="whhead"><h3>Rohstofflager</h3><span class="tag">Stufe ${S.lvl.raw} von 4 · ${pct(rawUsed()/c,0)} belegt</span></div>
+ <p class="small">Zutaten und Verpackung auf Stellplätzen. ${S.lvl.rawklima?'Der Klimaraum hält die Qualität stabil.':'Ohne Klimaraum verlieren Zutaten jeden Monat 0,03 Qualität, Verpackung altert nicht.'}</p>
+ ${rawGauge()}<div class="slots" role="img" aria-label="Stellplätze im Rohstofflager">${slots}</div>
+ <div class="keys">${P.raws.map(r=>`<span><i style="background:${r.c}"></i>${r.n}: ${fq(r.pal,r.u)} je Platz</span>`).join('')}</div>
+ <div class="scroll"><table class="tbl stack"><thead><tr><th>Rohstoff</th><th class="n">Bestand</th><th class="n">Stellplätze</th><th class="n">Reicht für</th><th class="n">Qualität</th><th class="n">Wert</th></tr></thead><tbody>${rrows}</tbody></table></div>
+ <div class="row2"><button class="btn" data-act="tab" data-id="einkauf">Zur Rohstoffbörse</button></div>
+ <h4>Erweiterungen</h4>${ups('raw','rawklima')}</section>
+ <section class="card"><div class="whhead"><h3>Fertigwarenlager</h3><span class="tag">Stufe ${S.lvl.store} von 4 · ${pct(n/sc,0)} belegt</span></div>
+ <p class="small">Fertige ${P.units} im Hochregal. Verkauft wird nach FIFO: was zuerst abläuft, geht zuerst raus. Großkunden nehmen nur Ware mit mindestens ${mr} Monaten Restlaufzeit.${S.lvl.klima?' Die Klimazone verlängert die Haltbarkeit neuer Chargen um einen Monat.':''}</p>
+ <div class="gauge"><div class="gbar">${seg(fresh,P.col)}${seg(shopOnly,'#e0a100')}${seg(old,'#d23b26')}</div><b>${num(n)} / ${num(sc)}</b></div>
+ <div class="rack" role="img" aria-label="Hochregal mit ${num(n)} ${P.units}">${rack.join('')}</div>
+ <div class="keys"><span><i style="background:${P.col}"></i>frisch: ${num(fresh)}</span><span><i style="background:#e0a100"></i>nur noch Shop: ${num(shopOnly)}</span><span><i style="background:#d23b26"></i>läuft ab: ${num(old)}</span></div>
+ <div class="sum"><div><span>Für Großkunden pro Monat</span><b class="${res>n?'neg':''}">${num(res)}</b></div><div><span>Frei für den Shop</span><b>${num(Math.max(0,n-res))}</b></div><div><span>Ø Qualität</span><b>${n?dec(stockQ()):'–'}</b></div><div><span>Warenwert</span><b>${eur(val)}</b></div><div><span>Lagerkosten im Monat</span><b>${eur(stc2)}</b></div></div>
+ <h4>Chargen</h4>${batchTable()}
+ <h4>Erweiterungen</h4>${ups('store','klima','auto')}</section></div>`;
 }
 function salesSum(){
- const P=P_(),d=demand(false),res=reserved(),avail=Math.max(0,stock()-res),sell=Math.min(d,avail),uc=avgUC(),pe=priceEff(),pr=S.promo.t==='proben'?Math.round(d*.04)*uc:0;
- return `<div><span>Erwartete Nachfrage</span><b>${num(d)} ${P.units}</b></div><div><span>Frei nach Großkunden</span><b class="${avail<d?'neg':''}">${num(avail)} ${P.units}</b></div><div><span>Preis nach Aktion</span><b>${eur2(pe)}</b></div><div><span>Erwarteter Umsatz</span><b>${eur(sell*pe)}</b></div><div><span>Erwarteter Deckungsbeitrag</span><b>${eur(sell*(pe*.91-uc)-S.mkt-pr)}</b></div><div><span>Marktpreis Konkurrenz</span><b>${eur2(mktPrice())}</b></div>`;
+ const P=P_(),d=demand(false),free=Math.max(0,stock()-reserved()),sp=shopPlan(d,free),uc=avgUC(),pe=priceEff(),pr=S.promo.t==='proben'?Math.round(d*.04)*uc:0,sh=sp.orders*shipNet();
+ return `<div><span>Erwartete Nachfrage</span><b>${num(d)} ${P.units}</b></div><div><span>Frei nach Großkunden</span><b class="${free<d?'neg':''}">${num(free)} ${P.units}</b></div><div><span>Preis nach Aktion</span><b>${eur2(pe)}</b></div><div><span>Erwarteter Umsatz</span><b>${eur(sp.u*pe)}</b></div><div><span>Erwarteter Deckungsbeitrag</span><b>${eur(sp.u*(pe*.91-uc)-S.mkt-pr-sh)}</b></div><div><span>Marktpreis Konkurrenz</span><b>${eur2(mktPrice())}</b></div>`;
 }
 function promoHTML(){
  const fat=promoFat()<1&&S.promo.t!=='none';
@@ -979,23 +1180,79 @@ function contractCard(k){
  <p class="small" style="margin:8px 0 0">${el>=k.qty?`<span class="ok">Lieferfähig:</span> ${num(el)} passende ${P.units} auf Lager.`:`<span class="neg"><b>Fehlmenge:</b> nur ${num(el)} passende ${P.units} (Qualität ab ${dec(k.minQ)}, mind. ${minRest()} Mon. haltbar).</span>`}${k.missed?` Bisher ${k.missed}× unvollständig geliefert.`:''}</p>
  <div class="row2">${k.up?'':`<button class="btn" data-act="ups" data-id="${k.id}">Mehrmenge anbieten: +50 % zu −8 %</button>`}<button class="btn ghost" data-act="cancel" data-id="${k.id}">Kündigen · Strafe ${eur(k.qty*k.price*.5)}</button></div></article>`;
 }
-function pSales(){
- const P=P_(),M=M0(),au=acqUnit(),rmin=Math.round(P.ref*.5/P.pstep)*P.pstep,rmax=Math.round(P.ref*1.8/P.pstep)*P.pstep,recv=S.recv.reduce((a,r)=>a+r.amt,0);
- return `<div class="grid2"><section class="card"><h3>Onlineshop</h3><p class="small">Kunden achten auf Preis, Qualität, Bewertung und Bekanntheit. Der Shop kostet 9 % Gebühren auf den Umsatz.</p>
+const slug=()=>S.name.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'shop';
+function shopFront(){
+ const P=P_(),pe=priceEff(),free=Math.max(0,stock()-reserved()),fd=demand(false),f=S.ship.fee,s=SPEED[S.ship.sp];
+ const st=free<=0?['s0','Ausverkauft, Kunden landen auf der Warteliste']:free<fd*.6?['s1','Nur noch wenige auf Lager']:['s2','Auf Lager, sofort versandbereit'];
+ const bdg=S.promo.t==='rabatt'?'−'+pct(S.promo.r,0):S.promo.t==='bundle'?'Mengenrabatt':S.promo.t==='proben'?'+ Gratisprobe':'';
+ const shipT=f==='flat'?`zzgl. ${eur2(SHIPFEE)} Versand`:f==='free'?'Versandkostenfrei':`Versandkostenfrei ab ${eur(abThr())}`;
+ return `<div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span>${slug()}.de/shop</span></div>
+ <div class="pp"><div class="pimg"><svg viewBox="-4 -3 32 36" aria-hidden="true">${itemSVG(S.pid)}</svg>${bdg?`<span class="bdg">${bdg}</span>`:''}</div>
+ <div><span class="small">${esc(S.name)}</span><h4>${esc(P.line)}</h4><div class="small">${starsH(S.stars)} ${dec(S.stars)} · ${num(S.reviews)} Bewertungen</div>
+ <div class="pprice">${S.promo.t==='rabatt'||S.promo.t==='bundle'?`<s>${eur2(S.price)}</s>`:''}${eur2(pe)}</div>
+ <div class="small">${shipT} · Lieferung in ${s.days}</div>
+ <div class="instock ${st[0]}">${st[1]}</div><span class="cartbtn" aria-hidden="true">In den Warenkorb</span>
+ ${S.vars.length?`<p class="small" style="margin:10px 0 0">Auch im Shop: ${S.vars.map(v=>esc(VAR(v.vid).n)).join(', ')}</p>`:''}</div></div>`;
+}
+function shopKpi(){
+ const P=P_(),sp=shopNow(),s=SPEED[S.ship.sp],net=shipNet();
+ return `<div><span>Bestellungen (Prognose)</span><b>${num(sp.orders)}</b></div><div><span>Ø Warenkorb</span><b>${dec(sp.bk,1)} ${P.units} · ${eur2(sp.bk*priceEff())}</b></div><div><span>Lieferzeit</span><b class="${sp.delay?'neg':''}">${s.days}${sp.delay?` +${sp.delay}`:''}</b></div><div><span>Packauslastung</span><b class="${sp.load>1?'neg':''}">${pct(sp.load,0)}</b></div><div><span>Versand je Paket</span><b class="${net>.005?'neg':net<-.005?'pos':''}">${net>.005?'−'+eur2(net):net<-.005?'+'+eur2(-net):'kostenneutral'}</b></div><div><span>Retourenquote</span><b>${pct(retRate(stockQ()),1)}</b></div>`;
+}
+function flowHTML(){
+ const sp=shopNow(),s=SPEED[S.ship.sp],n=sp.orders?clamp(Math.round(2+sp.load*4),2,8):0,dur=s.dur;
+ const st=[['Bestellt',num(sp.orders),'pro Monat'],['Gepackt',pct(Math.min(sp.load,1.3),0),`von ${num(sp.cap)} Paketen`],['Unterwegs',s.dd+(sp.delay?'+'+sp.delay:''),`Tage · ${s.n}`],['Zugestellt',pct(1-retRate(stockQ()),0),'ohne Retoure']];
+ return `<div class="flow${sp.load>1?' hot':''}" style="--dur:${dur}s"><div class="trk" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i style="left:${(k/n*100).toFixed(0)}%;animation-delay:${(-dur*k/n).toFixed(2)}s"></i>`).join('')}</div>${st.map((x,i)=>`<div class="stn"><svg viewBox="0 0 24 24" aria-hidden="true">${FLOWI[i]}</svg><b>${x[0]}</b><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join('')}</div>`;
+}
+function packGauge(){const sp=shopNow();return `<div class="gauge"><div class="gbar"><i style="width:${Math.min(100,sp.load*100).toFixed(1)}%;background:${sp.load>1.3?'var(--neg)':sp.load>1?'#e0a100':'var(--pos)'}"></i></div><b>${num(sp.orders)} / ${num(sp.cap)} Pakete</b></div><p class="small">${sp.load>1.3?`<span class="neg"><b>Überlastet:</b> etwa ${num(sp.lost)} ${P_().units} werden storniert.</span>`:sp.load>1?`<span class="neg">Überstunden: Lieferzeit +${sp.delay} Tage, 2 € extra je Paket.</span>`:'Dein Team schafft alle Pakete pünktlich.'}</p>`}
+let feedT=null,feedNo=0;
+function feedItem(){
+ const P=P_(),bk=basket(),free=Math.max(0,stock()-reserved());
+ let q=Math.max(1,Math.round(bk*(.35+rnd()*1.3)));if(S.pid==='energy')q=Math.max(6,Math.round(q/6)*6);
+ const city=pick(S.lvl.export&&rnd()<.3?EXCITIES:CITIES),no=++feedNo,u=q===1?P.unit:P.units;
+ if(free<q)return `<li class="wait"><span><b>${city}</b> · ${num(q)} ${u}</span><em>Warteliste</em><small>#${no} · ausverkauft, Kunde wartet auf Nachschub</small></li>`;
+ const val=q*priceEff(),pays=S.ship.fee==='flat'||(S.ship.fee==='ab'&&val<abThr());
+ return `<li><span><b>${city}</b> · ${num(q)} ${u}</span><em>${eur2(val+(pays?SHIPFEE:0))}</em><small>#${no} · ${SPEED[S.ship.sp].n}${pays?'':' · gratis Versand'}${S.promo.t!=='none'?' · '+PROMO[S.promo.t].n:''}</small></li>`;
+}
+function feedInit(){feedNo=10000+S.month*731+Math.floor(rnd()*300);return Array.from({length:6},()=>feedItem()).reverse().join('')}
+function feedTick(){const ul=$('#feed');if(!ul){clearInterval(feedT);feedT=null;return}ul.insertAdjacentHTML('afterbegin',feedItem());ul.firstElementChild.classList.add('new');while(ul.children.length>7)ul.lastElementChild.remove()}
+function feedStart(){clearInterval(feedT);feedT=null;if(tab!=='shop'||!$('#feed')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;feedT=setInterval(feedTick,clamp(2600-shopNow().orders*.2,900,2600))}
+function shopRefresh(){[['#salesSum',salesSum],['#front',shopFront],['#shopKpi',shopKpi],['#packG',packGauge]].forEach(([id,f])=>{const e=$(id);if(e)e.innerHTML=f()})}
+function pShop(){
+ const P=P_(),M=M0(),rmin=Math.round(P.ref*.5/P.pstep)*P.pstep,rmax=Math.round(P.ref*1.8/P.pstep)*P.pstep;
+ const hrows=S.hist.slice(-6).reverse().map(h=>`<tr><td class="nw"><b>${mshort(h.m)}</b></td><td class="n" data-l="Pakete">${h.orders!=null?num(h.orders):'–'}</td><td class="n nw" data-l="Umsatz">${eur(h.revOn)}</td><td class="n nw" data-l="Versand netto">${h.ship!=null?eur(-h.ship):'–'}</td><td class="n" data-l="Retouren">${h.retO!=null?num(h.retO):'–'}</td><td class="n nw" data-l="Lieferzeit">${h.sp?SPEED[h.sp].dd+(h.delay?'+'+h.delay:'')+' Tage':'–'}</td></tr>`).join('');
+ return `<section class="card"><div class="whhead"><h3>Dein Onlineshop</h3><span class="tag">${S.lvl.shop?'Shop-Relaunch Stufe '+S.lvl.shop:'Baukasten-Shop'} · ${PACK_N[S.lvl.pack]}${S.lvl.export?' · Versand nach AT, CH, Benelux':''}</span></div>
+ <div class="sd"><div class="browser" id="front">${shopFront()}</div>
+ <div class="feed"><h4><i class="live" aria-hidden="true"></i>Bestellungen live</h4><ul id="feed">${feedInit()}</ul><p class="small" style="margin:6px 0 0">Laufende Bestellungen. Abgerechnet wird beim Monatsabschluss.</p></div></div>
+ <div id="flowBox">${flowHTML()}</div>
+ <div class="sum" id="shopKpi">${shopKpi()}</div></section>
+ <div class="grid2" style="margin-top:18px"><section class="card"><h3>Preis und Marketing</h3><p class="small">Kunden achten auf Preis, Qualität, Bewertung, Bekanntheit und Versand. Shop- und Zahlungsgebühren: 9 % vom Umsatz.</p>
  <label for="price">Verkaufspreis je ${P.unit}</label><div class="big disp"><output id="priceOut">${eur2(S.price)}</output></div>
  <input type="range" id="price" min="${rmin.toFixed(2)}" max="${rmax.toFixed(2)}" step="${P.pstep}" value="${S.price}">
  <div class="scale small"><span>${eur2(rmin)}</span><span>Markt ${eur2(P.ref)}</span><span>${eur2(rmax)}</span></div>
  <label for="mkt">Marketing pro Monat</label><div class="big disp"><output id="mktOut">${eur(S.mkt)}</output></div>
  <input type="range" id="mkt" min="0" max="${Math.round(M*5)}" step="${nice(M/20)}" value="${S.mkt}">
  <div class="sum" id="salesSum">${salesSum()}</div>
- ${promoHTML()}<h4>Saisonverlauf ${P.name}</h4>${seasonBars()}</section>
- <section class="card"><h3>Großkunden</h3><p class="small">Verträge werden jeden Monat zuerst beliefert. Fehlmengen kosten 25 % Vertragsstrafe und Bewertung.</p>
+ ${promoHTML()}</section>
+ <section class="card"><h3>Versand</h3><p class="small">Paketdienst und Versandkosten beeinflussen, wie viele Kunden bestellen und wie gut sie dich bewerten.</p>
+ <h4>Versandart</h4><div class="seg" role="radiogroup" aria-label="Versandart">${Object.entries(SPEED).map(([k,x])=>`<button role="radio" aria-checked="${k===S.ship.sp}" class="${k===S.ship.sp?'on':''}" data-act="sp" data-id="${k}"><b>${x.n} · ${x.days}</b><span>${eur2(x.c)} je Paket. ${x.t}</span></button>`).join('')}</div>
+ <h4>Versandkosten für Kunden</h4><div class="seg" role="radiogroup" aria-label="Versandkosten">${Object.entries(FEES).map(([k,x])=>`<button role="radio" aria-checked="${k===S.ship.fee}" class="${k===S.ship.fee?'on':''}" data-act="fee" data-id="${k}"><b>${k==='ab'?'Gratis ab '+eur(abThr()):x.n}</b><span>${x.d}</span></button>`).join('')}</div>
+ <h4>Packkapazität</h4><div id="packG">${packGauge()}</div>
+ ${ups('pack','shop','export')}</section>
+ <section class="card"><h3>Shop-Statistik</h3>${hrows?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Monat</th><th class="n">Pakete</th><th class="n">Umsatz</th><th class="n">Versand netto</th><th class="n">Retouren</th><th class="n">Lieferzeit</th></tr></thead><tbody>${hrows}</tbody></table></div>`:'<p class="empty">Erscheint nach dem ersten Monatsabschluss.</p>'}
+ <h4>Saisonverlauf ${P.name}</h4>${seasonBars()}</section></div>`;
+}
+function pKunden(){
+ const P=P_(),au=acqUnit(),recv=S.recv.reduce((a,r)=>a+r.amt,0),res=reserved(),load=res/capTotal();
+ return `<div class="grid2"><section class="card"><h3>Anfragen</h3><p class="small">Großkunden kaufen feste Mengen zu festen Preisen. Mit Akquisebudget kommen mehr Anfragen, bessere Bewertungen bringen größere Mengen und Preise.</p>
  <label for="acq">Akquisebudget pro Monat</label><div class="big disp"><output id="acqOut">${eur(S.acq)}</output></div>
  <input type="range" id="acq" min="0" max="${Math.round(au*4)}" step="${nice(au/4)}" value="${S.acq}"><p class="small" id="acqSum">${acqSum()}</p>
- <h4>Anfragen (${S.offers.length})</h4>${S.offers.length?S.offers.map(offerCard).join(''):'<p class="empty">Gerade keine Anfragen. Mit Akquisebudget kommen mehr.</p>'}
+ <h4>Offene Anfragen (${S.offers.length})</h4>${S.offers.length?S.offers.map(offerCard).join(''):'<p class="empty">Gerade keine Anfragen. Mit Akquisebudget kommen mehr.</p>'}
+ ${pitchHTML()}</section>
+ <section class="card"><h3>Lieferverträge</h3><p class="small">Verträge werden jeden Monat zuerst beliefert. Fehlmengen kosten 25 % Vertragsstrafe und Bewertung.</p>
+ <div class="sum"><div><span>Liefermenge pro Monat</span><b>${num(res)} ${P.units}</b></div><div><span>Anteil an der Linie</span><b class="${load>1?'neg':''}">${pct(load,0)}</b></div><div><span>Umsatz pro Monat</span><b>${eur(S.contracts.reduce((a,k)=>a+k.qty*k.price,0))}</b></div><div><span>Offene Forderungen</span><b>${eur(recv)}</b></div></div>
  <h4>Laufende Verträge (${S.contracts.length})</h4>${S.contracts.length?S.contracts.map(contractCard).join(''):'<p class="empty">Noch keine Lieferverträge.</p>'}
- ${pitchHTML()}
- ${recv?`<p class="small">Offene Forderungen: <b>${eur(recv)}</b> (${S.recv.map(r=>`${eur(r.amt)} ${mshort(r.due)}`).join(', ')})</p>`:''}</section></div>`;
+ ${recv?`<p class="small">Zahlungseingänge: ${S.recv.map(r=>`${eur(r.amt)} im ${mshort(r.due)}`).join(', ')}</p>`:''}
+ <h4>Erweiterungen</h4>${ups('sales')}</section></div>`;
 }
 function avatar(c,id){const hair={family:'#c9ccd1',vc:'#2b1d14',infl:'#f2c94c',angel:'#6b3b1f',strat:'#4a4f57'}[id];return `<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="${c}"/><path d="M8 56c2-13 10-19 20-19s18 6 20 19z" fill="#fff" opacity=".88"/><circle cx="28" cy="25" r="11" fill="#f1d3b8"/><path d="M17 23c0-8 5-12 11-12s11 4 11 12c-3-4-8-5-11-5s-8 1-11 5z" fill="${hair}"/>${id==='strat'?'<path d="M24 38l4 9 4-9z" fill="'+c+'"/>':''}</svg>`}
 function pInv(){
@@ -1024,16 +1281,17 @@ function pInv(){
  <section class="card"><h3>Beteiligungsangebot</h3>${offer}<h4>Investoren an Bord (${S.inv.length})</h4>${cards||'<p class="empty">Du hältst 100 %. Investoren bringen Kapital, wollen aber mitreden.</p>'}</section></div>`;
 }
 function divSum(){const a=Math.max(0,+($('#divAmt')?.value)||Math.max(0,Math.round(S.cash*.1/1000)*1000));return `Davon an dich: ${eur(a*pStake())}${S.inv.map(i=>`, ${i.n}: ${eur(a*i.stake)}`).join('')}.`}
+function upgCard(u){const x=upgState(u);
+ return `<article class="card"><h3>${u.n}</h3>${pipsH(u)}<p class="small">${u.d}</p><dl class="facts"><div><dt>Jetzt</dt><dd>${u.now}</dd></div>${x.maxed?'':`<div><dt>Nach Ausbau</dt><dd>${u.nx}</dd></div>`}</dl>
+ <button class="btn ${x.maxed||x.blocked?'':'pri'} wide" data-act="upg" data-id="${u.id}" ${x.dis?'disabled':''}>${x.maxed?'Voll ausgebaut':x.blocked?u.reqT:'Ausbauen · '+eur(u.cost)}</button></article>`}
 function pUpg(){
- const cards=upgrades().map(u=>{const maxed=u.lv>=u.max,blocked=u.req===false;
-  return `<article class="card"><h3>${u.n}</h3><div class="pips">${Array.from({length:u.id==='line'||u.id==='store'?u.max:u.max+1},(_,i)=>`<i class="${i<(u.id==='line'||u.id==='store'?u.lv:u.lv+1)?'on':''}"></i>`).join('')}</div>
-  <p class="small">${u.d}</p><dl class="facts"><div><dt>Jetzt</dt><dd>${u.now}</dd></div>${maxed?'':`<div><dt>Nach Ausbau</dt><dd>${u.nx}</dd></div>`}</dl>
-  <button class="btn ${maxed||blocked?'':'pri'} wide" data-act="upg" data-id="${u.id}" ${maxed||blocked||!canSpend(u.cost)?'disabled':''}>${maxed?'Voll ausgebaut':blocked?u.reqT:'Ausbauen · '+eur(u.cost)}</button></article>`}).join('');
- return `<p class="small">Investitionen gehen zur Hälfte als Anlagevermögen in den Firmenwert ein. Monatliche Fixkosten aktuell: <b>${eur(fixedCosts())}</b>.</p><div class="upg">${cards}</div>`;
+ const G=[['prod','Produktion'],['lager','Lager'],['shop','Onlineshop und Versand'],['kunden','Großkunden']],U=upgrades();
+ return `<p class="small">Alle Ausbauten an einem Ort. Du findest sie auch direkt in Lager, Produktion, Onlineshop und Großkunden. Investitionen gehen zur Hälfte als Anlagevermögen in den Firmenwert ein. Monatliche Fixkosten aktuell: <b>${eur(fixedCosts())}</b>.</p>
+ ${G.map(([g,n])=>`<h4>${n}</h4><div class="upg">${U.filter(u=>u.g===g).map(upgCard).join('')}</div>`).join('')}`;
 }
 function pReport(){
  const h=S.hist,last=h[h.length-1],cols=h.slice(-6);
- const rowsDef=[['Umsatz Onlineshop','revOn',1],['Umsatz Großkunden','revB2B',1],['Restposten','rest',1],['Wareneinsatz','cogs',-1],['Verderb','waste',-1],['Marketing & Akquise','mkt',-1],['Shop-Gebühren','fee',-1],['Fixkosten & Lager','fix',-1],['Zinsen & Strafen','int',-1],['Sonstiges (Ereignisse)','oth',-1]];
+ const rowsDef=[['Umsatz Onlineshop','revOn',1],['Umsatz Großkunden','revB2B',1],['Restposten','rest',1],['Wareneinsatz','cogs',-1],['Verderb','waste',-1],['Marketing & Akquise','mkt',-1],['Shop- & Zahlungsgebühren','fee',-1],['Versand netto','ship',-1],['Fixkosten & Lager','fix',-1],['Zinsen & Strafen','int',-1],['Sonstiges (Ereignisse)','oth',-1]];
  const head=last?`Umsatz ${mname(last.m)}: ${eur(last.rev)}, Ergebnis ${eur(last.profit)}`:'Noch kein Monat abgeschlossen';
  return `<div class="grid2"><section class="card"><h3>${head}</h3><p class="small">Umsatz je Monat, Onlineshop und Großkunden gestapelt, der Punkt zeigt das Ergebnis.</p><div class="fig" id="chRev"></div></section>
  <section class="card"><h3>Firmenwert ${eur(valuation())}</h3><p class="small">Netto-Vermögen plus Jahresumsatz mal Multiplikator aus Wachstum, Marge und Bewertung.</p><div class="fig" id="chVal"></div></section>
@@ -1092,7 +1350,7 @@ function pNews(){
  ${lead?`<div class="lead"><div><span class="kind k-${lead.k}">${KIND[lead.k]} · ${mshort(lead.m)}</span><h3>${esc(lead.h)}</h3><p>${esc(lead.t)}</p></div><div class="small"><h4 style="margin-top:0">Politik und Regeln</h4>${polList()}</div></div>`:'<p class="empty">Noch keine Nachrichten. Schließe den ersten Monat ab.</p>'}
  <div class="cols">${n.slice(1,30).map(x=>`<div class="story"><span class="kind k-${x.k}">${KIND[x.k]} · ${mshort(x.m)}</span><h4>${esc(x.h)}</h4><p>${esc(x.t)}</p></div>`).join('')}</div></article>`;
 }
-const PANELS={einkauf:pEinkauf,produktion:pProd,vertrieb:pSales,markt:pMarkt,gesellschafter:pInv,ausbau:pUpg,nachrichten:pNews,bericht:pReport};
+const PANELS={einkauf:pEinkauf,lager:pLager,produktion:pProd,shop:pShop,kunden:pKunden,markt:pMarkt,gesellschafter:pInv,ausbau:pUpg,nachrichten:pNews,bericht:pReport};
 
 /* ---------- Diagramme ---------- */
 function yTicks(max){const st=nice(max/4)||1;const t=[];for(let v=0;v<=max+st*.01;v+=st)t.push(v);return t}
@@ -1131,10 +1389,10 @@ function modal(html,closable=true){const m=$('#modal'),b=$('#mbox');b.innerHTML=
 function closeModal(){$('#modal').hidden=true}
 function showReport(r){
  const h=r.h,P=P_();
- const lines=[['Umsatz Onlineshop',h.revOn],['Umsatz Großkunden',h.revB2B],['Restposten',h.rest],['Wareneinsatz',-h.cogs],['Verderb',-h.waste],['Marketing & Akquise',-h.mkt],['Shop-Gebühren',-h.fee],['Fixkosten & Lager',-h.fix],['Zinsen & Strafen',-h.int],['Sonstiges (Ereignisse)',-(h.oth||0)]].filter(x=>Math.round(x[1])!==0);
+ const lines=[['Umsatz Onlineshop',h.revOn],['Umsatz Großkunden',h.revB2B],['Restposten',h.rest],['Wareneinsatz',-h.cogs],['Verderb',-h.waste],['Marketing & Akquise',-h.mkt],['Shop- & Zahlungsgebühren',-h.fee],['Versand netto',-(h.ship||0)],['Fixkosten & Lager',-h.fix],['Zinsen & Strafen',-h.int],['Sonstiges (Ereignisse)',-(h.oth||0)]].filter(x=>Math.round(x[1])!==0);
  let html=`<h2>Monatsbericht ${mname(r.m)}</h2>
  <div class="mfig"><div><span>Ergebnis</span><b class="${h.profit<0?'neg':'pos'}">${eur(h.profit)}</b></div><div><span>Umsatz</span><b>${eur(h.rev)}</b></div><div><span>Kasse</span><b class="${h.cash<0?'neg':''}">${eur(h.cash)}</b></div><div><span>Firmenwert</span><b>${eur(h.val)}</b></div></div>
- <p class="small">Onlineshop: ${num(h.soldOn)} von ${num(h.demand)} nachgefragten ${P.units} verkauft${h.delivered?`, Großkunden: ${num(h.delivered)} ${P.units} geliefert`:''}.</p>
+ <p class="small">Onlineshop: ${h.orders?num(h.orders)+' Pakete mit ':''}${num(h.soldOn)} von ${num(h.demand)} nachgefragten ${P.units} verkauft${h.retO?`, ${num(h.retO)} Retouren`:''}${h.delivered?`, Großkunden: ${num(h.delivered)} ${P.units} geliefert`:''}.</p>
  <table class="tbl"><tbody>${lines.map(x=>`<tr><td>${x[0]}</td><td class="n nw ${x[1]<0?'neg':''}">${eur(x[1])}</td></tr>`).join('')}<tr class="tot"><td>Ergebnis</td><td class="n nw ${h.profit<0?'neg':'pos'}">${eur(h.profit)}</td></tr></tbody></table>
  ${r.msgs.length?`<ul class="msgs">${r.msgs.map(m=>`<li class="${m[0]}">${esc(m[1])}</li>`).join('')}</ul>`:''}`;
  if(S.over){html+=`<h3>Spielende</h3><p class="alert">${esc(S.over.text)}</p><p>Du hast ${S.month} Monate durchgehalten. Dein Privatvermögen: <b>${eur(S.priv)}</b>. Dein Anteil am letzten Firmenwert: <b>${eur(pStake()*h.val)}</b>.</p><div class="row2"><button class="btn pri" data-act="reallyNew">Neues Spiel</button><button class="btn" data-act="close">Firma ansehen</button></div>`}
@@ -1163,7 +1421,7 @@ const A={
  tab:id=>{tab=id;render();$('#panel')?.scrollIntoView({block:'nearest'})},
  pickP:id=>{const n=$('#coName');if(n)ui.coName=n.value;ui.pick=id;renderStart()},
  found:()=>{const n=($('#coName')?.value||'').trim()||'Manufaktur Morgenrot';newGame(n.slice(0,40),ui.pick)},
- setBuy:id=>{const st=P_().step;ui.buyN=Math.round(capTotal()*+id/st)*st;render()},
+ setBuy:id=>{const st=P_().step;ui.buyN=id==='fit'?fitN():Math.round(capTotal()*+id/st)*st;render()},
  tier:id=>{ui.tier=+id;render()},
  buySet:()=>buy(false),buyFill:()=>buy(true),buyOne:id=>buyOne(id),
  pres:id=>{S.pres=id;save();render()},
@@ -1183,6 +1441,8 @@ const A={
  close:()=>closeModal(),
  newgame:()=>modal(`<h2>Neues Spiel?</h2><p>Der aktuelle Spielstand von ${esc(S.name)} wird gelöscht.</p><div class="row2"><button class="btn pri" data-act="reallyNew">Ja, neu starten</button><button class="btn" data-act="close">Abbrechen</button></div>`),
  promo:id=>{S.promo.t=id;save();render()},
+ sp:id=>{S.ship.sp=id;save();render()},
+ fee:id=>{S.ship.fee=id;save();render()},
  setPrice:id=>{S.price=+id;save();render();toast(`Shop-Preis auf ${eur2(S.price)} gesetzt.`)},
  pitch:()=>{const p=ui.pitch,P=P_();if(!p||!p.cl)return;const ch=pitchChance(p),price=+(P.ref*p.pct).toFixed(2);
   if(rnd()<ch){S.contracts.push({id:++S.oid,client:p.cl,qty:p.qty,price,months:p.mo,term:p.term,minQ:1.5,exp:S.month,neg:true,left:p.mo,missed:0});log(`Eigenes Angebot angenommen: ${p.cl}, ${num(p.qty)} ${P.units} pro Monat zu ${eur2(price)}.`,'ok');toast(`${p.cl} unterschreibt!`)}
@@ -1203,14 +1463,14 @@ document.addEventListener('input',e=>{
  const t=e.target;if(!S){if(t.id==='coName')ui.coName=t.value;return}
  if(t.id==='buyN'){ui.buyN=Math.max(0,+t.value||0);$('#buySum').innerHTML=buySum()}
  else if(t.id==='prodN'){ui.prodN=+t.value;$('#prodOut').textContent=num(ui.prodN);$('#prodSum').innerHTML=prodSum(ui.prodN)}
- else if(t.id==='price'){S.price=+t.value;$('#priceOut').textContent=eur2(S.price);$('#salesSum').innerHTML=salesSum()}
- else if(t.id==='mkt'){S.mkt=+t.value;$('#mktOut').textContent=eur(S.mkt);$('#salesSum').innerHTML=salesSum()}
+ else if(t.id==='price'){S.price=+t.value;$('#priceOut').textContent=eur2(S.price);shopRefresh()}
+ else if(t.id==='mkt'){S.mkt=+t.value;$('#mktOut').textContent=eur(S.mkt);shopRefresh()}
  else if(t.id==='acq'){S.acq=+t.value;$('#acqOut').textContent=eur(S.acq);$('#acqSum').textContent=acqSum()}
  else if(t.id==='divAmt'){$('#divSum').textContent=divSum()}
- else if(t.id==='promoR'){S.promo.r=+t.value;$('#promoOut').textContent=pct(S.promo.r,0);$('#salesSum').innerHTML=salesSum()}
+ else if(t.id==='promoR'){S.promo.r=+t.value;$('#promoOut').textContent=pct(S.promo.r,0);shopRefresh()}
  else if(['pcl','pqty','ppct','pmo','pterm'].includes(t.id)&&ui.pitch){const p=ui.pitch;if(t.id==='pcl')p.cl=t.value;if(t.id==='pqty'){p.qty=+t.value;$('#pqtyOut').textContent=num(p.qty)+' '+P_().units}if(t.id==='ppct'){p.pct=+t.value;$('#ppctOut').textContent=pct(p.pct,0)+' vom Marktpreis'}if(t.id==='pmo')p.mo=+t.value;if(t.id==='pterm')p.term=+t.value;$('#pitchSum').innerHTML=pitchSum()}
 });
-document.addEventListener('change',e=>{if(S&&['price','mkt','acq','promoR'].includes(e.target.id))save()});
+document.addEventListener('change',e=>{if(S&&['price','mkt','acq','promoR'].includes(e.target.id)){save();const f=$('#flowBox');if(f&&e.target.id!=='acq')f.innerHTML=flowHTML()}});
 
 /* ---------- Start ---------- */
 function start(data){
