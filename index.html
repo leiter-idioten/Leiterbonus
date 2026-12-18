@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leiterbonus</title>
+<meta name="claude:search" content="Leiterbonus ist ein Wirtschafts- und Händlerspiel im Browser. Man startet als Flohmarkt-Händler, kauft und verkauft Waren in fünf Stadtvierteln, eröffnet Läden und klettert eine Karriereleiter bis zum Tycoon hoch. Bei jedem Aufstieg wählt man einen von drei Bonus-Deals. Nachtstadt-Look mit Skylines, Goldakzenten und einer Leiter als Fortschrittsanzeige, ähnlich wie Tycoon- und Trading-Spiele.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1838;--panel:#262250;--panel2:#312c63;--ink:#f6f3ff;--mute:#bdb6e6;--gold:#ffcf3d;--red:#ff6b57;--mint:#5fe3a1;--line:#423b80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--panel2)}
+button:hover:not(:disabled){filter:brightness(1.15)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-size:20px;font-weight:700;margin-bottom:12px}
+small{color:var(--mute);font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header{background:var(--gold);color:#1b1838;position:sticky;top:0;z-index:5}
+@media(max-width:600px){header .wrap{padding-block:8px;gap:6px 14px}.stat b{font-size:16px}.logo h1{font-size:24px}.logo svg{width:22px;height:30px}}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+.logo svg{width:34px;height:44px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px}
+.stat{display:flex;flex-direction:column;line-height:1.15}
+.stat small{color:#4b4270;font-size:13px}
+.stat b{font-size:18px;font-weight:800}
+.stat.neg b{color:#b3261e}
+#next{background:#1b1838;color:var(--gold);font-weight:700;padding:0 18px}
+.daybar{height:6px;background:#e6b52b}
+.daybar i{display:block;height:100%;background:#1b1838}
+
+/* layout */
+main .wrap{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:20px;padding-block:20px 40px}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--panel);border-radius:16px;padding:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+@media(max-width:760px){main .wrap{grid-template-columns:minmax(0,1fr)}.ladder-col{order:2}}
+
+/* ladder */
+.ladder{position:relative;padding:4px 0}
+.rung{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;min-height:56px}
+.rail{position:relative;height:56px}
+.rail::before,.rail::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:#8a6a3a;border-radius:3px}
+.rail::before{left:8px}.rail::after{right:8px}
+.rail i{position:absolute;left:8px;right:8px;top:26px;height:6px;background:#b88a4a;border-radius:3px}
+.rung.done .rail i{background:var(--gold)}
+.rung .who{position:absolute;left:14px;top:-2px;width:36px;height:52px;z-index:2}
+.rung .lbl b{display:block;font-weight:700;font-size:15px}
+.rung.cur .lbl b{color:var(--gold)}
+.rung.todo .lbl{opacity:.6}
+.prog{margin-top:14px}
+.bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.perk{background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:13px}
+
+/* city */
+.city{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.dist{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;overflow:hidden;background:linear-gradient(#2d2866,#3b3480);border:2px solid transparent}
+.dist.here{border-color:var(--gold)}
+.dist svg{display:block;width:100%;height:auto}
+.dist .dt{padding:8px 10px 10px;background:#1f1b45;flex:1}
+.dist .dt b{display:block;font-size:15px}
+.dist .tag{position:absolute;top:6px;left:6px;background:var(--gold);color:#1b1838;font-size:13px;font-weight:700;border-radius:999px;padding:2px 8px}
+.dist .sh{position:absolute;top:6px;right:6px;background:#1b1838cc;font-size:13px;border-radius:999px;padding:2px 8px}
+
+/* market */
+.mhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:10px}
+.mhead h2{margin:0}
+.good{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.9fr) auto;align-items:center;gap:10px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.good:first-of-type{border-top:0}
+.gi svg{width:44px;height:44px;display:block}
+.gn b{display:block}
+.pr{display:flex;flex-direction:column;font-size:15px}
+.up{color:var(--mint)}.down{color:var(--red)}
+.own b{display:block}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(52px,auto));gap:6px}
+.btns button{padding:0 8px;font-size:14px;font-weight:500}
+.b{background:#2f5d8a}.s{background:#8a3b52}
+@media(max-width:900px){.good{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}.own{grid-column:2}.pr{grid-column:3;grid-row:1}.btns{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:420px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* shops */
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row div{flex:1}
+.row b{display:block}
+.row button{flex:none;font-size:14px;padding:0 10px}
+.row .s{background:#8a3b52}
+.sub{margin:16px 0 4px;font-size:15px;color:var(--mute);font-weight:500}
+.locked{opacity:.5}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.btnrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{padding:6px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0}
+.log .good-ev{color:var(--mint)}.log .bad-ev{color:var(--red)}
+.log small{margin-right:6px}
+footer{padding-block:0 30px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+
+/* modal & toast */
+#modal{position:fixed;inset:0;background:#0d0b22d9;display:none;align-items:center;justify-content:center;padding:16px;z-index:10;overflow-y:auto}
+#modal.on{display:flex}
+.mbox{background:var(--panel);border-radius:20px;padding:24px;max-width:760px;width:100%;margin:auto}
+.mbox h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin-bottom:10px}
+.mbox p{margin:0 0 12px}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:16px}
+.deal{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:16px;background:var(--gold);color:#1b1838;border-radius:14px;min-height:150px}
+.deal b{font-size:19px;font-weight:800;line-height:1.15}
+.deal span{font-size:15px}
+.deal:hover{transform:translateY(-2px)}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.pill div{background:var(--panel2);border-radius:12px;padding:12px}
+.cta{background:var(--gold);color:#1b1838;font-weight:800;padding:0 22px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#1b1838;padding:12px 18px;border-radius:12px;font-weight:500;max-width:min(92vw,520px);box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.deal:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 34 44" aria-hidden="true"><rect x="3" y="0" width="5" height="44" rx="2" fill="#1b1838"/><rect x="26" y="0" width="5" height="44" rx="2" fill="#1b1838"/><rect x="5" y="8" width="24" height="4" fill="#1b1838"/><rect x="5" y="20" width="24" height="4" fill="#1b1838"/><rect x="5" y="32" width="24" height="4" fill="#1b1838"/></svg>
+      <h1>Leiterbonus</h1>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button id="next" data-a="wait">Nächster Tag</button>
+  </div>
+  <div class="daybar"><i id="daybar"></i></div>
+</header>
+<main><div class="wrap" id="app">Spiel wird geladen …</div></main>
+<footer><div class="wrap"><span>Leiterbonus: Handeln, Läden eröffnen, die Leiter hochklettern. Der Spielstand wird in deinem Browser gespeichert.</span><button id="reset" data-a="reset">Neues Spiel</button></div></footer>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const nf = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0});
+const nf2 = new Intl.NumberFormat('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const eur = n => nf.format(Math.round(n)) + ' €';
+const eur2 = n => (Math.abs(n) < 100 ? nf2.format(n) : nf.format(Math.round(n))) + ' €';
+const R = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const SAVE = 'leiterbonus-v1', BEST = 'leiterbonus-best';
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ---------- Spieldaten ---------- */
+const GOODS = [
+  {id: 'zwerg',  n: 'Gartenzwerge',  base: 25,  vol: .09},
+  {id: 'energy', n: 'Energy-Drinks', base: 3,   vol: .08},
+  {id: 'kaffee', n: 'Kaffeebohnen',  base: 18,  vol: .06},
+  {id: 'vinyl',  n: 'Vinylplatten',  base: 35,  vol: .07},
+  {id: 'sneaker',n: 'Sneaker',       base: 120, vol: .07},
+  {id: 'phone',  n: 'Smartphones',   base: 450, vol: .06},
+];
+const DIST = [
+  {id: 'alt',    n: 'Altstadt',     d: 'Touristen zahlen gut', fare: 15,
+   m: {sneaker: 1.1, phone: 1.1, energy: 1.3, vinyl: 1.2, kaffee: 1.25, zwerg: 1.35},
+   s: {kiosk: 1.3, cafe: 1.3, boutique: 1.1, imbiss: 1.2, mall: 1.0, lager: 1}},
+  {id: 'uni',    n: 'Uni-Viertel',  d: 'Studis lieben Vinyl & Energy', fare: 10,
+   m: {sneaker: 1.2, phone: .95, energy: 1.4, vinyl: 1.35, kaffee: 1.1, zwerg: .9},
+   s: {kiosk: 1.4, cafe: 1.5, boutique: .7, imbiss: 1.4, mall: .8, lager: 1}},
+  {id: 'hafen',  n: 'Hafen',        d: 'Großhandel, billig einkaufen', fare: 20,
+   m: {sneaker: .75, phone: .8, energy: .7, vinyl: .75, kaffee: .7, zwerg: .7},
+   s: {kiosk: .8, cafe: .7, boutique: .5, imbiss: 1.1, mall: .7, lager: 1}},
+  {id: 'bank',   n: 'Bankenviertel',d: 'Reiche Kundschaft', fare: 25,
+   m: {sneaker: 1.3, phone: 1.3, energy: 1.0, vinyl: 1.1, kaffee: 1.35, zwerg: .85},
+   s: {kiosk: .9, cafe: 1.2, boutique: 1.6, imbiss: 1.0, mall: 1.4, lager: 1}},
+  {id: 'platte', n: 'Plattenbau-Siedlung', d: 'Familien & Gartenfans', fare: 8,
+   m: {sneaker: .9, phone: .9, energy: .85, vinyl: .8, kaffee: .9, zwerg: 1.2},
+   s: {kiosk: 1.2, cafe: .8, boutique: .6, imbiss: 1.3, mall: 1.2, lager: 1}},
+];
+const SHOPS = [
+  {id: 'kiosk',    n: 'Kiosk',           cost: 2500,   inc: 190,   rent: 20,   rung: 1},
+  {id: 'cafe',     n: 'Café',            cost: 12000,  inc: 880,   rent: 90,   rung: 2},
+  {id: 'boutique', n: 'Boutique',        cost: 50000,  inc: 3600,  rent: 350,  rung: 3},
+  {id: 'lager',    n: 'Lagerhalle',      cost: 30000,  inc: 0,     rent: 150,  rung: 3, cap: 250},
+  {id: 'imbiss',   n: 'Imbiss-Kette',    cost: 200000, inc: 14500, rent: 1400, rung: 4},
+  {id: 'mall',     n: 'Einkaufszentrum', cost: 900000, inc: 62000, rent: 6000, rung: 5},
+];
+const RUNGS = [
+  {n: 'Flohmarkt-Händler', t: 0,       u: 'Handeln zwischen den Vierteln'},
+  {n: 'Kiosk-Betreiber',   t: 3000,    u: 'Kiosk eröffnen'},
+  {n: 'Ladenbesitzer',     t: 15000,   u: 'Café eröffnen'},
+  {n: 'Filialleiter',      t: 60000,   u: 'Boutique & Lagerhalle'},
+  {n: 'Großhändler',       t: 250000,  u: 'Imbiss-Kette'},
+  {n: 'Konzernchef',       t: 1000000, u: 'Einkaufszentrum'},
+  {n: 'Tycoon',            t: 5000000, u: 'Gewonnen!'},
+];
+const LIMIT = [1000, 5000, 20000, 80000, 300000, 1000000, 3000000];
+const SLOTS = 2, MAXLV = 3, BASEDAYS = 150, SELL = .9, RATE = .025;
+
+const CARDS = [
+  {id: 'rad',    n: 'Lastenrad',              d: '+30 Plätze für Ware. Du kannst mehr auf einmal handeln.', rep: 1, fx: s => { s.cap += 30; }},
+  {id: 'hafen',  n: 'Kontakte im Hafen',      d: 'Im Hafen kaufst du ab sofort 10 % billiger ein.'},
+  {id: 'steuer', n: 'Cleverer Steuerberater', d: 'Alle deine Läden bringen 20 % mehr ein.'},
+  {id: 'deal',   n: 'Verhandlungsprofi',      d: 'Du verkaufst jede Ware 6 % teurer.'},
+  {id: 'ticket', n: 'Jahresticket',           d: 'Fahrten zwischen den Vierteln kosten nichts mehr.'},
+  {id: 'hai',    n: 'Kumpel beim Kredithai',  d: 'Deine Kreditzinsen werden halbiert.'},
+  {id: 'radar',  n: 'Marktradar',             d: 'Zeigt bei jeder Ware das Viertel mit dem besten Verkaufspreis.'},
+  {id: 'kiosk',  n: 'Geschenkter Kiosk',      d: 'Ein Kiosk im aktuellen Viertel, gratis. Ist kein Platz frei, gibt es 2.500 € bar.', rep: 1, fx: s => {
+      if (slotsUsed(s, s.loc) < SLOTS) { s.shops.push({t: 'kiosk', d: s.loc, lv: 1, spent: 2500}); } else s.cash += 2500; }},
+  {id: 'angel',  n: 'Business Angel',         d: 'Eine Investorin steigt ein: Du bekommst 25 % der neuen Stufen-Schwelle bar.', rep: 1, fx: s => { s.cash += Math.max(1000, RUNGS[s.rung].t * .25); }},
+  {id: 'schutz', n: 'Rundum-Versicherung',    d: 'Schützt dich vor Taschendieben und Steuerprüfungen.'},
+  {id: 'zeit',   n: 'Zeitmanagement-Kurs',    d: 'Du bekommst 10 Tage mehr Spielzeit.', rep: 1, fx: s => { s.maxDay += 10; }},
+  {id: 'zock',   n: 'Zockerdeal',             d: 'Münzwurf: Dein Bargeld verdoppelt sich (bis +500.000 €), oder du verlierst 40 % davon.', rep: 1, fx: s => {
+      if (Math.random() < .5) { const w = Math.min(s.cash, 500000); s.cash += w; addLog(s, 'Zockerdeal gewonnen: +' + eur(w), 'g'); }
+      else { const l = s.cash * .4; s.cash -= l; addLog(s, 'Zockerdeal verloren: −' + eur(l), 'b'); } }},
+];
+
+const EVENTS = [
+  {t: 'Gartenzwerg-Sammlerboom in der Altstadt!', k: 'g', fx: s => mod(s, {p: 1, g: 'zwerg', d: 'alt', m: 1.8, days: 4})},
+  {t: 'Hitzewelle! Alle wollen Energy-Drinks.', k: 'g', fx: s => mod(s, {p: 1, g: 'energy', m: 1.7, days: 3})},
+  {t: 'Missernte in Brasilien: Kaffee wird teuer.', k: 'g', fx: s => mod(s, {p: 1, g: 'kaffee', m: 1.6, days: 5})},
+  {t: 'Vinyl-Revival im Fernsehen.', k: 'g', fx: s => mod(s, {p: 1, g: 'vinyl', m: 1.5, days: 5})},
+  {t: 'Sneaker-Hype! Ein Rapper trägt Retro-Treter.', k: 'g', fx: s => mod(s, {p: 1, g: 'sneaker', m: 1.6, days: 4})},
+  {t: 'Neues Handymodell erschienen: Smartphones sind plötzlich billig.', k: 'b', fx: s => mod(s, {p: 1, g: 'phone', m: .7, days: 4})},
+  {t: 'Gartenzwerge sind out. Niemand will sie mehr.', k: 'b', fx: s => mod(s, {p: 1, g: 'zwerg', m: .6, days: 4})},
+  {t: 'Hafenstreik! Im Hafen wird alles teurer.', k: 'b', fx: s => mod(s, {p: 1, d: 'hafen', m: 1.35, days: 3})},
+  {t: 'Riesiger Flohmarkt: Überall fallen die Preise.', k: '', fx: s => mod(s, {p: 1, m: .82, days: 2})},
+  {t: 'Touristenansturm in der Altstadt: Läden dort brummen.', k: 'g', shop: 1, fx: s => mod(s, {d: 'alt', m: 1.6, days: 4})},
+  {t: 'Semesterferien: Im Uni-Viertel ist tote Hose.', k: 'b', shop: 1, fx: s => mod(s, {d: 'uni', m: .5, days: 4})},
+  {t: 'Bonuszahlungen im Bankenviertel: Die Banker shoppen.', k: 'g', shop: 1, fx: s => mod(s, {d: 'bank', m: 1.7, days: 3})},
+  {t: 'Ein Influencer schwärmt von deinen Läden.', k: 'g', shop: 1, fx: s => mod(s, {m: 1.3, days: 3})},
+  {t: 'Steuerprüfung! Du zahlst 5 % deines Bargelds nach.', k: 'b', bad: 1, fx: s => { const x = s.cash * .05; s.cash -= x; return '−' + eur(x); }},
+  {t: 'Taschendieb!', k: 'b', bad: 1, inv: 1, fx: s => {
+      const g = pick(GOODS.filter(g => s.inv[g.id].q > 0)); const l = Math.ceil(s.inv[g.id].q * .25);
+      s.inv[g.id].q -= l; return l + '× ' + g.n + ' geklaut'; }},
+  {t: 'Glückstag: Du findest einen vollen Geldbeutel.', k: 'g', fx: s => { const x = 150 * (s.rung + 1) ** 2; s.cash += x; return '+' + eur(x); }},
+];
+
+/* ---------- Grafiken ---------- */
+const W = (x, y, w = 4, h = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffcf3d" opacity=".85"/>`;
+function sky(id) {
+  let o = '<rect x="0" y="0" width="160" height="70" fill="none"/>';
+  o += '<circle cx="138" cy="14" r="7" fill="#fff4c2" opacity=".85"/>';
+  if (id === 'alt') {
+    const c = ['#e8735a', '#f2a65a', '#c95b7a', '#e0b04f', '#d06c4f'], hs = [32, 40, 28, 36, 42];
+    hs.forEach((h, i) => { const x = 4 + i * 31, y = 70 - h;
+      o += `<rect x="${x}" y="${y}" width="28" height="${h}" fill="${c[i]}"/><polygon points="${x - 2},${y} ${x + 14},${y - 13} ${x + 30},${y}" fill="#5a2e4a"/>` + W(x + 5, y + 8) + W(x + 19, y + 8) + W(x + 5, y + 20) + W(x + 19, y + 20); });
+  } else if (id === 'uni') {
+    o += '<circle cx="18" cy="52" r="12" fill="#3f8f5a"/><circle cx="146" cy="54" r="10" fill="#3f8f5a"/>';
+    o += '<rect x="34" y="34" width="92" height="36" fill="#d9d2c0"/><polygon points="30,34 80,14 130,34" fill="#bfb6a0"/>';
+    for (let i = 0; i < 6; i++) o += `<rect x="${40 + i * 15}" y="40" width="6" height="30" fill="#f3eee2"/>`;
+    o += '<rect x="74" y="54" width="12" height="16" fill="#5a3e2a"/>';
+  } else if (id === 'hafen') {
+    o += '<rect x="0" y="60" width="160" height="10" fill="#2a6fb0"/>';
+    o += '<rect x="108" y="10" width="5" height="50" fill="#ff8a3d"/><rect x="80" y="10" width="62" height="5" fill="#ff8a3d"/><line x1="92" y1="15" x2="92" y2="34" stroke="#ccc" stroke-width="1.5"/><rect x="86" y="34" width="12" height="7" fill="#5fe3a1"/>';
+    const cc = ['#e34b4b', '#3d7be0', '#f2b33d', '#5fbf7a', '#a14be3', '#e37a3d'];
+    [[6, 50], [28, 50], [50, 50], [6, 40], [28, 40], [17, 30]].forEach(([x, y], i) => { o += `<rect x="${x}" y="${y}" width="21" height="10" fill="${cc[i]}" stroke="#1b1838" stroke-width="1"/>`; });
+  } else if (id === 'bank') {
+    [[14, 22, 48], [40, 26, 62], [70, 20, 40], [94, 28, 56], [126, 22, 44]].forEach(([x, w, h]) => {
+      const y = 70 - h; o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4f7fbf"/><rect x="${x}" y="${y}" width="${w / 3}" height="${h}" fill="#6f9fdf"/>`;
+      for (let yy = y + 5; yy < 66; yy += 8) for (let xx = x + 3; xx < x + w - 4; xx += 7) if (Math.sin(xx * yy) > .2) o += W(xx, yy, 3, 4); });
+  } else {
+    [[6, 46, 34], [56, 50, 44], [110, 44, 30]].forEach(([x, w, h]) => { const y = 70 - h;
+      o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#9a93b8"/><rect x="${x}" y="${y}" width="${w}" height="3" fill="#c7c1de"/>`;
+      for (let yy = y + 6; yy < 66; yy += 7) for (let xx = x + 4; xx < x + w - 4; xx += 7) o += (Math.cos(xx + yy) > -.3) ? W(xx, yy, 4, 4) : `<rect x="${xx}" y="${yy}" width="4" height="4" fill="#5d567e"/>`; });
+    o += '<circle cx="50" cy="66" r="3" fill="#e34b4b"/><polygon points="47,64 50,57 53,64" fill="#e34b4b"/>';
+  }
+  return `<svg viewBox="0 0 160 70" aria-hidden="true">${o}</svg>`;
+}
+const ICON = {
+  sneaker: '<svg viewBox="0 0 44 44"><path d="M5 28c0-6 3-10 7-10l6 4 8 2c6 1 13 3 13 8v3H5z" fill="#f6f3ff"/><path d="M12 18l6 4-2 6c-3 0-6-1-8-2 0-4 1-7 4-8z" fill="#ff6b57"/><rect x="5" y="31" width="34" height="4" rx="2" fill="#bdb6e6"/></svg>',
+  phone: '<svg viewBox="0 0 44 44"><rect x="12" y="5" width="20" height="34" rx="4" fill="#15122e" stroke="#bdb6e6" stroke-width="2"/><rect x="15" y="9" width="14" height="24" rx="1.5" fill="#4fa3ff"/><circle cx="22" cy="36" r="1.5" fill="#bdb6e6"/></svg>',
+  energy: '<svg viewBox="0 0 44 44"><rect x="13" y="7" width="18" height="31" rx="4" fill="#5fe3a1"/><rect x="13" y="7" width="18" height="4" rx="2" fill="#d6d1ea"/><path d="M24 14l-6 10h4l-2 9 7-11h-4z" fill="#1b1838"/></svg>',
+  vinyl: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="#111"/><circle cx="22" cy="22" r="11" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="6" fill="#ff6b57"/><circle cx="22" cy="22" r="1.5" fill="#111"/></svg>',
+  kaffee: '<svg viewBox="0 0 44 44"><ellipse cx="22" cy="22" rx="11" ry="15" transform="rotate(25 22 22)" fill="#7a4a2a"/><path d="M17 10c6 6 6 18 10 24" stroke="#4a2a16" stroke-width="2.5" fill="none"/></svg>',
+  zwerg: '<svg viewBox="0 0 44 44"><polygon points="22,3 13,20 31,20" fill="#e34b4b"/><circle cx="22" cy="22" r="6" fill="#f3c9a0"/><path d="M15 24c0 8 3 11 7 11s7-3 7-11c-3 2-11 2-14 0z" fill="#f6f3ff"/><rect x="14" y="33" width="16" height="7" rx="2" fill="#3d7be0"/></svg>',
+};
+const WHO = '<svg class="who" viewBox="0 0 36 52" aria-label="Du"><circle cx="18" cy="9" r="7" fill="#f3c9a0"/><path d="M11 7c1-5 13-5 14 0-3-2-11-2-14 0z" fill="#3a2a1a"/><rect x="10" y="17" width="16" height="20" rx="4" fill="#15122e"/><polygon points="18,18 16,22 18,32 20,22" fill="#ffcf3d"/><rect x="11" y="37" width="5" height="13" fill="#15122e"/><rect x="20" y="37" width="5" height="13" fill="#15122e"/><rect x="25" y="28" width="10" height="8" rx="1.5" fill="#8a5a2a"/><rect x="28" y="26" width="4" height="3" fill="none" stroke="#8a5a2a" stroke-width="1.2"/></svg>';
+
+/* ---------- Spiellogik ---------- */
+let S, sure = null;
+const key = (d, g) => d + '.' + g;
+const shopT = id => SHOPS.find(t => t.id === id);
+const slotsUsed = (s, d) => s.shops.filter(x => x.d === d).length;
+
+function newGame() {
+  const s = {v: 1, day: 1, maxDay: BASEDAYS, cash: 500, debt: 0, loc: 2, rung: 0, cap: 30, inv: {}, shops: [], perks: {}, mods: [], f: {}, pf: {}, log: [], pending: 0, offer: null, over: null, intro: true, earned: 0};
+  DIST.forEach(d => GOODS.forEach(g => { s.f[key(d.id, g.id)] = R(.85, 1.15); }));
+  s.pf = {...s.f};
+  GOODS.forEach(g => { s.inv[g.id] = {q: 0, c: 0}; });
+  addLog(s, 'Du startest mit 500 € am Hafen. Kauf billig ein und verkauf teuer!', '');
+  return s;
+}
+function addLog(s, t, k) { s.log.unshift({d: s.day, t, k}); s.log.length = Math.min(s.log.length, 40); }
+function mod(s, m) { s.mods.push(m); }
+function modMult(s, d, g, isPrice) {
+  return s.mods.filter(m => !!m.p === isPrice && (!m.d || m.d === d) && (!m.g || m.g === g)).reduce((a, m) => a * m.m, 1);
+}
+function price(s, d, g) { const D = DIST.find(x => x.id === d), G = GOODS.find(x => x.id === g); return G.base * D.m[g] * s.f[key(d, g)] * modMult(s, d, g, true); }
+const buyP = (s, d, g) => price(s, d, g) * (s.perks.hafen && d === 'hafen' ? .9 : 1);
+const sellP = (s, d, g) => price(s, d, g) * SELL * (s.perks.deal ? 1.06 : 1);
+const used = s => GOODS.reduce((a, g) => a + s.inv[g.id].q, 0);
+function shopInc(s, sh) {
+  const t = shopT(sh.t), D = DIST[sh.d];
+  return t.inc * D.s[t.id] * sh.lv * (s.perks.steuer ? 1.2 : 1) * modMult(s, D.id, null, false);
+}
+const shopNet = (s, sh) => shopInc(s, sh) - shopT(sh.t).rent;
+const dailyNet = s => s.shops.reduce((a, sh) => a + shopNet(s, sh), 0);
+const rate = s => RATE * (s.perks.hai ? .5 : 1);
+function worth(s) {
+  return s.cash - s.debt + GOODS.reduce((a, g) => a + s.inv[g.id].q * s.inv[g.id].c, 0) + s.shops.reduce((a, sh) => a + sh.spent * .6, 0);
+}
+function checkRung(s) {
+  while (s.rung < RUNGS.length - 1 && worth(s) >= RUNGS[s.rung + 1].t) {
+    s.rung++;
+    addLog(s, 'Aufstieg! Du bist jetzt ' + RUNGS[s.rung].n + '.', 'g');
+    if (s.rung === RUNGS.length - 1) { s.over = 'win'; saveBest(s); return; }
+    s.pending++;
+  }
+  if (s.pending > 0 && !s.offer) {
+    const pool = CARDS.filter(c => c.rep || !s.perks[c.id]).filter(c => c.id !== 'kiosk' || s.rung >= 1);
+    s.offer = shuffle(pool).slice(0, 3).map(c => c.id);
+  }
+}
+function nextDay(s) {
+  if (s.over) return;
+  s.pf = {...s.f};
+  s.day++;
+  if (s.debt > 0) s.debt *= 1 + rate(s);
+  let net = 0;
+  s.shops.forEach(sh => { net += shopInc(s, sh) * R(.8, 1.2) - shopT(sh.t).rent; });
+  s.cash += net; s.earned += Math.max(0, net);
+  if (s.shops.length) addLog(s, 'Läden: ' + (net >= 0 ? '+' : '−') + eur(Math.abs(net)), net >= 0 ? '' : 'b');
+  for (const k in s.f) {
+    const g = GOODS.find(x => x.id === k.split('.')[1]);
+    let f = s.f[k]; f += f * (Math.random() + Math.random() + Math.random() - 1.5) * g.vol * 1.4 + (1 - f) * .12;
+    s.f[k] = Math.min(2, Math.max(.55, f));
+  }
+  s.mods.forEach(m => m.days--); s.mods = s.mods.filter(m => m.days > 0);
+  if (Math.random() < .4) {
+    const pool = EVENTS.filter(e => (!e.shop || s.shops.length) && (!e.inv || used(s) > 0));
+    const e = pick(pool);
+    if (e.bad && s.perks.schutz) addLog(s, e.t + ' Deine Versicherung zahlt alles.', 'g');
+    else { const extra = e.fx(s); const t = e.t + (extra ? ' ' + extra : ''); addLog(s, t, e.k === 'g' ? 'g' : e.k === 'b' ? 'b' : ''); toast(t); }
+  }
+  if (s.cash < 0) { s.debt += -s.cash; addLog(s, 'Kasse leer! Der Kredithai leiht dir ' + eur(-s.cash) + '.', 'b'); s.cash = 0; }
+  checkRung(s);
+  if (!s.over && s.day > s.maxDay) { s.day = s.maxDay; s.over = 'time'; saveBest(s); }
+}
+function saveBest(s) {
+  const b = store.get(BEST) || {rung: -1, worth: 0};
+  const w = worth(s);
+  if (s.rung > b.rung || (s.rung === b.rung && w > b.worth)) store.set(BEST, {rung: s.rung, worth: w, day: s.day});
+}
+
+const ACT = {
+  buy({g, n}) {
+    const d = DIST[S.loc].id, p = buyP(S, d, g), it = S.inv[g];
+    const max = Math.min(Math.floor(S.cash / p), S.cap - used(S));
+    const reserve = S.perks.ticket ? 0 : 25;
+    const q = n === 'max' ? Math.min(max, Math.max(1, Math.floor((S.cash - reserve) / p))) : Math.min(+n, max);
+    if (q <= 0) return toast(S.cap - used(S) <= 0 ? 'Kein Platz mehr. Verkauf etwas oder hol dir mehr Lagerplatz.' : 'Nicht genug Bargeld.');
+    it.c = (it.c * it.q + p * q) / (it.q + q); it.q += q; S.cash -= p * q;
+  },
+  sell({g, n}) {
+    const d = DIST[S.loc].id, p = sellP(S, d, g), it = S.inv[g];
+    const q = Math.min(n === 'max' ? it.q : +n, it.q);
+    if (q <= 0) return;
+    const gain = (p - it.c) * q;
+    it.q -= q; S.cash += p * q; if (!it.q) it.c = 0;
+    if (q >= 5) addLog(S, q + '× ' + GOODS.find(x => x.id === g).n + ' verkauft (' + (gain >= 0 ? '+' : '−') + eur(Math.abs(gain)) + ' Gewinn)', gain >= 0 ? 'g' : 'b');
+    checkRung(S);
+  },
+  go({d}) {
+    d = +d; if (d === S.loc) return;
+    const fare = S.perks.ticket ? 0 : DIST[d].fare;
+    if (S.cash < fare) {
+      S.loc = d; addLog(S, 'Kein Geld fürs Ticket: Du läufst ins Viertel ' + DIST[d].n + ' (2 Tage).', 'b');
+      toast('Kein Geld fürs Ticket. Du läufst, das dauert 2 Tage.');
+      nextDay(S); if (!S.offer) nextDay(S); return;
+    }
+    S.cash -= fare; S.loc = d;
+    addLog(S, 'Fahrt ins Viertel ' + DIST[d].n + (fare ? ' (' + eur(fare) + ')' : ''), '');
+    nextDay(S);
+  },
+  wait() { nextDay(S); },
+  open({t}) {
+    const T = shopT(t);
+    if (S.rung < T.rung || slotsUsed(S, S.loc) >= SLOTS || S.cash < T.cost) return;
+    S.cash -= T.cost; S.shops.push({t, d: S.loc, lv: 1, spent: T.cost});
+    if (T.cap) S.cap += T.cap;
+    addLog(S, T.n + ' im Viertel ' + DIST[S.loc].n + ' eröffnet!', 'g');
+  },
+  up({i}) {
+    const sh = S.shops[+i], T = shopT(sh.t), c = T.cost * sh.lv;
+    if (sh.lv >= MAXLV || S.cash < c) return;
+    S.cash -= c; sh.spent += c; sh.lv++;
+    if (T.cap) S.cap += T.cap;
+    addLog(S, T.n + ' (' + DIST[sh.d].n + ') auf Stufe ' + sh.lv + ' ausgebaut.', 'g');
+  },
+  sellshop({i}) {
+    const sh = S.shops[+i]; if (!sh) return;
+    if (sure !== +i) { sure = +i; return; }
+    sure = null;
+    const T = shopT(sh.t);
+    if (T.cap && used(S) > S.cap - T.cap * sh.lv) return toast('Erst Ware verkaufen: Ohne die Lagerhalle passt sie nicht mehr ins Lager.');
+    S.cash += sh.spent * .6; if (T.cap) S.cap -= T.cap * sh.lv;
+    S.shops.splice(+i, 1);
+    addLog(S, T.n + ' (' + DIST[sh.d].n + ') für ' + eur(sh.spent * .6) + ' verkauft.', '');
+  },
+  borrow({n}) {
+    const room = LIMIT[S.rung] - S.debt, a = Math.min(n === 'max' ? room : +n, room);
+    if (a <= 0) return toast('Der Kredithai leiht dir nicht mehr.');
+    S.debt += a; S.cash += a;
+  },
+  repay({n}) {
+    const a = Math.min(n === 'max' ? S.debt : +n, S.debt, S.cash);
+    if (a <= 0) return;
+    S.debt -= a; S.cash -= a; if (S.debt < .5) S.debt = 0;
+  },
+  card({id}) {
+    const c = CARDS.find(x => x.id === id); if (!c || !S.offer) return;
+    S.perks[id] = (S.perks[id] || 0) + 1;
+    if (c.fx) c.fx(S);
+    addLog(S, 'Bonus-Deal: ' + c.n, 'g');
+    S.pending--; S.offer = null; checkRung(S);
+  },
+  intro() { S.intro = false; },
+  reset(ds, el) {
+    if (el.dataset.sure) { S = newGame(); S.intro = false; el.textContent = 'Neues Spiel'; delete el.dataset.sure; return; }
+    el.dataset.sure = 1; el.textContent = 'Wirklich neu starten?';
+    setTimeout(() => { if (el.dataset.sure) { delete el.dataset.sure; el.textContent = 'Neues Spiel'; } }, 4000);
+  },
+  again() { S = newGame(); S.intro = false; },
+};
+
+/* ---------- Darstellung ---------- */
+let tt;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 3200); }
+
+function statsHTML() {
+  const net = dailyNet(S);
+  const st = [['Tag', S.day + ' / ' + S.maxDay], ['Bargeld', eur(S.cash)], ['Vermögen', eur(worth(S))], ['Läden pro Tag', (net >= 0 ? '+' : '−') + eur(Math.abs(net))]];
+  if (S.debt > 0) st.push(['Schulden', eur(S.debt), 'neg']);
+  return st.map(([l, v, c]) => `<div class="stat ${c || ''}"><small>${l}</small><b>${v}</b></div>`).join('');
+}
+function ladderHTML() {
+  const w = worth(S), nx = RUNGS[S.rung + 1];
+  const pct = nx ? Math.max(0, Math.min(100, (w - RUNGS[S.rung].t) / (nx.t - RUNGS[S.rung].t) * 100)) : 100;
+  const rungs = RUNGS.map((r, i) => ({r, i})).reverse().map(({r, i}) => {
+    const cls = i < S.rung ? 'done' : i === S.rung ? 'cur done' : 'todo';
+    return `<div class="rung ${cls}"><div class="rail"><i></i>${i === S.rung ? WHO : ''}</div><div class="lbl"><b>${r.n}</b><small>${i ? 'ab ' + eur(r.t) + ' · ' : ''}${r.u}</small></div></div>`;
+  }).join('');
+  const perks = Object.keys(S.perks).map(id => { const c = CARDS.find(x => x.id === id); return `<span class="perk">${c.n}${S.perks[id] > 1 ? ' ×' + S.perks[id] : ''}</span>`; }).join('');
+  return `<div class="card"><h2>Deine Karriereleiter</h2><div class="ladder">${rungs}</div>
+    <div class="prog">${nx ? `<small>Nächste Stufe: <b>${nx.n}</b> bei ${eur(nx.t)} Vermögen</small><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>` : '<small>Ganz oben!</small>'}</div>
+    ${perks ? `<div class="sub">Deine Bonus-Deals</div><div class="perks">${perks}</div>` : ''}</div>`;
+}
+function cityHTML() {
+  return `<div class="card"><h2>Die Stadt <small>· Fahren kostet einen Tag</small></h2><div class="city">${DIST.map((d, i) => {
+    const n = slotsUsed(S, i), here = i === S.loc, fare = S.perks.ticket ? 0 : d.fare;
+    return `<button class="dist ${here ? 'here' : ''}" data-a="go" data-d="${i}" ${here ? 'aria-current="true"' : ''} aria-label="${d.n}${here ? ', du bist hier' : ', hinfahren'}">
+      ${here ? '<span class="tag">Du bist hier</span>' : ''}${n ? `<span class="sh">${n} Laden${n > 1 ? '/Läden' : ''}</span>` : ''}${sky(d.id)}
+      <span class="dt"><b>${d.n}</b><small>${d.d}${here ? '' : ' · ' + (fare ? eur(fare) : 'gratis')}</small></span></button>`;
+  }).join('')}</div></div>`;
+}
+function marketHTML() {
+  const D = DIST[S.loc], free = S.cap - used(S);
+  const rows = GOODS.map(g => {
+    const k = key(D.id, g.id), b = buyP(S, D.id, g.id), sp = sellP(S, D.id, g.id), tr = S.f[k] / (S.pf[k] || S.f[k]);
+    const it = S.inv[g.id], arrow = tr > 1.02 ? '<span class="up" title="steigt">▲</span>' : tr < .98 ? '<span class="down" title="fällt">▼</span>' : '';
+    let hint = '';
+    if (it.q) { const m = (sp / it.c - 1) * 100; hint = `<small class="${m >= 0 ? 'up' : 'down'}">${m >= 0 ? '+' : ''}${m.toFixed(0)} % beim Verkauf</small>`; }
+    let radar = '';
+    if (S.perks.radar) { const best = DIST.reduce((a, x) => sellP(S, x.id, g.id) > sellP(S, a.id, g.id) ? x : a, DIST[0]); radar = `<small>Bester Verkauf: ${best.n} (${eur2(sellP(S, best.id, g.id))})</small>`; }
+    const canBuy = S.cash >= b && free > 0;
+    return `<div class="good"><div class="gi">${ICON[g.id]}</div>
+      <div class="gn"><b>${g.n}</b>${radar || hint || `<small>Grundpreis etwa ${eur2(g.base)}</small>`}${radar && hint ? hint : ''}</div>
+      <div class="pr"><span>Kauf <b>${eur2(b)}</b> ${arrow}</span><span>Verkauf <b>${eur2(sp)}</b></span></div>
+      <div class="own"><b>${it.q} Stück</b><small>${it.q ? 'ø ' + eur2(it.c) : 'nichts im Lager'}</small></div>
+      <div class="btns">
+        <button class="b" data-a="buy" data-g="${g.id}" data-n="1" ${canBuy ? '' : 'disabled'} aria-label="1 ${g.n} kaufen">+1</button>
+        <button class="b" data-a="buy" data-g="${g.id}" data-n="10" ${canBuy ? '' : 'disabled'} aria-label="10 ${g.n} kaufen">+10</button>
+        <button class="b" data-a="buy" data-g="${g.id}" data-n="max" ${canBuy ? '' : 'disabled'} aria-label="So viele ${g.n} wie möglich kaufen, 25 € bleiben fürs Ticket" title="Kauft so viel wie möglich, 25 € bleiben fürs Ticket">Max</button>
+        <button class="s" data-a="sell" data-g="${g.id}" data-n="1" ${it.q ? '' : 'disabled'} aria-label="1 ${g.n} verkaufen">−1</button>
+        <button class="s" data-a="sell" data-g="${g.id}" data-n="10" ${it.q ? '' : 'disabled'} aria-label="10 ${g.n} verkaufen">−10</button>
+        <button class="s" data-a="sell" data-g="${g.id}" data-n="max" ${it.q ? '' : 'disabled'} aria-label="Alle ${g.n} verkaufen">Alle</button>
+      </div></div>`;
+  }).join('');
+  return `<div class="card"><div class="mhead"><h2>Markt: ${D.n}</h2><small>Lager ${used(S)} / ${S.cap} · blau kaufen, rot verkaufen</small></div>${rows}</div>`;
+}
+function shopsHTML() {
+  const D = DIST[S.loc], n = slotsUsed(S, S.loc);
+  const offer = SHOPS.map(T => {
+    const lock = S.rung < T.rung, inc = T.inc * D.s[T.id] * (S.perks.steuer ? 1.2 : 1) - T.rent;
+    const info = lock ? 'ab Stufe ' + RUNGS[T.rung].n : (T.cap ? '+' + T.cap + ' Lagerplatz · Miete ' + eur(T.rent) + '/Tag' : 'etwa ' + eur(inc) + ' Gewinn pro Tag');
+    return `<div class="row ${lock ? 'locked' : ''}"><div><b>${T.n}</b><small>${info}</small></div>
+      <button data-a="open" data-t="${T.id}" ${lock || n >= SLOTS || S.cash < T.cost ? 'disabled' : ''}>${eur(T.cost)}</button></div>`;
+  }).join('');
+  const mine = S.shops.map((sh, i) => {
+    const T = shopT(sh.t), net = shopNet(S, sh), c = T.cost * sh.lv;
+    return `<div class="row"><div><b>${T.n} · ${DIST[sh.d].n}</b><small>Stufe ${sh.lv}/${MAXLV} · ${T.cap ? (T.cap * sh.lv) + ' Lagerplatz, Miete ' + eur(T.rent) : (net >= 0 ? '+' : '−') + eur(Math.abs(net)) + ' pro Tag'}</small></div>
+      ${sh.lv < MAXLV ? `<button data-a="up" data-i="${i}" ${S.cash < c ? 'disabled' : ''} aria-label="${T.n} ausbauen für ${eur(c)}">Ausbau ${eur(c)}</button>` : ''}
+      <button class="s" data-a="sellshop" data-i="${i}" aria-label="${T.n} verkaufen für ${eur(sh.spent * .6)}">${sure === i ? 'Sicher? +' + eur(sh.spent * .6) : 'Verkaufen'}</button></div>`;
+  }).join('');
+  return `<div class="card"><h2>Läden</h2><small>Neu eröffnen im Viertel ${D.n} (${n} von ${SLOTS} Plätzen belegt)</small>${offer}
+    <div class="sub">Deine Läden <small>· Verkauf bringt 60 % der Kosten zurück</small></div>${mine || '<small>Noch keine. Ab der Stufe Kiosk-Betreiber kannst du deinen ersten Laden eröffnen.</small>'}</div>`;
+}
+function haiHTML() {
+  const room = Math.max(0, LIMIT[S.rung] - S.debt);
+  return `<div class="card"><h2>Kredithai</h2><div class="big">${eur(S.debt)}</div><small>Schulden · ${(rate(S) * 100).toFixed(2).replace('.', ',')} % Zinsen pro Tag · Kreditrahmen ${eur(LIMIT[S.rung])}</small>
+    <div class="btnrow"><button data-a="borrow" data-n="1000" ${room <= 0 ? 'disabled' : ''}>+1.000 € leihen</button><button data-a="borrow" data-n="max" ${room <= 0 ? 'disabled' : ''}>Alles leihen</button>
+    <button data-a="repay" data-n="1000" ${S.debt <= 0 || S.cash <= 0 ? 'disabled' : ''}>1.000 € tilgen</button><button data-a="repay" data-n="max" ${S.debt <= 0 || S.cash <= 0 ? 'disabled' : ''}>Alles tilgen</button></div></div>`;
+}
+function logHTML() {
+  return `<div class="card"><h2>Nachrichten</h2><ul class="log">${S.log.slice(0, 9).map(l => `<li class="${l.k === 'g' ? 'good-ev' : l.k === 'b' ? 'bad-ev' : ''}"><small>Tag ${l.d}</small>${l.t}</li>`).join('')}</ul></div>`;
+}
+function modalHTML() {
+  if (S.intro) return `<div class="mbox"><h2>Willkommen bei Leiterbonus</h2>
+    <p>Du startest als kleiner Flohmarkt-Händler mit 500 €. Dein Ziel: in ${S.maxDay} Tagen ganz oben auf der Leiter landen, als <b>Tycoon</b> mit 5 Millionen € Vermögen.</p>
+    <div class="pill"><div><b>Handeln</b><br><small>Kauf Ware billig (zum Beispiel im Hafen) und verkauf sie dort, wo sie teuer ist. Eine Fahrt kostet einen Tag.</small></div>
+    <div><b>Läden</b><br><small>Ab Stufe 1 eröffnest du Läden. Jedes Viertel passt zu anderen Läden, und sie bringen jeden Tag Geld.</small></div>
+    <div><b>Bonus-Deals</b><br><small>Bei jedem Aufstieg wählst du einen von drei Deals. Aber Vorsicht vor Steuerprüfern, Taschendieben und dem Kredithai.</small></div></div>
+    <button class="cta" data-a="intro">Los geht's</button></div>`;
+  if (S.over) {
+    const b = store.get(BEST), win = S.over === 'win';
+    return `<div class="mbox"><h2>${win ? 'Du bist Tycoon!' : 'Die Zeit ist um'}</h2>
+      <p>${win ? 'Geschafft an Tag ' + S.day + '. Von 500 € bis ganz nach oben.' : 'Du hast es bis zur Stufe <b>' + RUNGS[S.rung].n + '</b> geschafft.'}</p>
+      <div class="pill"><div><small>Vermögen</small><div class="big">${eur(worth(S))}</div></div><div><small>Läden</small><div class="big">${S.shops.length}</div></div>
+      <div><small>Bestes Spiel</small><div class="big">${b ? RUNGS[b.rung].n : '–'}</div><small>${b ? eur(b.worth) : ''}</small></div></div>
+      <button class="cta" data-a="again">Nochmal spielen</button></div>`;
+  }
+  if (S.offer) return `<div class="mbox"><h2>Aufstieg! Wähl deinen Bonus-Deal</h2><p>Du bist jetzt <b>${RUNGS[S.rung].n}</b>. ${RUNGS[S.rung].u ? 'Neu freigeschaltet: ' + RUNGS[S.rung].u + '.' : ''}</p>
+    <div class="deals">${S.offer.map(id => { const c = CARDS.find(x => x.id === id); return `<button class="deal" data-a="card" data-id="${c.id}"><b>${c.n}</b><span>${c.d}</span></button>`; }).join('')}</div></div>`;
+  return '';
+}
+
+const fkey = el => el && el.dataset && el.dataset.a ? ['a', 'g', 'n', 'd', 't', 'i', 'id'].map(k => el.dataset[k] || '').join('|') : null;
+function render() {
+  const fk = fkey(document.activeElement);
+  $('#stats').innerHTML = statsHTML();
+  $('#daybar').style.width = (S.day / S.maxDay * 100).toFixed(1) + '%';
+  $('#next').disabled = !!S.over;
+  $('#app').innerHTML = `<div class="col ladder-col">${ladderHTML()}</div><div class="col">${cityHTML()}${marketHTML()}<div class="two">${shopsHTML()}<div class="col">${haiHTML()}${logHTML()}</div></div></div>`;
+  const m = modalHTML(), md = $('#modal');
+  md.innerHTML = m; md.classList.toggle('on', !!m);
+  if (m) { const f = md.querySelector('button'); if (f && !md.contains(document.activeElement)) f.focus(); }
+  else if (fk) { const el = [...document.querySelectorAll('[data-a]')].find(e => fkey(e) === fk); if (el && !el.disabled) el.focus(); }
+}
+function save() { store.set(SAVE, S); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  const a = ACT[b.dataset.a]; if (!a) return;
+  if (b.dataset.a !== 'sellshop') sure = null;
+  if ($('#modal').classList.contains('on') && !$('#modal').contains(b)) return;
+  a(b.dataset, b); save(); render();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.shiftKey && !S.over && !S.offer && !S.intro) { ACT.wait(); save(); render(); }
+});
+
+function valid(s) { return s && s.v === 1 && s.inv && s.f && Array.isArray(s.shops); }
+function start(data) {
+  S = valid(data && data.S) ? data.S : (valid(store.get(SAVE)) ? store.get(SAVE) : newGame());
+  window.claude?.hot?.snapshot?.(() => ({S}));
+  render();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
